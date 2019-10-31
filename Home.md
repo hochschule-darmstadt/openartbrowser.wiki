@@ -1,13 +1,13 @@
 Welcome to the openartbrowser wiki!
 
-**[User guide](../User-guide)**
+**[User guide](../wiki/User-guide)**
 
-**[Developer guide](../Developer-guide)<br>**
-* [Workflow](../Developer-guide#workflow)<br>
-* [Tools](../Developer-guide#tools)<br>
-* [Installation guide](../Developer-guide#installation-guide)<br>
-* [Specifications](../Developer-guide#specifications)
+**[Developer guide](../wiki/Developer-guide)<br>**
+* [Workflow](../wiki/Developer-guide#workflow)<br>
+* [Tools](../wiki/Developer-guide#tools)<br>
+* [Installation guide](../wiki/Developer-guide#installation-guide)<br>
+* [Specifications](../wiki/Developer-guide#specifications)
 
-**[System architecture](../System-architecture)<br>**
-* [Frontend](../System-architecture#frontend)<br>
-* [Backend](../System-architecture#backend)
+**[System architecture](../wiki/System-architecture)<br>**
+* [Frontend](../wiki/System-architecture#frontend)<br>
+* [Backend](../wiki/System-architecture#backend)
