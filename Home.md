@@ -2,13 +2,13 @@ Welcome to the openartbrowser wiki!
 
 User manual
 
-Developer manual
-Workflow
-Tools
+Developer manual<br>
+Workflow<br>
+Tools<br>
 Installation guide
 
 Specifications
 
-System architecture
-Frontend
+System architecture<br>
+Frontend<br>
 Backend
