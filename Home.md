@@ -1,6 +1,6 @@
 Welcome to the openartbrowser wiki!
 
-**[User guide](/User-guide)**
+**[User guide](../wiki/User-guide)**
 
 **[Developer guide](../wiki/Developer-guide)**  
 * [Workflow](../wiki/Developer-guide#workflow)
