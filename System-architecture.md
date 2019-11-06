@@ -9,21 +9,21 @@ Change history:
 * 1.1 updated for GitHub Wiki
 
 ## Contents
-1. [Introduction](#introduction)
-2. [Architecture Overview](#architecture-overview)
-3. [Backend](#backend)<br>
-3.1. [Data source](#data-source)<br>
-3.2. [ElasticSearch](#elasticsearch)
-4. [Frontend](#frontend)<br>
-4.1. [Angular](#angular)<br>
-4.2. [Routing](#routing)<br>
-4.3. [Typescript interfaces](#typescript-interfaces)<br>
-4.4. [Data service](#data-service)<br>
-4.5. [Components](#components)
-5. [Development guidelines](#development-guidelines)<br>
-5.1. [Workflow and commit strategy](#workflow-and-commit-strategy)
-6. [Installation and deployment](#installation-and-deployment)<br>
-6.1. [Deployment](#deployment)
+1. [Introduction](#1-introduction)
+2. [Architecture Overview](#2-architecture-overview)
+3. [Backend](#3-backend)<br>
+3.1. [Data source](#31-data-source)<br>
+3.2. [ElasticSearch](#32-elasticsearch)
+4. [Frontend](#4-frontend)<br>
+4.1. [Angular](#41-angular)<br>
+4.2. [Routing](#42-routing)<br>
+4.3. [Typescript interfaces](#43-typescript-interfaces)<br>
+4.4. [Data service](#44-data-service)<br>
+4.5. [Components](#45-components)
+5. [Development guidelines](#5-development-guidelines)<br>
+5.1. [Workflow and commit strategy](#51-workflow-and-commit-strategy)
+6. [Installation and deployment](#6installation-and-deployment)<br>
+6.1. [Deployment](#61-deployment)
 
 # 1. Introduction
 The purpose of this document is to give an overview over the architecture of the ArtBrowser project. Artbrowsers goal is to offer the user an easy way to search and discover art related content in a web application. The requirements can be found [here](requirementsDocumentLink). On the following pages, the core components of the architecture are going to be explained.
