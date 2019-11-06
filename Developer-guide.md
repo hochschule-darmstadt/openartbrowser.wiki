@@ -15,7 +15,6 @@ This project contains:
 - [Workflow](#workflow)
 - [Tools](#tools)
 - [Multi language support](#multi-language-support)
-- [Specifications](#specifications)
 
 ## Installation guide
 To start the frontend:
@@ -134,6 +133,3 @@ After that, to run the right command you should add the build and serve script c
 Now you can build the project with the added language by the command `npm run build:{{language}}` or start the dev server with `npm run serve:{{language}}`.
 
 ### Backend/Content  
-
-
-## Specifications
