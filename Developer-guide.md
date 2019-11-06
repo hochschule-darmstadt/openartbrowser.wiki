@@ -35,7 +35,7 @@ Frontend configuration:
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
-For a short presentation on the git workflow, take a look at the [Git flow presentation](files/Knowledge-Management/Git-gitflow.odp "Git flow ODP")
+For a short presentation on the git workflow, take a look at the [Git flow presentation](files/knowledge-management/presentations/Git-gitflow.odp "Git flow ODP")
 
 1. Always start with an Issue. If you have a feature you want to have implemented or you found a bug in the software write an Issue. There is a template for feature requests configured which provides a guideline how the issue should be structured. The following questions should be answered:
     - Why do you want this feature?
@@ -59,7 +59,7 @@ For a short presentation on the git workflow, take a look at the [Git flow prese
     - NodeJS
 
 - Frontend:
-    - Angular [Angular Presentation](files/knowledge-management/angular.pdf "Angular ODP")
+    - Angular ([Presentation](files/knowledge-management/presentations/angular.odp "Angular ODP"))
     - Typescript
 
 ## Multi language support
