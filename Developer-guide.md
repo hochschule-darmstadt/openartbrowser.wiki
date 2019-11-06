@@ -1,7 +1,41 @@
 # Developer guide
+openArtBrowser <http://openartbrowser.org> invites you to browse through the world of arts, enjoy beautiful artworks and learn interesting things. We provide paintings, drawings and sculptures all over the world and from many periods.
+
+This project contains:
+
+- Scripts to crawl relevant data about artworks, artists, genres, locations, materials, motifs and movements from Wikidata
+
+- Scripts to preprocess the crawled data
+
+- Angular frontent
+
+## Table of contents
+
+- [Installation guide](#installation-guide)
+- [Workflow](#workflow)
+- [Tools](#tools)
+- [Multi language support](#multi-language-support)
+- [Specifications](#specifications)
+
+## Installation guide
+To start the frontend:
+
+- download and install Node.js.
+- open a terminal and install Angular CLI globally: `npm install -g @angular/cli`
+
+- for development mode: `ng serve` from artbrowser/app folder, app will be available in a browser on localhost:4200
+
+- for deployment: `ng build --prod` on server and copy files to target directory
+
+Frontend configuration:
+
+- default elasticSearch url is 'http://openartbrowser.org/api/_search'
+
+- To change elasticSearch url to another server, change the above url in ‚app/src/app/core/services/data.service.ts‘
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
+For a short presentation on the git workflow, take a look at the [Git flow presentation](files/Knowledge-Management/Git-gitflow.odp "Git flow ODP")
 
 1. Always start with an Issue. If you have a feature you want to have implemented or you found a bug in the software write an Issue. There is a template for feature requests configured which provides a guideline how the issue should be structured. The following questions should be answered:
     - Why do you want this feature?
@@ -25,11 +59,11 @@ To structure the workflow we use github and the tools it provides.
     - NodeJS
 
 - Frontend:
-    - Angular
+    - Angular [Angular Presentation](files/knowledge-management/angular.pdf "Angular ODP")
     - Typescript
 
-## Mutli languages
-The website is translated in multiple languages, both the labels (ui) and the content (data). 
+## Multi language support
+The website is translated in multiple languages, both the labels (UI) and the content (data). 
 
 ### Client/Labels
 To create the internationalization the i18n feature from angular is being used.  
@@ -101,5 +135,5 @@ Now you can build the project with the added language by the command `npm run bu
 
 ### Backend/Content  
 
-## Installation guide
+
 ## Specifications
