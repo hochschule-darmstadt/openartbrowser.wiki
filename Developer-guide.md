@@ -59,7 +59,7 @@ For a short presentation on the git workflow, take a look at the [Git flow prese
     - NodeJS
 
 - Frontend:
-    - Angular ([Presentation](files/knowledge-management/presentations/angular.odp "Angular ODP"))
+    - Angular ([Presentation](files/knowledge-management/presentations/Angular.odp "Angular ODP"))
     - Typescript
 
 ## Multi language support
