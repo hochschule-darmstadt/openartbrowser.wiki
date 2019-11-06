@@ -1,4 +1,4 @@
-# Requirements Specification
+# Requirements specification
 
 Authors: Raihan Dewana<br>
 Version: 1.3
