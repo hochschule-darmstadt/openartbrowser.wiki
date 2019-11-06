@@ -2,12 +2,11 @@ Welcome to the openartbrowser wiki!
 
 **[User guide](../wiki/User-guide)**
 
-**[Developer guide](../wiki/Developer-guide)**  
-* [Installation guide](../wiki/Developer-guide#installation-guide) 
+**[Developer guide](../wiki/Developer-guide)**
+* [Installation guide](../wiki/Developer-guide#installation-guide)
 * [Workflow](../wiki/Developer-guide#workflow)
-* [Tools](../wiki/Developer-guide#tools)  
-* [Multi Language Support](../wiki/Developer-guide#multi-language-support) 
-* [Specifications](../wiki/Developer-guide#specifications)
+* [Tools](../wiki/Developer-guide#tools)
+* [Multi Language Support](../wiki/Developer-guide#multi-language-support)
 
 **[System architecture](../wiki/System-architecture)**
 
@@ -26,3 +25,17 @@ Welcome to the openartbrowser wiki!
 5.1. [Workflow and commit strategy](../wiki/System-architecture#51-workflow-and-commit-strategy)
 6. [Installation and deployment](../wiki/System-architecture#6-installation-and-deployment)<br>
 6.1. [Deployment](../wiki/System-architecture#61-deployment)
+
+**[Requirements specification](../wiki/Requirements-specification)**
+1. [Introduction](../wiki/Requirements-specification#1-introduction)<br>
+1.1. [Purpose](../wiki/Requirements-specification#11-purpose)<br>
+1.2. [Scope](../wiki/Requirements-specification#12-scope)<br>
+1.3. [Organization](../wiki/Requirements-specification#13-organization)
+2. [Overall Description](../wiki/Requirements-specification#2-overall-description)<br>
+2.1. [Product Functions](../wiki/Requirements-specification#21-product-functions)<br>
+2.2. [User Characteristics](../wiki/Requirements-specification#22-user-characteristics)
+3. [Specific Requirements](../wiki/Requirements-specification#3-specific-requirements)<br>
+3.1. [Functional](../wiki/Requirements-specification#31-functional)<br>
+3.2. [Non-functional](../wiki/Requirements-specification#32-non-functional)<br>
+3.3. [Additional Requirements for Improvements](../wiki/Requirements-specification#33-additional-requirements-for-improvements)<br>
+3.4. [Design](../wiki/Requirements-specification#34-design)
