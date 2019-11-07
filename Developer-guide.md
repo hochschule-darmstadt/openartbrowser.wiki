@@ -174,7 +174,16 @@ The following attributes, based on their respective .csv-File, are in need of tr
    1. label
    2. description
 
-The language data is extracted from wikidata and primarily conversed to .json format within the ArtOntologyCrawler.py.
+The language data is extracted from wikidata and primarily converted to .json format within the ArtOntologyCrawler.py.
 
-After the ETL process of ranking and flattening all. json files into one, the single file gets split up into several language files (for each language one file). These language files are used to generate the indizes for elasticsearch
+After the ETL process of ranking and merging all. json files into one, the single file gets split up into several language files (for each language one file). These language files are used to generate the indizes for elasticsearch
 
+### ToDo's in the ETL process for multi-language-support
+
+The current state of the ETL process with all dataflows is described in this diagram:
+
+[[files/diagrams/openartbrowserETLDataFlowBPMN.png]]
+
+The goal is to create following ETL process which results in one index for each language:
+
+[[files/diagrams/openartbrowserDataFlowWithMultiLanguageBPMN.png]]
