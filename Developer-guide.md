@@ -28,9 +28,36 @@ To start the frontend:
 
 Frontend configuration:
 
-- default elasticSearch url is 'http://openartbrowser.org/api/_search'
+- default Elasticsearch url is 'http://openartbrowser.org/api/_search'
 
-- To change elasticSearch url to another server, change the above url in `app/src/app/core/services/data.service.ts`
+- To change Elasticsearch url to another server, change the above url in `app/src/app/core/services/data.service.ts`
+
+### Installation and configuration of Elasticsearch
+
+To install the Elasticsearch server pick the correct installation method for your operating system here: [Installing Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/install-elasticsearch.html).
+
+On the server Elasticsearch was installed with the advanced packaging tool (apt). It runs currently under version 7.0.0 because there were problems with updating Elasticsearch. Because of this apt-get update won't update the Elasticsearch server package at the moment (Elasticsearch was removed from apt-get update list). The Ubuntu installation for the server is described on this link: [Install Elasticsearch with Debian Package](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/deb.html)
+
+The Elasticsearch directory layout can be viewed here: [Elasticsearch directory layout](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-dir-layout.html#_deb_and_rpm)
+
+To configure the server you need to make changes in the `elasticsearch.yml` file which is located in `/etc/elasticsearch` (or somewhere else depending on your os). The `elasticsearch.yml` file can be found in the repository <ToDo>. After all changes were written you need to restart the Elasticsearch server which can be done by following commands:
+
+
+Stop the Elasticsearch server
+```
+sudo systemctl stop elasticsearch.service
+```
+
+Start the Elasticsearch server
+```
+sudo systemctl start elasticsearch.service
+```
+
+Further information about this can be found here: [Starting Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/starting-elasticsearch.html)
+
+The nginx server forwards every search query to the Elasticsearch server (Nginx is the reverse proxy for Elasticsearch). The reason for this is that the Elasticsearch server must not be accessed from the outside via its REST interface. If this would be possible anyone could delete indices, documents, snapshots and so on.
+
+The configuration for this can be found in `/etc/nginx/sites-enabled/default`
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
