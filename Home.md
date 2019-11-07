@@ -4,9 +4,11 @@ Welcome to the openartbrowser wiki!
 
 **[Developer guide](../wiki/Developer-guide)**
 * [Installation guide](../wiki/Developer-guide#installation-guide)
+    * [Install Elasticsearch](../wiki/Developer-guide#installation-and-configuration-of-elasticsearch)
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
+    * [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#todos-in-the-etl-process-for-multi-language-support)
 
 **[System architecture](../wiki/System-architecture)**
 
