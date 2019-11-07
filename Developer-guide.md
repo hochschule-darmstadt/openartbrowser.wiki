@@ -178,7 +178,7 @@ The language data is extracted from wikidata and primarily converted to .json fo
 
 After the ETL process of ranking and merging all. json files into one, the single file gets split up into several language files (for each language one file). These language files are used to generate the indizes for elasticsearch
 
-### ToDo's in the ETL process for multi-language-support
+### ToDo's in the ETL process for multi-language support
 
 The current state of the ETL process with all dataflows is described in this diagram:
 
