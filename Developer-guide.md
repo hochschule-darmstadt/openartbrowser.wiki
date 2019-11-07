@@ -40,8 +40,9 @@ On the server Elasticsearch was installed with the advanced packaging tool (apt)
 
 The Elasticsearch directory layout can be viewed here: [Elasticsearch directory layout](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-dir-layout.html#_deb_and_rpm)
 
-To configure the server you need to make changes in the `elasticsearch.yml` file which is located in `/etc/elasticsearch` (or somewhere else depending on your os). The `elasticsearch.yml` file can be found in the repository <ToDo>. After all changes were written you need to restart the Elasticsearch server which can be done by following commands:
+To configure the server you need to make changes in the `elasticsearch.yml` file which is located in `/etc/elasticsearch` (or somewhere else depending on your os). The `elasticsearch.yml` file can be found in the repository [/openartbrowser/scripts/upload_to_elasticsearch](https://github.com/hochschule-darmstadt/openartbrowser/tree/staging/scripts/upload_to_elasticsearch). To enable the snapshot feature you need to provide a backup directory. On the server we used `/var/lib/elasticsearch/backup` this also depends on the operating system but it is necessary to run the elasticsearch_helper script.
 
+After all changes were written you need to restart the Elasticsearch server which can be done by following commands:
 
 Stop the Elasticsearch server
 ```
