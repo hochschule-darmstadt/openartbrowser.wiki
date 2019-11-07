@@ -133,3 +133,48 @@ After that, to run the right command you should add the build and serve script c
 Now you can build the project with the added language by the command `npm run build:{{language}}` or start the dev server with `npm run serve:{{language}}`.
 
 ### Backend/Content  
+
+New languages can be added via the LanguageConfig.csv file.
+
+The following attributes, based on their respective .csv-File, are in need of translation:
+
+* for Artist.csv
+- label
+- description
+- gender
+- citizenship
+
+* for Artwork.csv
+- label
+- description
+- Country
+
+* for Classes.csv
+- label
+- description
+
+* for Genres.csv
+- label
+- description 
+
+* for Location.csv
+- label
+- description
+- country
+
+* for Material.csv
+- label
+- description
+
+* for Movement.csv
+- label
+- description
+
+* for Object.csv
+- label
+- description
+
+The language data is extracted from wikidata and primarily conversed to .json format within the ArtOntologyCrawler.py.
+
+After the ETL process of ranking and flattening all. json files into one, the single file gets split up into several language files (for each language one file). These language files are used to generate the indizes for elasticsearch
+
