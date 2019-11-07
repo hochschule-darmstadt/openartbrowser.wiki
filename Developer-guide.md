@@ -36,7 +36,7 @@ Frontend configuration:
 
 To install the Elasticsearch server pick the correct installation method for your operating system here: [Installing Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/install-elasticsearch.html).
 
-On the server Elasticsearch was installed with the advanced packaging tool (apt). It runs currently under version 7.0.0 because there were problems with updating Elasticsearch. Because of this apt-get update won't update the Elasticsearch server package at the moment (Elasticsearch was removed from apt-get update list). The Ubuntu installation for the server is described on this link: [Install Elasticsearch with Debian Package](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/deb.html)
+On the server Elasticsearch was installed with the advanced packaging tool (apt). It runs currently under version 7.0.0 because there were problems updating Elasticsearch. Because of this apt-get update won't update the Elasticsearch server package at the moment (Elasticsearch was removed from apt-get update list). The Ubuntu installation for the server is described on this link: [Install Elasticsearch with Debian Package](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/deb.html)
 
 The Elasticsearch directory layout can be viewed here: [Elasticsearch directory layout](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-dir-layout.html#_deb_and_rpm)
 
