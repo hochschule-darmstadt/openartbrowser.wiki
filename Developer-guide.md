@@ -58,6 +58,8 @@ Further information about this can be found here: [Starting Elasticsearch](https
 
 The nginx server forwards every search query to the Elasticsearch server (Nginx is the reverse proxy for Elasticsearch). The reason for this is that the Elasticsearch server must not be accessed from the outside via its REST interface. If this would be possible anyone could delete indices, documents, snapshots and so on.
 
+[[files/software-architecture/ElasticSearchNginxAngularFrontend.png]]
+
 The configuration for this can be found in `/etc/nginx/sites-enabled/default`
 
 ## Workflow
