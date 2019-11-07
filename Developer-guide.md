@@ -187,3 +187,8 @@ The current state of the ETL process with all dataflows is described in this dia
 The goal is to create following ETL process which results in one index for each language:
 
 [[files/diagrams/openartbrowserDataFlowWithMultiLanguageBPMN.png]]
+
+Following issues cover this "transformation":
+* [#15](https://github.com/hochschule-darmstadt/openartbrowser/issues/15) Generate json directly in ArtOntologyCrawler.py
+* [#20](https://github.com/hochschule-darmstadt/openartbrowser/issues/20) Load each language field into a seperate column
+* [#32](https://github.com/hochschule-darmstadt/openartbrowser/issues/32) Split art_ontology.json into seperate jsons for each language
