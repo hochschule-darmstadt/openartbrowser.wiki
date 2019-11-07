@@ -7,7 +7,8 @@
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
-** [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#Developer-guide#todos-in-the-etl-process-for-multi-language-support)
+    * [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#Developer-guide#todos-in-the-etl-process-for-multi-language-support)
+
 **[System architecture](../wiki/System-architecture)**
 
 1. [Introduction](../wiki/System-architecture#1-introduction)
