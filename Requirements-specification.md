@@ -1,6 +1,6 @@
 # Requirements specification
 
-Original Author: Raihan Dewana<br>
+Original author: Raihan Dewana<br>
 
 ## Contents
 1. [Introduction](#1-introduction)<br>
