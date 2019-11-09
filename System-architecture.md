@@ -1,12 +1,6 @@
 # System architecture
 
-Author: Jannik Schormann<br>
-Updated by: Thomas Abel<br>
-Version: 1.1
-
-Change history:
-* 1.0 finished initial document
-* 1.1 updated for GitHub Wiki
+Original author: Jannik Schormann<br>
 
 ## Contents
 1. [Introduction](#1-introduction)
