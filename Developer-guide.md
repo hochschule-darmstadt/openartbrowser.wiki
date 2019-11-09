@@ -64,7 +64,6 @@ The configuration for this can be found in `/etc/nginx/sites-enabled/default`
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
-For a short presentation on the git workflow, take a look at the [Git flow presentation](files/knowledge-management/presentations/Git-gitflow.odp "Git flow ODP")
 
 1. Always start with an Issue. If you have a feature you want to have implemented or you found a bug in the software write an Issue. There is a template for feature requests configured which provides a guideline how the issue should be structured. The following questions should be answered:
     - Why do you want this feature?
@@ -88,7 +87,7 @@ For a short presentation on the git workflow, take a look at the [Git flow prese
     - NodeJS
 
 - Frontend:
-    - Angular ([Presentation](http://141.100.60.99:81/index.php/s/HCoDrNkErpdk2Ke "Angular ODP"))
+    - Angular
     - Typescript
 
 ## Multi language support
