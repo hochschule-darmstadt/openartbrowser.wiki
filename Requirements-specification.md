@@ -1,13 +1,6 @@
 # Requirements specification
 
-Authors: Raihan Dewana<br>
-Version: 1.3
-
-Change history:
-* 1.0 document finished
-* 1.1 added missing features
-* 1.2 updated page screenshots
-* 1.3 updated the search engine functionality
+Original Author: Raihan Dewana<br>
 
 ## Contents
 1. [Introduction](#1-introduction)<br>
