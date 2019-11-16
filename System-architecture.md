@@ -36,7 +36,7 @@ These entities are ranked and merged into master files in order to store them in
 ## 3.2. ElasticSearch
 Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in ElasticSearch are called documents. Documents contain a JSON object and can be indexed by ElasticSearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
 
-The elasticsearch instance for the artbrowser project, is hosted under http://openartbrowser.org/. It contains a single index, called "api". In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
+The elasticsearch instance for the artbrowser project, is hosted under http://openartbrowser.org/. It contains a single index (for now), called "api". In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
 
 # 4. Frontend
 ## 4.1. Angular
