@@ -118,7 +118,7 @@ Example:
 #### Add new language 
 To present the website in a new language, first you must create a new `message.{{language}}.xlf` file in the folder `app/src/locale`. To do this you can copy and paste an existing xlf file.
 
-Now you must set the new lanuage as `target-lanugage` property to the `file` object in line 3:
+Now you must set the new language as `target-language` property to the `file` object in line 3:
 ```
 <file source-language="en" target-language="{{language}}" datatype="plaintext" original="ng2.template">
 ```
@@ -142,10 +142,10 @@ The following config must be added:
 	       ...  
 	       "{{language}}": {  
 	          "aot": true,  
-		  "outputPath": "dist/browser/{{lanuage}}/",  
-		  "i18nFile": "src/locale/messages.{{lanuage}}.xlf",  
+		  "outputPath": "dist/browser/{{language}}/",  
+		  "i18nFile": "src/locale/messages.{{language}}.xlf",  
 		  "i18nFormat": "xlf",  
-		  "i18nLocale": "{{lanuage}}",  
+		  "i18nLocale": "{{language}}",  
 		  "i18nMissingTranslation": "error"  
 		}  
 	     }   
@@ -154,7 +154,7 @@ The following config must be added:
 	    "configurations": {  
 	       ...  
 	       "{{language}}": {  
-                  "browserTarget": "art-browser:build:{{lanugage}}"  
+                  "browserTarget": "art-browser:build:{{language}}"  
 	       }  
 	    }  
 	 }  
@@ -174,7 +174,7 @@ After that, to run the right command you should add the build and serve script c
 ```
 Now you can build the project with the added language by the command `npm run build:{{language}}` or start the dev server with `npm run serve:{{language}}`.
 
-At the end you must add the new lanuage to the lanuage switcher in the header component.
+At the end you must add the new language to the language switcher in the header component.
 To do this you must add a new `a` tag inside the menu element like an existing one.
 ```
  <li class="nav-item dropdown flex-shrink-0">
