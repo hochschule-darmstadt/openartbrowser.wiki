@@ -30,7 +30,8 @@ The architecture consists of an elasticsearch data store in the backend and an a
 
 # 3. Backend
 ## 3.1. Data source
-Relational data was extracted from wikidata, resulting in .csv documents for artworks, artists, classes, movements, genres, materials, motifs and locations. All of these entities contain a wikidata id and the optional fields label, description and image. In addition to that, some entities contain additional fields. Fields can also link to other entities, example: an artwork has an list of creators, containing the wikidata ids of the artists who painted it. 
+Relational data was extracted from wikidata, resulting in .csv and .json documents for artworks, artists, classes, movements, genres, materials, motifs and locations. All of these entities contain atleast a wikidata id and the optional fields label, description and image. In addition to that, some entities posses additional fields. Fields can also link to other entities, example: an artwork has an list of creators, containing the wikidata ids of the artists who painted it.
+These entities are ranked and merged into master files in order to store them in ElasticSearch indices (one for each language supported) 
 
 ## 3.2. ElasticSearch
 Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in ElasticSearch are called documents. Documents contain a JSON object and can be indexed by ElasticSearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
