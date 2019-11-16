@@ -197,40 +197,40 @@ New languages can be added via the LanguageConfig.csv file.
 The following attributes, based on their respective .csv-File, are in need of translation:
 
 * for Artist.csv
-   1. label
-   2. description
-   3. gender
-   4. citizenship
+   - label
+   - description
+   - gender
+   - citizenship
 
 * for Artwork.csv
-   1. label
-   2. description
-   3. country
+   - label
+   - description
+   - country
 
 * for Classes.csv
-   1. label
-   2. description
+   - label
+   - description
 
 * for Genres.csv
-   1. label
-   2. description
+   - label
+   - description
 
 * for Location.csv
-   1. label
-   2. description
-   3. country
+   - label
+   - description
+   - country
 
 * for Material.csv
-   1. label
-   2. description
+   - label
+   - description
 
 * for Movement.csv
-   1. label
-   2. description
+   - label
+   - description
 
 * for Object.csv
-   1. label
-   2. description
+   - label
+   - description
 
 The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
 
