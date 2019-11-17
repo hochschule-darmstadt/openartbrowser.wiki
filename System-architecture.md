@@ -70,7 +70,7 @@ The ranking algorithm which is used to sort the search results on the website's 
 
 This step is important before loading the art data into your ElasticSearch server. Without this step the search results may differ from the openartbrowser.org site.
 It's important that you first execute the artworks.js script to generate the artworks.json file.
-Then you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution on the [ETL process overview](#331-overview-of-the-etl-process)..
+Then you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution on the [ETL process overview](#331-overview-of-the-etl-process).
 
 When all JSONs were generated merge them with the script_flatten_rank.js script.
 The resulting file master_flat_rank.json can now be used to import the JSON-objects as documents into a ElasticSearch index. In order to do this go to the next section.
