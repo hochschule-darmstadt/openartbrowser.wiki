@@ -9,7 +9,6 @@ Original author: Jannik Schormann<br>
 3.1. [Data source](#31-data-source)<br>
 3.2. [ElasticSearch](#32-elasticsearch)<br>
 3.3. [ETL scripts](#33-etl-scripts)<br>
-3.3.1. [Overview of the ETL process](#331-overview-of-the-etl-process)<br>
 4. [Frontend](#4-frontend)<br>
 4.1. [Angular](#41-angular)<br>
 4.2. [Routing](#42-routing)<br>
