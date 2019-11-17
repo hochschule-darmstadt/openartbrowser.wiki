@@ -104,7 +104,7 @@ If you run install_etl.sh this will be performed within the script.
 All JavaScript files are located here: [openartbrowser/scripts/data_manipulation](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/data_manipulation) . To install the requirements change to this directory in your local repository and execute:
 > npm install
 
-##### Configure data extraction
+#### Configure data extraction
 
 ##### Pywikibot configuration
 
