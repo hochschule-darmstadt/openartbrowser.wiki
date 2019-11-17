@@ -18,6 +18,7 @@
 3. [Backend](../wiki/System-architecture#3-backend)<br>
 3.1. [Data source](../wiki/System-architecture#31-data-source)<br>
 3.2. [ElasticSearch](../wiki/System-architecture#32-elasticsearch)
+3.3. [ETL scripts](../wiki/System-architecture##33-etl-scripts)
 4. [Frontend](../wiki/System-architecture#4-frontend)<br>
 4.1. [Angular](../wiki/System-architecture#41-angular)<br>
 4.2. [Routing](../wiki/System-architecture#42-routing)<br>
