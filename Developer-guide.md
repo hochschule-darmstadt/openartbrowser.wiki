@@ -7,7 +7,7 @@ This project contains:
 
 - Scripts to preprocess the crawled data
 
-- Angular frontent
+- Angular frontend
 
 ## Table of contents
 
@@ -61,6 +61,71 @@ The nginx server forwards every search query to the Elasticsearch server (Nginx 
 [[files/software-architecture/ElasticSearchNginxAngularFrontend.png]]
 
 The configuration for this can be found in `/etc/nginx/sites-enabled/default`
+
+### ETL process installation
+
+#### Execution requirements
+
+The scripts which extract data from wikidata for the openartbrowser are using the programming languages Python and JavaScript.
+To execute them following programs are required:
+- Python3 version >3.7 available at https://www.python.org/downloads/
+  - > sudo apt-get install python3
+- Python3 package manager pip3
+  - > sudo apt-get install pip3
+- Node.js >12.13.0 available at https://nodejs.org/
+
+
+Installation on ubuntu (with apt):
+- First add Personal Package Archives (PPA) for nodejs with curl
+  - > sudo apt-get install curl
+  - > curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+- Install nodejs with apt-get
+  - > sudo apt-get install nodejs
+
+The versions are recommandations older versions may work.
+
+In order to install the dependencies of python and node.js run the install_etl.sh script.
+
+##### Python requirements
+
+To install all required python packages execute the following command in the directories listed below.
+If you run install_etl.sh this will be performed within the script.
+
+> pip3 install -r requirements.txt
+
+- [openartbrowser/scripts/Wikidata crawler](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/Wikidata%20crawler)
+
+- [openartbrowser/scripts/upload_to_elasticsearch](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/upload_to_elasticsearch)
+
+---
+
+##### JavaScript requirements
+
+All JavaScript files are located here: [openartbrowser/scripts/data_manipulation](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/data_manipulation) . To install the requirements change to this directory in your local repository and execute:
+> npm install
+
+##### Configure data extraction
+
+##### Pywikibot configuration
+
+To be able to execute the ArtOntologyCrawler script you first have to configure the pywikibot installation. The easiest way to setup pywikibot is to set a environment variable called "PYWIKIBOT_NO_USER_CONFIG" with the value "1". This can be done in python:
+```python
+from os import environ
+
+# No user account is configured
+environ["PYWIKIBOT_NO_USER_CONFIG"] = "1"
+```
+---
+**Windows troubleshooting**
+
+For windows users it is important to notice that setting a environment variable via shell or the control panel may not work. So use this code **_every time_** before importing and executing the ArtOntologyCrawler script.
+
+---
+
+There are several options how to configure the pywikibot:
+https://www.mediawiki.org/wiki/Manual:Pywikibot/user-config.py#Location .
+
+If you want to use pywikibot with an MediaWiki account you can follow the tutorial from wikidata on the following link: https://www.wikidata.org/wiki/Wikidata:Pywikibot_-_Python_3_Tutorial/Setting_up_Shop .
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
