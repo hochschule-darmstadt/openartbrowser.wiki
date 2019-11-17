@@ -7,7 +7,9 @@ Original author: Jannik Schormann<br>
 2. [Architecture Overview](#2-architecture-overview)
 3. [Backend](#3-backend)<br>
 3.1. [Data source](#31-data-source)<br>
-3.2. [ElasticSearch](#32-elasticsearch)
+3.2. [ElasticSearch](#32-elasticsearch)<br>
+3.3. [ETL scripts](#33-etl-scripts)<br>
+3.3.1. [Overview of the ETL process](#331-overview-of-the-etl-process)<br>
 4. [Frontend](#4-frontend)<br>
 4.1. [Angular](#41-angular)<br>
 4.2. [Routing](#42-routing)<br>
@@ -37,6 +39,100 @@ These entities are ranked and merged into master files in order to store them in
 Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in ElasticSearch are called documents. Documents contain a JSON object and can be indexed by ElasticSearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
 
 The elasticsearch instance for the artbrowser project, is hosted under http://openartbrowser.org/. It contains a single index (for now), called "api". In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
+
+## 3.3 ETL scripts
+
+### 3.3.1 Overview of the ETL process
+This BPMN diagram describes the current dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
+
+[[files/diagrams/openartbrowserETLDataFlowBPMN.png]]
+[open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowserETLDataFlowBPMN.png)
+
+### 3.3.2 Data extraction
+
+When everything is installed and configured correctly you should be able to execute the data extraction for the openartbrowser:
+
+```python
+from ArtOntologyCrawler import extract_art_ontology
+
+extract_art_ontology()
+```
+Or from CLI
+```bash
+python -c "from ArtOntologyCrawler import extract_art_ontology; extract_art_ontology()"
+```
+
+This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#331 ETL process overview).
+
+This step consumes much time at the moment. The last time this data extraction took 48 hours.
+
+### 3.3.3 Data transformation: Ranking for ElasticSearch and merging intermediate JSON files
+The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
+
+This step is important before loading the art data into your ElasticSearch server. Without this step the search results may differ from the openartbrowser.org site.
+It's important that you first execute the artworks.js script to generate the artworks.json file.
+Then you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution on the [ETL process overview](#331 ETL process overview).
+
+When all JSONs were generated merge them with the script_flatten_rank.js script.
+The resulting file master_flat_rank.json can now be used to import the JSON-objects as documents into a ElasticSearch index. In order to do this go to the next section.
+
+### 3.3.4 Upload to an Elasticsearch index
+To upload the crawler and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
+```python
+from elasticsearch_helper import create_or_update_index
+
+create_or_update_index()
+```
+Or from CLI
+```bash
+python -c "from elasticsearch_helper import create_or_update_index; create_or_update_index()"
+```
+
+This function takes 4 parameters which are already configured with default values for the server, so you don't need to provide them on the server.
+
+|Parameter|Description|
+|---|---|
+|index_name|Name of the index you want to create or update. If the index already exists and is update a snapshot is created|
+|repository_name|Name of the repository that stores the snapshot|
+|backup_directory|Backup directory. This has to be configured in the elasticsearch.yml file (for more information see comments in the code)|
+|file|Location of the generated master_flat_rank.json file. It should be somewhere in your home directory. CAUTION: The home directory path is appended in front of the path you provide to the file parameter. Example: file='/openartbrowser/scripts/crawler_output/master_flat_rank.json' is later transformed to '/home/user/openartbrowser/scripts/crawler_output/master_flat_rank.json'|
+
+The elasticsearch_helper.py script provides two utility functions:
+You can list all created snapshots with:
+```python
+from elasticsearch_helper import list_all_snapshots_from_repository
+
+list_all_snapshots_from_repository()
+```
+Or from CLI
+```bash
+python -c "from elasticsearch_helper import list_all_snapshots_from_repository; list_all_snapshots_from_repository()"
+```
+This function has two optional parameters which are already configured for use on the server
+|Parameter|Description|
+|---|---|
+|elastic_search_url|URL of the elasticsearch server you want to get the snapshots from|
+|repository_name|Name of the repository you want to get the snapshots from|
+
+If you have an error after creating or updating your index you can rollback to a snapshot with the apply_snapshot_from_repository-function:
+
+```python
+from elasticsearch_helper import apply_snapshot_from_repository
+
+list_all_snapshots_from_repository(snapshot_name='api_snapshot_20191106-195750')
+```
+Or from CLI
+```bash
+python -c "from elasticsearch_helper import apply_snapshot_from_repository; apply_snapshot_from_repository(snapshot_name='api_snapshot_20191106-195750')"
+```
+
+|Parameter|Description|
+|---|---|
+|snapshot_name|Has to be set to a snapshot that exists in the repository|
+|index_name|Name of the index you want the snapshot to be applied on. It has to be the index which the snapshot is created from|
+|repository_name|Name of the repository where the snapshot is saved|
+
+Uploading the generated master_flat_rank.json to the Elasticsearch server is currently the last step in the ETL process.
 
 # 4. Frontend
 ## 4.1. Angular
