@@ -140,7 +140,12 @@ To structure the workflow we use github and the tools it provides.
 
 2. The issue is being assigned to the appropriate team. The team finds and organizes its work packages itself. All changes are beeing made in a feature branch to minimize the implications and side effects with other teams.
 
-3. When the feature has been developed the team creates a pull request with request for review. The maintainer then reviews the Code and discusses any ambiguities that may arise. If the acceptance criteria regarding feature and code quality are matched the reviewer accepts the pull request
+3. When the feature has been developed the team creates a pull request, to merge the new code into the staging branch, and requests a code review from the maintainers. The maintainer then reviews the Code and discusses any ambiguities that may arise. Additionally, TravisCI will try to build the project and run the specified test suites. If the CI checks pass, and the acceptance criteria regarding feature and code quality are met, the maintainer accepts, and merges the pull request into the staging branch.
+
+4. On a push event to the protected staging branch (= the merge of a pull request), TravisCI will deploy the frontend build to the staging system via SFTP. The staging system can then be manually inspected [here](https://cai-artbrowserstaging.fbi.h-da.de/).
+
+5. The same applies to the live system on push events to the protected master branch, with a little modification:
+The build will be deployed via SFTP, but has to be manually copied into the /www/html directory as an additional layer of security, to make sure the website in production is always healhty.
 
 ## Tools
 - Backend: 
@@ -154,6 +159,9 @@ To structure the workflow we use github and the tools it provides.
 - Frontend:
     - Angular
     - Typescript
+
+- CI / CD
+    - TravisCI
 
 ## Multi language support
 The website is translated in multiple languages, both the labels (UI) and the content (data). 
