@@ -293,7 +293,7 @@ ng serve -o
 # 7. Features
 
 ## 7.1. Wikipedia Abstracts
-The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their api. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
+The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on Wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their api. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
 
 ### 7.1.1. Backend
 You can extract the abstract using this url which gives you a .json object. Therefor you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
@@ -314,7 +314,7 @@ wikipedia_link = wikpedia_page.full_url()
 ```
 
 ### 7.1.2. Frontend
-In the frontend there are that many changes. First of all the model had to be changed. The `Entity` object has now two new attriutes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' Section of the page.
+In the frontend there are that many changes. First of all the model had to be changed. The `Entity` object has now two new attriutes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
 
 [[files/features/abstractArtist.png]]
 [[files/features/abstractArtwork.png]]

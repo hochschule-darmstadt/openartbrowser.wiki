@@ -30,7 +30,7 @@
 6. [Installation and deployment](../wiki/System-architecture#6-installation-and-deployment)<br>
 6.1. [Deployment](../wiki/System-architecture#61-deployment)
 7. [Features](#7-Features)<br>
-7.1. [Wikipedia Abstracts](#71-wikipedia-abstracts)
+7.1. [Wikipedia Abstracts](../wiki/System-architecture#71-wikipedia-abstracts)
 
 **[Requirements specification](../wiki/Requirements-specification)**
 1. [Introduction](../wiki/Requirements-specification#1-introduction)<br>
