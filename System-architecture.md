@@ -19,8 +19,8 @@ Original author: Jannik Schormann<br>
 5.1. [Workflow and commit strategy](#51-workflow-and-commit-strategy)
 6. [Installation and deployment](#6installation-and-deployment)<br>
 6.1. [Deployment](#61-deployment)
-7. [Features](#7-Features)
-7.1. [Wikipedia Abstracts](#-wikipedia-abstracts)
+7. [Features](#7-Features)<br>
+7.1. [Wikipedia Abstracts](#71-wikipedia-abstracts)
 
 
 # 1. Introduction
