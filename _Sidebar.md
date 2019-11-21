@@ -3,7 +3,7 @@
 **[User guide](../wiki/User-guide)**
 
 **[Developer guide](../wiki/Developer-guide)**
-* [Installation guide](../wiki/Developer-guide#installation-guide)
+* [Installation guide](Developer-guide.md#installation-guide)
     * [Install Elasticsearch](../wiki/Developer-guide#installation-and-configuration-of-elasticsearch)
     * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
 * [Workflow](../wiki/Developer-guide#workflow)
@@ -11,37 +11,38 @@
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
     * [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#todos-in-the-etl-process-for-multi-language-support)
 
+**[Features](../wiki/Features)**
+* [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
+
 **[System architecture](../wiki/System-architecture)**
 
-1. [Introduction](../wiki/System-architecture#1-introduction)
-2. [Architecture Overview](../wiki/System-architecture#2-architecture-overview)
-3. [Backend](../wiki/System-architecture#3-backend)<br>
-3.1. [Data source](../wiki/System-architecture#31-data-source)<br>
-3.2. [ElasticSearch](../wiki/System-architecture#32-elasticsearch)<br>
-3.3. [ETL scripts](../wiki/System-architecture#33-etl-scripts)
-4. [Frontend](../wiki/System-architecture#4-frontend)<br>
-4.1. [Angular](../wiki/System-architecture#41-angular)<br>
-4.2. [Routing](../wiki/System-architecture#42-routing)<br>
-4.3. [Typescript interfaces](../wiki/System-architecture#43-typescript-interfaces)<br>
-4.4. [Data service](../wiki/System-architecture#44-data-service)<br>
-4.5. [Components](../wiki/System-architecture#45-components)
-5. [Development guidelines](../wiki/System-architecture#5-development-guidelines)<br>
-5.1. [Workflow and commit strategy](../wiki/System-architecture#51-workflow-and-commit-strategy)
-6. [Installation and deployment](../wiki/System-architecture#6-installation-and-deployment)<br>
-6.1. [Deployment](../wiki/System-architecture#61-deployment)
-7. [Features](#7-Features)<br>
-7.1. [Wikipedia Abstracts](../wiki/System-architecture#71-wikipedia-abstracts)
+* [Introduction](../wiki/System-architecture#introduction)
+* [Architecture Overview](../wiki/System-architecture#architecture-overview)
+* [Backend](../wiki/System-architecture#backend)
+	* [Data source](../wiki/System-architecture#data-source)
+	* [ElasticSearch](../wiki/System-architecture#elasticsearch)
+	* [ETL scripts](../wiki/System-architecture#etl-scripts)
+* [Frontend](../wiki/System-architecture#frontend)
+	* [Angular](../wiki/System-architecture#angular)
+	* [Routing](../wiki/System-architecture#routing)
+	* [Typescript interfaces](../wiki/System-architecture#typescript-interfaces)
+	* [Data service](../wiki/System-architecture#data-service)
+	* [Components](../wiki/System-architecture#components)
+* [Development guidelines](../wiki/System-architecture#development-guidelines)
+	* [Workflow and commit strategy](../wiki/System-architecture#workflow-and-commit-strategy)
+* [Installation and deployment](../wiki/System-architecture#installation-and-deployment)
+	* [Deployment](../wiki/System-architecture#deployment)
 
 **[Requirements specification](../wiki/Requirements-specification)**
-1. [Introduction](../wiki/Requirements-specification#1-introduction)<br>
-1.1. [Purpose](../wiki/Requirements-specification#11-purpose)<br>
-1.2. [Scope](../wiki/Requirements-specification#12-scope)<br>
-1.3. [Organization](../wiki/Requirements-specification#13-organization)
-2. [Overall Description](../wiki/Requirements-specification#2-overall-description)<br>
-2.1. [Product Functions](../wiki/Requirements-specification#21-product-functions)<br>
-2.2. [User Characteristics](../wiki/Requirements-specification#22-user-characteristics)
-3. [Specific Requirements](../wiki/Requirements-specification#3-specific-requirements)<br>
-3.1. [Functional](../wiki/Requirements-specification#31-functional)<br>
-3.2. [Non-functional](../wiki/Requirements-specification#32-non-functional)<br>
-3.3. [Additional Requirements for Improvements](../wiki/Requirements-specification#33-additional-requirements-for-improvements)<br>
-3.4. [Design](../wiki/Requirements-specification#34-design)
+* [Introduction](../wiki/Requirements-specification#introduction)
+	* [Purpose](../wiki/Requirements-specification#purpose)
+	* [Scope](../wiki/Requirements-specification#scope)
+	* [Organization](../wiki/Requirements-specification#organization)
+* [Overall Description](../wiki/Requirements-specification#overall-description)
+	* [Product Functions](../wiki/Requirements-specification#product-functions)
+	* [User Characteristics](../wiki/Requirements-specification#user-characteristics)
+* [Specific Requirements](../wiki/Requirements-specification#specific-requirements)
+	* [Functional](../wiki/Requirements-specification#functional)
+	* [Non-functional](../wiki/Requirements-specification#non-functional)
+	* [Additional Requirements for Improvements](../wiki/Requirements-specification#additional-requirements-for-improvements)
+	* [Design](../wiki/Requirements-specification#design)
