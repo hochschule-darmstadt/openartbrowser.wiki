@@ -19,6 +19,9 @@ Original author: Jannik Schormann<br>
 5.1. [Workflow and commit strategy](#51-workflow-and-commit-strategy)
 6. [Installation and deployment](#6installation-and-deployment)<br>
 6.1. [Deployment](#61-deployment)
+7. [Features](#7-Features)
+7.1. [Wikipedia Abstracts](#-wikipedia-abstracts)
+
 
 # 1. Introduction
 The purpose of this document is to give an overview over the architecture of the ArtBrowser project. Artbrowsers goal is to offer the user an easy way to search and discover art related content in a web application. The requirements can be found [here](requirementsDocumentLink). On the following pages, the core components of the architecture are going to be explained.
@@ -286,3 +289,32 @@ cd app
 npm install
 ng serve -o
 ```
+
+# 7. Features
+
+## 7.1. Wikipedia Abstracts
+The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their api. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
+
+### 7.1.1. Backend
+You can extract the abstract using this url which gives you a .json object. Therefor you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
+
+```python
+def get_abstract(page_id, language_code="en"):
+    url = "https://{}.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro&explaintext&pageids={}".format(language_code, page_id)
+    resp = requests.get(url)
+    resp_obj = json.loads(resp.text)
+    return resp_obj["query"]["pages"][str(page_id)]["extract"]
+
+
+sitelinks = item_dict["sitelinks"]
+wikpedia_page = pywikibot.Page(sitelinks["enwiki"])
+
+abstract = get_abstract(wikpedia_page.pageid)
+wikipedia_link = wikpedia_page.full_url()
+```
+
+### 7.1.2. Frontend
+In the frontend there are that many changes. First of all the model had to be changed. The `Entity` object has now two new attriutes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' Section of the page.
+
+[[files/features/abstractArtist.png]]
+[[files/features/abstractArtwork.png]]
