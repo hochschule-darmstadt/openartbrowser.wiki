@@ -8,6 +8,7 @@ Welcome to the openartbrowser wiki!
     * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
+* [Loadtesting](../wiki/Developer-guide#loadtests)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
     * [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#todos-in-the-etl-process-for-multi-language-support)
 
