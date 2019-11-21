@@ -18,6 +18,8 @@ This project contains:
 - [Multi language support](#multi-language-support)
 
 ## Installation guide
+
+### Frontend
 To start the frontend:
 
 - download and install Node.js.
@@ -32,6 +34,17 @@ Frontend configuration:
 - default Elasticsearch url is 'http://openartbrowser.org/api/_search'
 
 - To change Elasticsearch url to another server, change the above url in `app/src/app/core/services/data.service.ts`
+
+- If you want to use the local elasticsearch docker container: `npm run start_docker`
+
+### Elasticsearch Docker Container
+The repository provides a Dockerfile for building and running a local elasticsearch instance inside a docker container:
+
+- install docker
+- build and run the image via the provided helper script: `scripts/docker_elastic.sh`
+- the script will kill old instances of the docker container
+
+More information about the Dockerfile can be found [here](../wiki/System-architecture#docker-elasticsearch).
 
 ### Installation and configuration of Elasticsearch
 
