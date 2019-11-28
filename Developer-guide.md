@@ -349,7 +349,13 @@ To do this you must add a new `a` tag inside the menu element like an existing o
 ```
 ### Backend/Content  
 
-New languages can be added via the LanguageConfig.csv file.
+New languages can be added via the Languageconfig.csv file, which lies in scripts/Wikidata Crawler.
+The file is structured the following way:
+**langkey;language**
+en;English
+(...)
+
+Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. "Language" expects the language name as input. This is primarily used when filling language holes (language data exists in one language but not in the other one). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
 
 The following attributes, based on their respective .csv-File, are in need of translation:
 
