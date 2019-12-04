@@ -68,6 +68,10 @@ python3 -c "from ArtOntologyCrawler import extract_art_ontology; extract_art_ont
 This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#331-overview-of-the-etl-process).
 
 This step consumes much time at the moment. The last time this data extraction took 48 hours.
+### YouTube video addition
+Videos which shall be displayed for artworks, artists or movements are manually collected by us and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
+
+The embed links can be added to art_ontology.json with script_add_youtube_videos.py. You can trigger an optional check against the YouTube API to detect broken links. Provide an API access key in google_dev_key.txt inside the data_manipulation folder. Broken IDs will be logged to a file.
 
 ### Data transformation: Ranking for ElasticSearch and merging intermediate JSON files
 The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
