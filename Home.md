@@ -24,7 +24,7 @@ Welcome to the openartbrowser wiki!
 	* [ElasticSearch](../wiki/System-architecture#elasticsearch)
 	* [ETL scripts](../wiki/System-architecture#etl-scripts)
 * [Frontend](../wiki/System-architecture#frontend)
-        * [Webserver](../wiki/System-architecture#webserver)
+	* [Webserver](../wiki/System-architecture#webserver)
 	* [Angular](../wiki/System-architecture#angular)
 	* [Routing](../wiki/System-architecture#routing)
 	* [Typescript interfaces](../wiki/System-architecture#typescript-interfaces)
