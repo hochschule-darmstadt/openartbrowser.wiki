@@ -247,6 +247,40 @@ To automate this a cronjob is configured for the root user:
 
 `0 0 * * 0 certbot renew`
 
+We serve the different languages of the application from subdirectories under the document root (eg. /de/, /en/, /fr/). If the webserver does not find the language the user tires to acces (eg. /jp/) a redirect to the english version is being done:
+
+```
+location ~ ^/([a-z][a-z])/ {
+    try_files $uri $uri/ /$1/index.html @redirect;
+}
+
+location @redirect {
+    return 301 " /en";
+}
+
+location / {
+    # First attempt to serve request as file, then
+    # as directory, then fall back to displaying a 404.
+    try_files $uri $uri/ /index.html;
+}
+```
+
+The initial redirect from the base path (/) to a language specific version is being done via a script block in the index.html file in the document root.
+
+```
+try{
+var language = navigator.language || navigator.userLanguage;
+
+if(!language) window.location.href = window.location.href + "/en/";
+
+language = language.toLowerCase().split('-')[0];
+
+window.location.href = window.location.href + "/" + language;
+}catch(ex){
+window.location.href.replace(window.location.hostname + "/en/");
+}
+```
+
 The webserver accepts calls to an /api/ endpoint and maps them via [reverse proxying](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) to our [elasticserach backend](#elasticsearch).
 
 ```
