@@ -11,6 +11,7 @@ Original author: Jannik Schormann<br>
     * [ETL scripts](#etl-scripts)
     * [Docker Elasticsearch](#docker-elasticsearch)
 * [Frontend](#frontend)
+    * [Webserver](#webserver)
     * [Angular](#angular)
     * [Routing](#routing)
     * [Typescript interfaces](#typescript-interfaces)
@@ -238,6 +239,22 @@ Like mentioned previously all these steps are also done by the `docker_elastic.s
 After newly building the container, there is a possibility that an old instance is still running. This instance will killed by the script as well. Alternatively this can be done by running `docker rm -f elastic-dev`.  
 
 # Frontend
+
+## Webserver
+The openartbrowser is being served by an [nginx webserver](https://www.nginx.com/).
+To serve the page via https an certificate is being obtained from [lets encrypt](https://letsencrypt.org) using the [certbot software](https://certbot.eff.org/).
+To automate this a cronjob is configured for the root user:
+
+`0 0 * * 0 certbot renew`
+
+The webserver accepts calls to an /api/ endpoint and maps them via [reverse proxying](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) to our [elasticserach backend](#elasticsearch).
+
+```
+location ~ /api/([a-z][a-z])/_search{
+    proxy_pass http://localhost:9200/$1/_search$is_args$args;
+}
+```
+
 ## Angular
 Angular is a client-side framework for developing web applications and is based on typescript. We use Angular to create the content of our pages dynamically and share functionality between our pages. 
 
