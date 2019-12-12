@@ -269,15 +269,19 @@ The initial redirect from the base path (/) to a language specific version is be
 
 ```
 try{
-var language = navigator.language || navigator.userLanguage;
+    var language = navigator.language || navigator.userLanguage;
+    if(!language) language = 'en';
+    language = language.toLowerCase().split('-')[0];
 
-if(!language) window.location.href = window.location.href + "/en/";
+    var protocol = window.location.protocol;
+    if(!protocol) protocol = 'https:';
 
-language = language.toLowerCase().split('-')[0];
+    var redirectURL = protocol + '//' + window.location.hostname + "/" + language;
+    if(window.location.pathname) redirectURL += window.location.pathname;
 
-window.location.href = window.location.href + "/" + language;
+    window.location.href = redirectURL;
 }catch(ex){
-window.location.href.replace(window.location.hostname + "/en/");
+    window.location.href.replace('https://' + window.location.hostname + "/en/");
 }
 ```
 
