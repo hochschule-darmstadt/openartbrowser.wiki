@@ -380,45 +380,61 @@ The file is structured the following way:
 en;English
 (...)
 
-Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. "Language" expects the language name as input. This is primarily used when filling language holes (language data exists in one language but not in the other one). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
+Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. "Language" expects the language name as input. This is only description text for the language and currently not functional to any step in the multilanguage workflow (was used for gap filling in earlier versions). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
 
 The following attributes, based on their respective .csv-File, are in need of translation:
 
 * for Artist.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
    - gender
    - citizenship
 
 * for Artwork.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
    - country
 
 * for Classes.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
 
 * for Genres.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
 
 * for Location.csv
    - label
    - description
    - country
+   - abstract
+   - wikipediaLink
 
 * for Material.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
 
 * for Movement.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
 
 * for Object.csv
    - label
    - description
+   - abstract
+   - wikipediaLink
 
 The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
 
