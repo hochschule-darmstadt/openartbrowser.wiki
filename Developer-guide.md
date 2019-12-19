@@ -251,7 +251,7 @@ A intermediate report will be printed every 10 seconds to the terminal, followed
 
 ## Results
 
-The test results can be found on the NextCloud under ... 
+The test results can be found on the NextCloud under `documents/Implementation/Loadtest results`. 
 
 The file named `requests` shows all the send requests to the server with detailed information showing:
 
