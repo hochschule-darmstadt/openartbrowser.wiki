@@ -381,6 +381,7 @@ en;English
 (...)
 
 Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. "Language" expects the language name as input. This is only description text for the language and currently not functional to any step in the multilanguage workflow (was used for gap filling in earlier versions). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
+The elements affected by splitting can be returned through the method get_language_attributes() and the elements ignored by gap filling through the method get_ignored_by_gap_filling(), both in split_language.py. 
 
 The following attributes, based on their respective .csv-File, are in need of translation:
 
