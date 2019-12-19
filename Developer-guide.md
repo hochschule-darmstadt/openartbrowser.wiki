@@ -180,6 +180,8 @@ The build will be deployed via SFTP, but has to be manually copied into the /www
 ## Loadtests
 The following guide shows all the steps necessary to perform the minimal load testing needed for this project. All configuration files can be edited to add new tests or change the existing ones for new functions.
 
+The results can be found at the bottom of this section. (#results)
+
 ## Locust
 ### Installation
 ```
@@ -246,6 +248,12 @@ To run the test simply enter:
 artillery run loadtests/artillery/test.yml
 ```
 A intermediate report will be printed every 10 seconds to the terminal, followed by an aggregate report at the end of the test.
+
+## Results
+
+The test results can be found on the NextCloud under ... 
+
+The file named `requests` shows all the send requests to the server with detailed information showin:
 
 ## Multi language support
 The website is translated in multiple languages, both the labels (UI) and the content (data). 
