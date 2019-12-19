@@ -180,7 +180,7 @@ The build will be deployed via SFTP, but has to be manually copied into the /www
 ## Loadtests
 The following guide shows all the steps necessary to perform the minimal load testing needed for this project. All configuration files can be edited to add new tests or change the existing ones for new functions.
 
-The results can be found at the bottom of this section. (#results)
+The results can be found at the bottom in the [Results](#results) section.
 
 ## Locust
 ### Installation
@@ -253,7 +253,24 @@ A intermediate report will be printed every 10 seconds to the terminal, followed
 
 The test results can be found on the NextCloud under ... 
 
-The file named `requests` shows all the send requests to the server with detailed information showin:
+The file named `requests` shows all the send requests to the server with detailed information showing:
+
+* Number of requests
+* Number of failures
+* Median response time
+* Average response time
+* Minimal response time 
+* Maximal response time
+* Average Content Size
+* Requests per second
+
+The `distribution` file shows the percentage of request completed in the given time interval.
+
+In the table below it means that 50% of the total requests to the given search is completed in 310ms, 66% in 450ms and so on. All the information can be found inside of the file.
+
+**Name**|**# requests**|**50%**|**66%**|**75%**|**80%**|**90%**|**95%**|**98%**|**99%**|**100%**
+:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
+"GET /api/\_search?q=id:Q1187408"|126702|310|450|590|690|850|940|1000|1100|554000
 
 ## Multi language support
 The website is translated in multiple languages, both the labels (UI) and the content (data). 
