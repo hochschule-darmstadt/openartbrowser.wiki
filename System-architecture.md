@@ -67,7 +67,7 @@ extract_art_ontology()
 ```
 Or from CLI
 ```bash
-python3 ArtOntologyCrawler.py"
+python3 ArtOntologyCrawler.py
 ```
 
 This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#331-overview-of-the-etl-process).
@@ -92,7 +92,7 @@ The resulting file art_ontology_<languagecode>.json can now be used to import th
 To upload the crawler and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
 
 ```bash
-python3 elasticsearch_helper.py"
+python3 elasticsearch_helper.py
 ```
 
 This function takes 4 parameters which are already configured with default values for the server, so you don't need to provide them on the server.
@@ -113,7 +113,7 @@ list_all_snapshots_from_repository()
 ```
 Or from CLI
 ```bash
-python3 -c "from elasticsearch_helper import list_all_snapshots_from_repository; list_all_snapshots_from_repository()"
+python3 -c "from elasticsearch_helper import list_all_snapshots_from_repository; list_all_snapshots_from_repository()
 ```
 This function has two optional parameters which are already configured for use on the server
 |Parameter|Description|
@@ -130,7 +130,7 @@ list_all_snapshots_from_repository(snapshot_name='api_snapshot_20191106-195750')
 ```
 Or from CLI
 ```bash
-python3 -c "from elasticsearch_helper import apply_snapshot_from_repository; apply_snapshot_from_repository(snapshot_name='api_snapshot_20191106-195750')"
+python3 -c "from elasticsearch_helper import apply_snapshot_from_repository; apply_snapshot_from_repository(snapshot_name='api_snapshot_20191106-195750')
 ```
 
 |Parameter|Description|
