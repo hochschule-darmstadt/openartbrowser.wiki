@@ -440,21 +440,3 @@ The following attributes, based on their respective .csv-File, are in need of tr
 The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
 
 After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indizes for elasticsearch.
-
-
-### ToDo's in the ETL process for multi-language support
-
-The current state of the ETL process with all dataflows is described in this diagram:
-
-[[files/diagrams/openartbrowserETLDataFlowBPMN.png]]
-[open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowserETLDataFlowBPMN.png)
-
-The goal is to create following ETL process which results in one index for each language:
-
-[[files/diagrams/openartbrowserDataFlowWithMultiLanguageBPMN.png]]
-[open planned ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowserDataFlowWithMultiLanguageBPMN.png)
-
-Following issues cover this "transformation":
-* [#15](https://github.com/hochschule-darmstadt/openartbrowser/issues/15) Generate json directly in ArtOntologyCrawler.py
-* [#20](https://github.com/hochschule-darmstadt/openartbrowser/issues/20) Load each language field into a seperate column
-* [#32](https://github.com/hochschule-darmstadt/openartbrowser/issues/32) Split art_ontology.json into seperate jsons for each language
