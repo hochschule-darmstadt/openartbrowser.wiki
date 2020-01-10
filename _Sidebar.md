@@ -9,7 +9,6 @@
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
-    * [ToDo's in the ETL process for multi-language support](../wiki/Developer-guide#todos-in-the-etl-process-for-multi-language-support)
 
 **[Features](../wiki/Features)**
 * [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
