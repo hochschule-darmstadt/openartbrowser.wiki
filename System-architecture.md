@@ -49,8 +49,12 @@ The elasticsearch instance for the artbrowser project, is hosted under http://op
 ### Overview of the ETL process
 This BPMN diagram describes the current dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
 
-[[files/diagrams/openartbrowserETLDataFlowBPMN.png]]
-[open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowserETLDataFlowBPMN.png)
+[[files/diagrams/openartbrowser_dataflow_14122019.png]]
+[open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_14122019.png)
+
+### run_etl.sh
+
+The run_etl.sh script is executed by a cronjob. Every tuesday 0:00 the script is executed. It sends automatic reports to our slack channel if an error occured in any script.
 
 ### Data extraction
 
@@ -63,12 +67,12 @@ extract_art_ontology()
 ```
 Or from CLI
 ```bash
-python3 -c "from ArtOntologyCrawler import extract_art_ontology; extract_art_ontology()"
+python3 ArtOntologyCrawler.py"
 ```
 
 This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#331-overview-of-the-etl-process).
 
-This step consumes much time at the moment. The last time this data extraction took 48 hours.
+This step consumes much time at the moment. The last time this data extraction took around 130 hours.
 ### YouTube video addition
 Videos which shall be displayed for artworks, artists or movements are manually collected by us and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
 
@@ -82,18 +86,13 @@ It's important that you first execute the artworks.js script to generate the art
 Then you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution on the [ETL process overview](#331-overview-of-the-etl-process).
 
 When all JSONs were generated merge them with the script_flatten_rank.js script.
-The resulting file master_flat_rank.json can now be used to import the JSON-objects as documents into a ElasticSearch index. In order to do this go to the next section.
+The resulting file art_ontology_<languagecode>.json can now be used to import the JSON-objects as documents into a ElasticSearch index. In order to do this go to the next section.
 
 ### Upload to an Elasticsearch index
 To upload the crawler and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
-```python
-from elasticsearch_helper import create_or_update_index
 
-create_or_update_index()
-```
-Or from CLI
 ```bash
-python3 -c "from elasticsearch_helper import create_or_update_index; create_or_update_index()"
+python3 elasticsearch_helper.py"
 ```
 
 This function takes 4 parameters which are already configured with default values for the server, so you don't need to provide them on the server.
