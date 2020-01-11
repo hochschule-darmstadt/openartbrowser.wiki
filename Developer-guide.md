@@ -16,6 +16,7 @@ This project contains:
 - [Tools](#tools)
 - [Loadtests](#loadtests)
 - [Multi language support](#multi-language-support)
+- [Configure a cronjob](#configure-a-cron-job)
 
 ## Installation guide
 
