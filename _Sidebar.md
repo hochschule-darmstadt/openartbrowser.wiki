@@ -8,6 +8,7 @@
     * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
+* [Loadtesting](../wiki/Developer-guide#loadtests)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
 
 **[Features](../wiki/Features)**
