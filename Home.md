@@ -11,7 +11,7 @@ Welcome to the openartbrowser wiki!
 * [Loadtesting](../wiki/Developer-guide#loadtests)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
 * [Configure a cron job](../wiki/Developer-guide#configure-a-cron-job)
-* [Coding conventions for the backend](../wiki/Developer-guide#coding-conventions-for-the-backend)
+* [Naming conventions for the backend](../wiki/Developer-guide#naming-conventions-for-the-backend)
 
 **[Features](../wiki/Features)**
 * [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
