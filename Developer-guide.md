@@ -135,7 +135,7 @@ https://www.mediawiki.org/wiki/Manual:Pywikibot/user-config.py#Location .
 
 If you want to use pywikibot with an MediaWiki account you can follow the tutorial from wikidata on the following link: https://www.wikidata.org/wiki/Wikidata:Pywikibot_-_Python_3_Tutorial/Setting_up_Shop .
 
-### Pre-commit installation for uniform code formatting
+### Pre-commit installation for uniform code formatting and code quality checks
 
 We use the pre-commit library (https://pre-commit.com/) to build pre-commit hooks in conjunction with prettier for frontend code formatting (javascript, typescript etc.) and black for backend code formatting (python) (backend javascript files are also formatted by prettier). 
 
@@ -145,7 +145,7 @@ You dont need to walk additional steps for your prettier and black configuration
 > pre-commit install
 
 This fetches the contents of the .pre-commit-config.yaml file in the projects root directory as parameters and builds a pre-commit file in the projects git directory based on the parsed contents.  
-Afterwards your commits will be checked by prettier and black (pep8 quality checks will be done too via flake8 integrated in black). Commit checks and code formatting is designed to be checked after a failed commit. Therefore you need to stage the changes done by black and/or prettier and correct the code quality remarks done by flake8 manually. If you want to circumvent this behaviour in emergency situations you can delete the pre-commit file in the git directory temporarily or execute the commit with the --no-verify option
+Afterwards your commits will be checked by prettier and black (pep8 quality checks will be done too via flake8 integrated in black). Code quality checks can be configured via the .flake8 file in the projects root, f.e. by adding more exceptions. Commit checks and code formatting is designed to be checked after a failed commit. Therefore you need to stage the changes done by black and/or prettier and correct the code quality remarks done by flake8 manually. If you want to circumvent this behaviour in emergency situations you can delete the pre-commit file in the git directory temporarily or execute the commit with the --no-verify option
 
 > git commit --no-verify
 
