@@ -145,6 +145,11 @@ You dont need to walk additional steps for your prettier and black configuration
 > pre-commit install
 
 This fetches the contents of the .pre-commit-config.yaml file in the projects root directory as parameters and builds a pre-commit file in the projects git directory based on the parsed contents.  
+Afterwards your commits will be checked by prettier and black (pep8 quality checks will be done too via flake8 integrated in black). Commit checks and code formatting is designed to be checked after a failed commit. Therefore you need to stage the changes done by black and/or prettier and correct the code quality remarks done by flake8 manually. If you want to circumvent this behaviour in emergency situations you can delete the pre-commit file in the git directory temporarily or execute the commit with the --no-verify option
+
+> git commit --no-verify
+
+Please do not make use of this too often since it defeats the purpose of uniform code formatting and code quality checks!
 
 ## Workflow
 To structure the workflow we use github and the tools it provides.
