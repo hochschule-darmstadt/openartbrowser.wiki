@@ -458,4 +458,4 @@ Caution the crontab times are GMT+0 while the server time is GMT+1. This is why 
 ### Coding conventions for the backend
 * In the backend we use [pep-8](https://www.python.org/dev/peps/pep-0008/) for the python scripts as a coding convention
 * The javascript files in the backend have currently no coding conventions because they will be substituted at a later stage
-* Additionally all script names and folder names should be in snake_case
+* Additionally all script, file and folder names should be in snake_case
