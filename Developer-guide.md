@@ -17,7 +17,7 @@ This project contains:
 - [Loadtests](#loadtests)
 - [Multi language support](#multi-language-support)
 - [Configure a cronjob](#configure-a-cron-job)
-
+- [Coding conventions for the backend](#coding-conventions-for-the-backend)
 ## Installation guide
 
 ### Frontend
