@@ -433,3 +433,23 @@ The following attributes, based on their respective .csv-File, are in need of tr
 The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
 
 After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indices for elasticsearch.
+
+### Configure a cron job
+Currently there are two tasks which are executed via cron. The certificate refresh and the etl process.
+You can add or edit the cronjobs with following command:
+> sudo crontab -e
+
+It's important to run this as sudo because we need the root user to execute the jobs otherwise the crontab will be defined for the logged in user which may have not the same rights on the server.
+This command opens the crontab-file which looks similar to this:
+```
+# m h  dom mon dow   command
+0 0 * * 0 certbot renew
+0 23 * * 1 cd openartbrowser/scripts && ./run_etl.sh
+```
+As you can see you can define following columns:
+
+
+minute hour day-of-month month day-of-week command
+
+
+Caution the crontab times are GMT+0 while the server time is GMT+1. This is why the run_etl.sh script will execute tuesday at 0:00. 
