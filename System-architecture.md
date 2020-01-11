@@ -63,7 +63,14 @@ This BPMN-diagram describes the current dataflow in the ETL process from data ex
 
 ### run_etl.sh
 
-The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob. Every tuesday 0:00 the script is executed. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following chapters details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
+The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every tuesday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following chapters details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
+
+### update_elasticsearch_production_from_staging.sh
+
+The production server openartbrowser.org doesn't run the script automatic like the staging server. To update the production server another script is used which is called update_elasticsearch_production_from_staging.sh. It gets the latest crawled data from the staging server with wget:
+> wget -4 http://cai-artbrowserstaging.fbi.h-da.de/crawler_output.tar.gz
+
+Then it executes just the elasticsearch_helper script to create the indices.
 
 ### Data extraction
 
