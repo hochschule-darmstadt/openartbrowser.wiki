@@ -3,146 +3,120 @@
 Original author: Jannik Schormann<br>
 
 ## Contents
-* [Introduction](#introduction)
-* [Architecture Overview](#architecture-overview)
-* [Backend](#backend)
-    * [Data source](#data-source)
-    * [ElasticSearch](#elasticsearch)
-    * [ETL scripts](#etl-scripts)
-    * [Docker Elasticsearch](#docker-elasticsearch)
-* [Frontend](#frontend)
-    * [Webserver](#webserver)
-    * [Angular](#angular)
-    * [Routing](#routing)
-    * [Typescript interfaces](#typescript-interfaces)
-    * [Data service](#data-service)
-    * [Components](#components)
-* [Development guidelines](#development-guidelines)
-    * [Workflow and commit strategy](#workflow-and-commit-strategy)
-* [Installation and deployment](#installation-and-deployment)
-    * [Deployment](#deployment)
-* [Features](#Features)
-    * [Wikipedia Abstracts](#wikipedia-abstracts)
+- [System architecture](#system-architecture)
+  - [Contents](#contents)
+- [Introduction](#introduction)
+- [Architecture Overview](#architecture-overview)
+- [Backend](#backend)
+  - [Data source](#data-source)
+  - [Elasticsearch](#elasticsearch)
+  - [ETL scripts](#etl-scripts)
+    - [Overview of the ETL process](#overview-of-the-etl-process)
+    - [run_etl.sh](#runetlsh)
+    - [Data extraction](#data-extraction)
+    - [Data transformation: Ranking for Elasticsearch and merging intermediate JSON files](#data-transformation-ranking-for-elasticsearch-and-merging-intermediate-json-files)
+      - [YouTube video addition](#youtube-video-addition)
+      - [Split languages](#split-languages)
+    - [Upload to an Elasticsearch index](#upload-to-an-elasticsearch-index)
+  - [Docker Elasticsearch](#docker-elasticsearch)
+    - [Dockerfile](#dockerfile)
+    - [Running the Elasticsearch container](#running-the-elasticsearch-container)
+- [Frontend](#frontend)
+  - [Webserver](#webserver)
+  - [Angular](#angular)
+  - [Routing](#routing)
+  - [Typescript interfaces](#typescript-interfaces)
+  - [Data service](#data-service)
+  - [Components](#components)
+- [Development guidelines](#development-guidelines)
+  - [Workflow and commit strategy](#workflow-and-commit-strategy)
+- [Installation and deployment](#installation-and-deployment)
+  - [Deployment](#deployment)
 
 
 # Introduction
-The purpose of this document is to give an overview over the architecture of the ArtBrowser project. Artbrowsers goal is to offer the user an easy way to search and discover art related content in a web application. The requirements can be found [here](requirementsDocumentLink). On the following pages, the core components of the architecture are going to be explained.
+The purpose of this document is to give an overview over the architecture of the OpenArtBrowser project. The OpenArtBrowser goal is to offer the user an easy way to search and discover art related content in a web application. The requirements can be found [ToDo: here](requirementsDocumentLink). On the following pages, the core components of the architecture are going to be explained.
 
 # Architecture Overview
 
 [[files/software-architecture/architecture-overview.png]]
 
-The architecture consists of an elasticsearch data store in the backend and an angular frontend, using typescript. 
+The architecture consists of an Elasticsearch data store in the backend and an angular frontend, using typescript. 
 
 # Backend
 ## Data source
-Relational data was extracted from wikidata, resulting in .csv and .json documents for artworks, artists, classes, movements, genres, materials, motifs and locations. All of these entities contain atleast a wikidata id and the optional fields label, description and image. In addition to that, some entities posses additional fields. Fields can also link to other entities, example: an artwork has an list of creators, containing the wikidata ids of the artists who painted it.
-These entities are ranked and merged into master files in order to store them in ElasticSearch indices (one for each language supported) 
+Relational data is extracted from wikidata, wikipedia and youtube, resulting in .csv and .json documents for artworks, artists, classes, movements, genres, materials, motifs and locations. All of these entities contain atleast a wikidata id and image the optional fields are label, description etc. In addition to that, some entities have additional fields. Fields can also link to other entities, example: an artwork has an list of creators, containing the wikidata ids of the artists who painted it.
+These entities are ranked and merged into art_ontology_**languagecode**.json files in order to store them in Elasticsearch indices. One index is created for each language supported [Supported languages](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv).
 
-## ElasticSearch
-Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in ElasticSearch are called documents. Documents contain a JSON object and can be indexed by ElasticSearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
+## Elasticsearch
+Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
 
-The elasticsearch instance for the artbrowser project, is hosted under http://openartbrowser.org/. It contains a single index (for now), called "api". In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
+The Elasticsearch instance for the OpenArtBrowser project, is hosted under http://openartbrowser.org/. It contains an index for each language which can be accessed by their languagecode defined in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv). In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
 
 ## ETL scripts
 
 ### Overview of the ETL process
-This BPMN diagram describes the current dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
+This BPMN-diagram describes the current dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
 
 [[files/diagrams/openartbrowser_dataflow_14122019.png]]
 [open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_14122019.png)
 
 ### run_etl.sh
 
-The run_etl.sh script is executed by a cronjob. Every tuesday 0:00 the script is executed. It sends automatic reports to our slack channel if an error occured in any script.
+The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob. Every tuesday 0:00 the script is executed. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following chapters details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
 
 ### Data extraction
 
 When everything is installed and configured correctly you should be able to execute the data extraction for the openartbrowser:
 
-```python
-from ArtOntologyCrawler import extract_art_ontology
-
-extract_art_ontology()
-```
-Or from CLI
 ```bash
-python3 ArtOntologyCrawler.py
+cd /openartbrowser/scripts
+python3 Wikidata\ crawler/ArtOntologyCrawler.py
 ```
 
-This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#331-overview-of-the-etl-process).
+Be sure to execute this script from the directory where the user-config.py is in. Otherwise the script will not execute correctly.
+This function generates all intermediate files which are used for the next steps (as *.json and *.csv). An overview which files this function generates can be found in the diagram [ETL process overview](#overview-of-the-etl-process).
 
 This step consumes much time at the moment. The last time this data extraction took around 130 hours.
-### YouTube video addition
+
+### Data transformation: Ranking for Elasticsearch and merging intermediate JSON files
+The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
+
+This step is important before loading the art data into the Elasticsearch server. Without this step the search results may differ from the openartbrowser.org site.
+First you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution order on the [ETL process overview](#overview-of-the-etl-process).
+
+When all JSONs were generated merge them with the script_flatten_rank.js script.
+The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. In order to do this go to the next section.
+
+#### YouTube video addition
 Videos which shall be displayed for artworks, artists or movements are manually collected by us and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
 
 The embed links can be added to art_ontology.json with script_add_youtube_videos.py. You can trigger an optional check against the YouTube API to detect broken links. Provide an API access key in google_dev_key.txt inside the data_manipulation folder. Broken IDs will be logged to a file.
 
-### Data transformation: Ranking for ElasticSearch and merging intermediate JSON files
-The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
-
-This step is important before loading the art data into your ElasticSearch server. Without this step the search results may differ from the openartbrowser.org site.
-It's important that you first execute the artworks.js script to generate the artworks.json file.
-Then you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution on the [ETL process overview](#331-overview-of-the-etl-process).
-
-When all JSONs were generated merge them with the script_flatten_rank.js script.
-The resulting file art_ontology_<languagecode>.json can now be used to import the JSON-objects as documents into a ElasticSearch index. In order to do this go to the next section.
+#### Split languages
+For the multilanguage feature the art_ontology.json contains all given language attributes (e. g. label_en, label_de etc.) which have to be splitted. The split_languages.py script uses the art_ontology.json which is splitted into different art_ontology_**languagecode**.json files. These files are uploaded to the Elasticsearch server.
 
 ### Upload to an Elasticsearch index
-To upload the crawler and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
+To upload the crawled and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
 
 ```bash
 python3 elasticsearch_helper.py
 ```
 
-This function takes 4 parameters which are already configured with default values for the server, so you don't need to provide them on the server.
+This will create an index for each language in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv).
 
-|Parameter|Description|
-|---|---|
-|index_name|Name of the index you want to create or update. If the index already exists and is update a snapshot is created|
-|repository_name|Name of the repository that stores the snapshot|
-|backup_directory|Backup directory. This has to be configured in the elasticsearch.yml file (for more information see comments in the code)|
-|file|Location of the generated master_flat_rank.json file. It should be somewhere in your home directory. CAUTION: The home directory path is appended in front of the path you provide to the file parameter. Example: file='/openartbrowser/scripts/crawler_output/master_flat_rank.json' is later transformed to '/home/user/openartbrowser/scripts/crawler_output/master_flat_rank.json'|
+1. Create all **languagecode**_new indices
+2. Swap all **languagecode** to **languagecode**_old (backup index) and **languagecode**_new to **languagecode**
+3. Check if the art_ontology_**languagecode**.json file object count equals the documentcount in index **languagecode**
 
-The elasticsearch_helper.py script provides two utility functions:
-You can list all created snapshots with:
-```python
-from elasticsearch_helper import list_all_snapshots_from_repository
+If you want to apply the backup check the elasticsearch_helper.py main function there is described how you can achieve this.
 
-list_all_snapshots_from_repository()
-```
-Or from CLI
-```bash
-python3 -c "from elasticsearch_helper import list_all_snapshots_from_repository; list_all_snapshots_from_repository()
-```
-This function has two optional parameters which are already configured for use on the server
-|Parameter|Description|
-|---|---|
-|elastic_search_url|URL of the elasticsearch server you want to get the snapshots from|
-|repository_name|Name of the repository you want to get the snapshots from|
+Everything else is documented well in the script itself.
 
-If you have an error after creating or updating your index you can rollback to a snapshot with the apply_snapshot_from_repository-function:
-
-```python
-from elasticsearch_helper import apply_snapshot_from_repository
-
-list_all_snapshots_from_repository(snapshot_name='api_snapshot_20191106-195750')
-```
-Or from CLI
-```bash
-python3 -c "from elasticsearch_helper import apply_snapshot_from_repository; apply_snapshot_from_repository(snapshot_name='api_snapshot_20191106-195750')
-```
-
-|Parameter|Description|
-|---|---|
-|snapshot_name|Has to be set to a snapshot that exists in the repository|
-|index_name|Name of the index you want the snapshot to be applied on. It has to be the index which the snapshot is created from|
-|repository_name|Name of the repository where the snapshot is saved|
-
-Uploading the generated master_flat_rank.json to the Elasticsearch server is currently the last step in the ETL process.
+Uploading the generated art_ontology_**languagecode**.json to the Elasticsearch server is currently the last step in the ETL process.
 
 ## Docker Elasticsearch
-The Dockerfile `scripts/Dockerfile` provided by the repository can be used to run a local elasticsearch instance inside a docker container. The whole building and running process can be done by running the `scripts/docker_elastic.sh`
+The Dockerfile `scripts/Dockerfile` provided by the repository can be used to run a local Elasticsearch instance inside a docker container. The whole building and running process can be done by running the `scripts/docker_elastic.sh`
 script. 
 
 ### Dockerfile
@@ -191,14 +165,14 @@ RUN node script_artworks.js && \
 ```
 Eventually this stage generates the `master_flat_rank.json` that will be used by the next stage.
 
-The final third stage builds the actual elasticsearch docker container that can be run afterwards.
-The image itself is build upon the official elasticsearch docker image, which itself is build upon CentOS.
-In the first step the needed python requirements are installed, the elasticsearch configuration `elastsearch.yml` is copied from the repository into the container and the directories that are required by this configuration. 
-Afterwards the `master_flat_rank.json` is copied from previous stage into the root home-directory `/root` and renamed to `master_flat.json`. In the end all the scripts from `scripts/upload_to_elasticsearch` are copied from the repository into the containers working directory. These scripts will be used to load the data from `master_flat.json` into the 
-elasticsearch service. 
+The final third stage builds the actual Elasticsearch docker container that can be run afterwards.
+The image itself is build upon the official Elasticsearch docker image, which itself is build upon CentOS.
+In the first step the needed python requirements are installed, the Elasticsearch configuration `elastsearch.yml` is copied from the repository into the container and the directories that are required by this configuration. 
+Afterwards the `master_flat_rank.json` is copied from previous stage into the root home-directory `/root` and renamed to `master_flat.json`. In the end all the scripts from `scripts/upload_to_Elasticsearch` are copied from the repository into the containers working directory. These scripts will be used to load the data from `master_flat.json` into the 
+Elasticsearch service. 
 
 ```dockerfile
-FROM docker.elastic.co/elasticsearch/elasticsearch:7.4.2
+FROM docker.elastic.co/Elasticsearch/Elasticsearch:7.4.2
 
 WORKDIR /app
 
@@ -206,29 +180,29 @@ RUN yum update && \
     yum install -y https://centos7.iuscommunity.org/ius-release.rpm && \
     yum install -y python36u python36u-pip
 
-RUN pip3 install elasticsearch ijson requests
+RUN pip3 install Elasticsearch ijson requests
 
-RUN mkdir /var/log/elasticsearch && \
-    mkdir /var/lib/elasticsearch && \
-    chown elasticsearch:elasticsearch /var/log/elasticsearch && \
-    chown elasticsearch:elasticsearch /var/lib/elasticsearch
+RUN mkdir /var/log/Elasticsearch && \
+    mkdir /var/lib/Elasticsearch && \
+    chown Elasticsearch:Elasticsearch /var/log/Elasticsearch && \
+    chown Elasticsearch:Elasticsearch /var/lib/Elasticsearch
 
-# copy elasticsearch config from repo into docker container
-COPY --chown=elasticsearch:elasticsearch elasticsearch.yml /usr/share/elasticsearch/config/
+# copy Elasticsearch config from repo into docker container
+COPY --chown=Elasticsearch:Elasticsearch Elasticsearch.yml /usr/share/Elasticsearch/config/
 
 # master_flat_rank.json is moved to /root becasuse elasticsearch_helper.py expects the json file in the
 # home directory
 COPY --from=data_manipulator /app/master_flat_rank.json /root/master_flat.json
 
-COPY ["./upload_to_elasticsearch/", "/app"]
+COPY ["./upload_to_Elasticsearch/", "/app"]
 ```
 
-### Running the elasticsearch container
-To run the elasticsearch container simply run: 
+### Running the Elasticsearch container
+To run the Elasticsearch container simply run: 
 ```bash 
 docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" --name "elastic-dev" elastic-dev
 ```
-This runs the elasticsearch server as a single-node instance, exposes the API ports 9200 and 9300 to the host machine, and names the container *elastic-dev*. As soon as the elasticsearch server successfully started you can run the `elasticsearch_helper.py` script inside the docker container to load the data into elasticsearch: 
+This runs the Elasticsearch server as a single-node instance, exposes the API ports 9200 and 9300 to the host machine, and names the container *elastic-dev*. As soon as the Elasticsearch server successfully started you can run the `elasticsearch_helper.py` script inside the docker container to load the data into Elasticsearch: 
 ```bash 
 docker exec elastic-dev python3 /app/elasticsearch_helper.py /master_flat.json
 ```
@@ -284,7 +258,7 @@ try{
 }
 ```
 
-The webserver accepts calls to an /api/ endpoint and maps them via [reverse proxying](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) to our [elasticserach backend](#elasticsearch).
+The webserver accepts calls to an /api/ endpoint and maps them via [reverse proxying](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) to our [elasticserach backend](#Elasticsearch).
 
 ```
 location ~ /api/([a-z][a-z])/_search{
@@ -358,9 +332,9 @@ export interface Artist extends Entity {
   * for each entity type a method to find related artworks to that type. E.g. ```findArtworksByArtists(artistIds: string[ ]) : Artwork [ ]```
   * ```findEntitiesByLabelText(text: string) : Entity [ ]```. A method which takes the user search input and generates a list of search suggestions. 
   * ```findTopEntitiesByType(type: ‘artist’ | ‘artwork’ | ‘location’ | ‘object’ | ‘material’ | ‘genre’ | ‘movement’)```. A method which returns the 20 entities of the selected type with the highest score. Will be used to fetch suggestions in the home component.
-  * ```findArtworksByCategories(categories: string [[ ]])  e.g., [[‘movement’, ‘Q234’], [‘material’, Q98788]]```  → AND connected search, i.e., ElasticSearch MUST query. 
+  * ```findArtworksByCategories(categories: string [[ ]])  e.g., [[‘movement’, ‘Q234’], [‘material’, Q98788]]```  → AND connected search, i.e., Elasticsearch MUST query. 
 
-Remark about working with elasticSearch: Because elasticSearch is document-oriented, when retrieving an entity from the server, we have to send multiple requests in order to also retrieve information (other than id) about entities the target entity is related to. If no additional information should be retrieved, set enrich parameter of findById to false.
+Remark about working with Elasticsearch: Because Elasticsearch is document-oriented, when retrieving an entity from the server, we have to send multiple requests in order to also retrieve information (other than id) about entities the target entity is related to. If no additional information should be retrieved, set enrich parameter of findById to false.
 
 ## Components
 
@@ -413,7 +387,7 @@ Remark about working with elasticSearch: Because elasticSearch is document-orien
 
 * A **specific component** for each of the following entities:
   * **ArtworkComponent**, **ArtistComponent**, **GenreComponent**, **MaterialComponent**, **MovementComponent**, **LocationComponent**, **MotifComponent**
-  * use data service to fetch entity and related artwork data from elasticsearch
+  * use data service to fetch entity and related artwork data from Elasticsearch
   * display entity meta data, such as name, description, image,etc
   * subcomponents: SliderComponent.
 
