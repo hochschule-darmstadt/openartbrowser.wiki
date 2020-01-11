@@ -54,9 +54,9 @@ On the server Elasticsearch was installed with the advanced packaging tool (apt)
 
 The Elasticsearch directory layout can be viewed here: [Elasticsearch directory layout](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-dir-layout.html#_deb_and_rpm)
 
-To configure the server you need to make changes in the `elasticsearch.yml` file which is located in `/etc/elasticsearch` (or somewhere else depending on your os). The `elasticsearch.yml` file can be found in the repository [/openartbrowser/scripts/upload_to_elasticsearch](https://github.com/hochschule-darmstadt/openartbrowser/tree/staging/scripts/upload_to_elasticsearch). To enable the snapshot feature you need to provide a backup directory. On the server we use `/var/lib/elasticsearch/backup` this also depends on the operating system but it is necessary to do this in order to run the elasticsearch_helper script.
+To configure the server you need to make changes in the `elasticsearch.yml` file which is located in `/etc/elasticsearch` (or somewhere else depending on your OS). The `elasticsearch.yml` file can be found in the repository [/openartbrowser/scripts/upload_to_elasticsearch](https://github.com/hochschule-darmstadt/openartbrowser/tree/staging/scripts/upload_to_elasticsearch). To enable the snapshot feature, which is used for index swapping, you need to provide a backup directory. On the server we use `/var/lib/elasticsearch/backup` this also depends on the operating system but it is necessary to set this backup directory in order to run the elasticsearch_helper.py script.
 
-After all changes were written you need to restart the Elasticsearch server which can be done by following commands:
+After all changes were written to `elasticsearch.yml` you need to restart the Elasticsearch server which can be done by following commands:
 
 Stop the Elasticsearch server
 ```
@@ -75,6 +75,8 @@ The nginx server forwards every search query to the Elasticsearch server (Nginx 
 [[files/software-architecture/ElasticSearchNginxAngularFrontend.png]]
 
 The configuration for this can be found in `/etc/nginx/sites-enabled/default`
+
+With the new multilanguage feature the endpoints have changed and are not the same as in the picture above but the concept stays the same.
 
 ### ETL process installation
 
@@ -98,43 +100,34 @@ Installation on ubuntu (with apt):
 
 The versions are recommendations older versions may work.
 
-In order to install the dependencies of python and node.js run the install_etl.sh script.
+When python and node.js is installed the dependencies for the openartbrowser code can be installed.
+
+In order to install the dependencies run the install_etl.sh script.
+> ./install_etl.sh
 
 ##### Python requirements
 
-To install all required python packages execute the following command in the directories listed below.
+To install all required python packages execute the following command in the script directory.
 If you run install_etl.sh this will be performed within the script.
 
 > pip3 install -r requirements.txt
 
-- [openartbrowser/scripts/Wikidata crawler](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/Wikidata%20crawler)
-
-- [openartbrowser/scripts/upload_to_elasticsearch](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/upload_to_elasticsearch)
+- [/openartbrowser/scripts](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts)
 
 ---
 
 ##### JavaScript requirements
 
-All JavaScript files are located here: [openartbrowser/scripts/data_manipulation](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/data_manipulation) . To install the requirements change to this directory in your local repository and execute:
+All JavaScript files are located here: [/openartbrowser/scripts/data_manipulation](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/data_manipulation) . To install the requirements change to this directory in your local repository and execute:
 > npm install
 
 #### Configure data extraction
 
 ##### Pywikibot configuration
 
-To be able to execute the ArtOntologyCrawler script you first have to configure the pywikibot installation. The easiest way to setup pywikibot is to set a environment variable called "PYWIKIBOT_NO_USER_CONFIG" with the value "1". This can be done in python:
-```python
-from os import environ
+To be able to execute the art_ontology_crawler.py script you first have to configure the pywikibot installation. In the repository a [/openartbrowser/scripts/user-config.py](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/user-config.py) is provided which configures the user of the pywikibot. It is necessary that this file exists in order to run the script. The script will always use the user-config.py from the directory in which you executed the art_ontology_crawler.py script. So always execute this script from the `/scripts` directory.
+> python3 Wikidata\ crawler/ArtOntologyCrawler.py
 
-# No user account is configured
-environ["PYWIKIBOT_NO_USER_CONFIG"] = "1"
-```
----
-**Windows troubleshooting**
-
-For windows users it is important to notice that setting a environment variable via shell or the control panel may not work. So use this code **_every time_** before importing and executing the ArtOntologyCrawler script.
-
----
 
 There are several options how to configure the pywikibot:
 https://www.mediawiki.org/wiki/Manual:Pywikibot/user-config.py#Location .
@@ -374,13 +367,13 @@ To do this you must add a new `a` tag inside the menu element like an existing o
 ```
 ### Backend/Content  
 
-New languages can be added via the Languageconfig.csv file, which lies in scripts/Wikidata Crawler.
+New languages can be added via the languageconfig.csv file, which is located in scripts/Wikidata Crawler.
 The file is structured the following way:
 **langkey;language**
 en;English
 (...)
 
-Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. "Language" expects the language name as input. This is only description text for the language and currently not functional to any step in the multilanguage workflow (was used for gap filling in earlier versions). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
+Every new language needs a "langkey", otherwise it will not be recognized during the crawling process and the rest of the ETL workflow. The language key has to be in the [ISO 639-1](https://www.w3schools.com/tags/ref_language_codes.asp) standard in order to work. "Language" expects the language name as input. This is only description text for the language and currently not functional to any step in the multilanguage workflow (was used for gap filling in earlier versions). Priority and order of the entries is relevant to the multilanguage workflow: If a language hole exists, the hole will be filled with the language data of the highest ordered (top-bottom) language that contains the necessary data.
 The elements affected by splitting can be returned through the method get_language_attributes() and the elements ignored by gap filling through the method get_ignored_by_gap_filling(), both in split_language.py. 
 
 The following attributes, based on their respective .csv-File, are in need of translation:
@@ -439,4 +432,4 @@ The following attributes, based on their respective .csv-File, are in need of tr
 
 The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
 
-After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indizes for elasticsearch.
+After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indices for elasticsearch.
