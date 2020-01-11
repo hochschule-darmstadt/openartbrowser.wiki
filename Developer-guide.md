@@ -135,6 +135,17 @@ https://www.mediawiki.org/wiki/Manual:Pywikibot/user-config.py#Location .
 
 If you want to use pywikibot with an MediaWiki account you can follow the tutorial from wikidata on the following link: https://www.wikidata.org/wiki/Wikidata:Pywikibot_-_Python_3_Tutorial/Setting_up_Shop .
 
+#### Pre-commit installation for uniform code formatting
+
+We use the pre-commit library (https://pre-commit.com/) to build pre-commit hooks in conjunction with prettier for frontend code formatting (javascript, typescript etc.) and black for backend code formatting (python) (backend javascript files are also formatted by prettier). 
+
+First off, please make sure that you have all packages listed by (...)\openartbrowser\scripts\requirements.txt and (...)\openartbrowser\app\package.json installed. 
+You dont need to walk additional steps for your prettier and black configuration. However, you need to create your pre-commit hook with the pre-commit library by executing the following command:
+
+pre-commit install
+
+This fetches the contents of the .pre-commit-config.yaml file in the projects root directory as parameters and builds a pre-commit file in the projects git directory based on the parsed contents.  
+
 ## Workflow
 To structure the workflow we use github and the tools it provides.
 
