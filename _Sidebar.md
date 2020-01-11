@@ -10,7 +10,7 @@
 * [Tools](../wiki/Developer-guide#tools)
 * [Loadtesting](../wiki/Developer-guide#loadtests)
 * [Multi Language Support](../wiki/Developer-guide#multi-language-support)
-* [Configure a cronjob](../wiki/Developer-guide#configure-a-cron-job)
+* [Configure a cron job](../wiki/Developer-guide#configure-a-cron-job)
 
 **[Features](../wiki/Features)**
 * [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
