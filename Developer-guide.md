@@ -127,7 +127,7 @@ All JavaScript files are located here: [/openartbrowser/scripts/data_manipulatio
 ##### Pywikibot configuration
 
 To be able to execute the art_ontology_crawler.py script you first have to configure the pywikibot installation. In the repository a [/openartbrowser/scripts/user-config.py](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/user-config.py) is provided which configures the user of the pywikibot. It is necessary that this file exists in order to run the script. The script will always use the user-config.py from the directory in which you executed the art_ontology_crawler.py script. So always execute this script from the `/scripts` directory.
-> python3 Wikidata\ crawler/ArtOntologyCrawler.py
+> python3 data_extraction/art_ontology_crawler.py
 
 
 There are several options how to configure the pywikibot:
@@ -431,7 +431,7 @@ The following attributes, based on their respective .csv-File, are in need of tr
    - abstract
    - wikipediaLink
 
-The language data is extracted from wikidata and converted to .csv / .json format within the ArtOntologyCrawler.py.
+The language data is extracted from wikidata and converted to .csv / .json format within the art_ontology_crawler.py.
 
 After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indices for elasticsearch.
 
