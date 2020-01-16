@@ -1,6 +1,6 @@
 
 # Features
-`
+
 ## Contents
 * [Wikipedia Abstracts](#wikipedia-abstracts)
     * [Backend](#backend-abstracts)
@@ -46,7 +46,7 @@ In the frontend there are not that many changes. First of all the model had to b
 
 Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows wether one or multiple videos are available.
 
-![](files/features/videosArtwork.png)
+[[files/features/videosArtwork.png]]
 
 A video can be created by for example calling `<app-video [entity]="artist" (videoFound)="videoFound($event)"></app-video>`. This would create a video that shows about the regarding artist. Moreover a videoFound Method is true when a video is available, that is necessary for the Youtube Button to appear.
 
