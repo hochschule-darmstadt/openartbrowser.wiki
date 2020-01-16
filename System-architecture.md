@@ -25,22 +25,24 @@ Software architecture of openArtBrowser
 
 The online Web application is designed as a two-layer architecture with the presentation and application logic being implemented in HTML / CSS / TypeScript using the Angular Web application framework. The datastore is implemented using the search engine Elasticsearch. Queries to the datastore are executed very fast within a few milliseconds.
 
-The offline batch implements a semantic ETL (extract, transform, load) process, which can be seen as the curation process of the arts data. In this process, relevant data is extracted from the knowledge base (Wikidata), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process can be started regularly (e.g., weekly) and executes for more than 24 hours. This relatively poor performance is due to the response time of the Wikidata server. However, this does by no means affect the performance of the online Web application. 
+The offline batch implements a semantic ETL (extract, transform, load) process. In this process, relevant data is extracted from the knowledge base (Wikidata, Wikipedia), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process can be started regularly (e.g., weekly) and executes for more than 24 hours. This relatively poor performance is due to the response time of the Wikidata and Wikipedia server. However, this does by no means affect the performance of the online Web application. 
 
-Semantic ETL is implemented with the Python programming language15. For extracting relevant data from Wikidata, the Python framework Pywikibot16 is used. Extraction is based on the data model as depicted below. 
+Semantic ETL is implemented with the Python programming language. For extracting relevant data from Wikidata, the Python framework Pywikibot is used. Extraction is based on the data model as depicted below. 
 
 Data cleansing is an important part of the extraction process. Since Wikidata attributes are not statically typed and Wikidata is crowdsourced, the quality of entries varies considerably. During the extraction process, a syntactic quality check is performed and data entries which do not conform to the expected data types are omitted. For example, references from artworks to artists which are no proper Wikidata links are omitted. The same applies for inception dates which are no integer numbers. Extracted data is stored as JSON files.
 
 Semantic enrichment means adding value to the raw data. This includes computing custom ranks of artworks and all facets. All ranks are normalized to values between 0 and 1 and get evenly distributed, so that the median always gets the rank 0.5. This enables comparing the ranks of artworks, artists, movements, genres, motifs, etc. Semantic enrichment also includes adding data from other sources, e.g., Wikipedia, Youtube, Iconclass, etc. 
 
-Transformation means storing the arts data in a format required by the datastore (Elasticsearch). In this case, this is a JSON format which reflects the data model as depicted in Fig. 1. Associations between entities are represented as arrays of Wikidata IDs.
+Transformation means storing the arts data in a format required by the datastore (Elasticsearch). In this case, this is a JSON format which reflects the data model. Associations between entities are represented as arrays of Wikidata IDs.
+
 Finally, loading is the step of updating the Elasticsearch index with newly extracted data. This is done using the Elasticsearch Update API which ensures continuous operation of the Web application. 
 
 
  
 ## Linked Open Data Source
 
-All data displayed in openArtBrowser is open source. All metadata stems from Wikidata6, a collaboratively edited knowledge base hosted by the Wikimedia Foundation which is used, e.g., by Wikipedia. All images are hosted at Wikimedia Commons under a Creative Commons License. 
+All data displayed in openArtBrowser is open source. All metadata stems from Wikidata and Wikipedia. Wikidata is a collaboratively edited knowledge base hosted by the Wikimedia Foundation which is used, e.g., by Wikipedia. All images are hosted at Wikimedia Commons under a Creative Commons License. 
+
 Wikidata is a knowledge base (a.k.a. knowledge graph, ontology) that can be read and edited by both humans and machines. It stores topics, concepts or objects, their attributes and relationships. See the follwoing figure showing the first page of the Wikidata entry for Mona Lisa.
 
 [[files/diagrams/Wikidata_Mona_Lisa.png]]
@@ -64,7 +66,7 @@ From Wikidata, we extract the following entities:
 
 For those entities, we selected attributes of interest. The following figure shows the data model of openArtBrowser, i.e., all entities, their attributes and associations as a UML class diagram. 
 
-[[files/diagrams/Datamodel.png]]
+[[files/diagrams/Datamodel.emf]]
 Data model
 
 The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
