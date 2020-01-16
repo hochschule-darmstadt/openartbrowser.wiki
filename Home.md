@@ -1,23 +1,20 @@
 Welcome to the openartbrowser wiki!
 
-**[User guide](../wiki/User-guide)**
-
-**[Developer guide](../wiki/Developer-guide)**
-* [Installation guide](../wiki/Developer-guide#installation-guide)
-    * [Install Elasticsearch](../wiki/Developer-guide#installation-and-configuration-of-elasticsearch)
-    * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
-* [Workflow](../wiki/Developer-guide#workflow)
-* [Tools](../wiki/Developer-guide#tools)
-* [Loadtesting](../wiki/Developer-guide#loadtests)
-* [Multi Language Support](../wiki/Developer-guide#multi-language-support)
-* [Configure a cron job](../wiki/Developer-guide#configure-a-cron-job)
-* [Naming conventions for the backend](../wiki/Developer-guide#naming-conventions-for-the-backend)
-
-**[Features](../wiki/Features)**
-* [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
+**[Requirements](../wiki/Requirements)**
+* [Introduction](../wiki/Requirements-specification#introduction)
+	* [Purpose](../wiki/Requirements-specification#purpose)
+	* [Scope](../wiki/Requirements-specification#scope)
+	* [Organization](../wiki/Requirements-specification#organization)
+* [Overall Description](../wiki/Requirements-specification#overall-description)
+	* [Product Functions](../wiki/Requirements-specification#product-functions)
+	* [User Characteristics](../wiki/Requirements-specification#user-characteristics)
+* [Specific Requirements](../wiki/Requirements-specification#specific-requirements)
+	* [Functional](../wiki/Requirements-specification#functional)
+	* [Non-functional](../wiki/Requirements-specification#non-functional)
+	* [Additional Requirements for Improvements](../wiki/Requirements-specification#additional-requirements-for-improvements)
+	* [Design](../wiki/Requirements-specification#design)
 
 **[System architecture](../wiki/System-architecture)**
-
 * [Introduction](../wiki/System-architecture#introduction)
 * [Architecture Overview](../wiki/System-architecture#architecture-overview)
 * [Backend](../wiki/System-architecture#backend)
@@ -36,16 +33,17 @@ Welcome to the openartbrowser wiki!
 * [Installation and deployment](../wiki/System-architecture#installation-and-deployment)
 	* [Deployment](../wiki/System-architecture#deployment)
 
-**[Requirements specification](../wiki/Requirements-specification)**
-* [Introduction](../wiki/Requirements-specification#introduction)
-	* [Purpose](../wiki/Requirements-specification#purpose)
-	* [Scope](../wiki/Requirements-specification#scope)
-	* [Organization](../wiki/Requirements-specification#organization)
-* [Overall Description](../wiki/Requirements-specification#overall-description)
-	* [Product Functions](../wiki/Requirements-specification#product-functions)
-	* [User Characteristics](../wiki/Requirements-specification#user-characteristics)
-* [Specific Requirements](../wiki/Requirements-specification#specific-requirements)
-	* [Functional](../wiki/Requirements-specification#functional)
-	* [Non-functional](../wiki/Requirements-specification#non-functional)
-	* [Additional Requirements for Improvements](../wiki/Requirements-specification#additional-requirements-for-improvements)
-	* [Design](../wiki/Requirements-specification#design)
+
+**[Installation guide](../wiki/Installation-Guide#installation-guide)**
+* [Frontend](../wiki/Installation-Guide#frontend)
+* [Elasticsearch backend](../wiki/Installation-Guide#installation-and-configuration-of-elasticsearch)
+* [ETL Batch process](../wiki/Installation-Guide#etl-process-installation)
+
+
+**[Developer guide](../wiki/Developer-guide)**
+* [Workflow](../wiki/Developer-guide#workflow)
+* [Tools](../wiki/Developer-guide#tools)
+* [Loadtesting](../wiki/Developer-guide#loadtests)
+* [Multi Language Support](../wiki/Developer-guide#multi-language-support)
+* [Configure a cron job](../wiki/Developer-guide#configure-a-cron-job)
+* [Naming conventions for the backend](../wiki/Developer-guide#naming-conventions-for-the-backend)
