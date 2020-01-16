@@ -1,11 +1,16 @@
 Welcome to the openartbrowser wiki!
 
-**[User guide](../wiki/User-guide)**
+**[Requirements](../wiki/Requirements)**
+
+**[System architecture](../wiki/System-architecture)
+
+** [Installation guide](../wiki/Installation-Guide#installation-guide)
+    * [Frontend](../wiki/Installation-Guide#frontend)
+    * [Elasticsearch backend](../wiki/Installation-Guide#installation-and-configuration-of-elasticsearch)
+    * [ETL Batch process](../wiki/Installation-Guide#etl-process-installation)
+
 
 **[Developer guide](../wiki/Developer-guide)**
-* [Installation guide](../wiki/Developer-guide#installation-guide)
-    * [Install Elasticsearch](../wiki/Developer-guide#installation-and-configuration-of-elasticsearch)
-    * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
 * [Loadtesting](../wiki/Developer-guide#loadtests)
@@ -13,8 +18,6 @@ Welcome to the openartbrowser wiki!
 * [Configure a cron job](../wiki/Developer-guide#configure-a-cron-job)
 * [Naming conventions for the backend](../wiki/Developer-guide#naming-conventions-for-the-backend)
 
-**[Features](../wiki/Features)**
-* [Wikipedia Abstracts](../wiki/Features#wikipedia-abstracts)
 
 **[System architecture](../wiki/System-architecture)**
 
