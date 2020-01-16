@@ -7,19 +7,18 @@ openArtBrowser is a Web application for educating in visual art, fascinating use
 
 
 OpenArtBrowser serves two use cases:
-    1. Active search: The user wants to retrieve speciﬁc information about visual art, e.g., details about a painting.
-    2. Browsing: The user has no need for speciﬁc information but wants to be inspired by art, e.g., looking at artworks that fascinate him or her and learn interesting aspects.
+
+1. Active search: The user wants to retrieve speciﬁc information about visual art, e.g., details about a painting.
+2. Browsing: The user has no need for speciﬁc information but wants to be inspired by art, e.g., looking at artworks that fascinate him or her and learn interesting aspects.
 
 With openArtBrowser, we pursue the following goals:
-    1. Learning with fun: The user shall learn new aspects of visual art in a joyful and playful manner.
-    2. Open Data: All data about visual art shall be from open sources.
-    3. Serendipity: The user shall discover new aspects of art out of curiosity, without actively searching for it. Also regular users shall be surprised by unexpected findings over and over again. 
-    4. Usability: The application shall be easy to use, i.e., be simple, consistent and self-explanatory, shall focus on relevant information, have low response time etc.
-    5. Aesthetics: Corresponding to the domain of visual art, the application shall convey an aesthetic appearance. 
-    6. Responsive Design: The application shall be usable on various devices, including desktop computers, tablet computers, and smartphones.
-
-
-
+   
+1. Learning with fun: The user shall learn new aspects of visual art in a joyful and playful manner.
+2. Open Data: All data about visual art shall be from open sources.
+3. Serendipity: The user shall discover new aspects of art out of curiosity, without actively searching for it. Also regular users shall be surprised by unexpected findings over and over again. 
+4. Usability: The application shall be easy to use, i.e., be simple, consistent and self-explanatory, shall focus on relevant information, have low response time etc.
+5. Aesthetics: Corresponding to the domain of visual art, the application shall convey an aesthetic appearance. 
+6. Responsive Design: The application shall be usable on various devices, including desktop computers, tablet computers, and smartphones.
 
 
 
@@ -39,6 +38,9 @@ The home page changes appearance each time the page is visited or re-loaded.
 See Fig. 1.
 
 Fig. 1. Different appearances of the openArtBrower homepage
+
+
+
         2.2 Facets
 The following search facets are provided:
     1. Artwork: Concrete paintings, drawings, or sculptures, e.g., “Prayer before the meal” by Quirijn van Brekelenkam
