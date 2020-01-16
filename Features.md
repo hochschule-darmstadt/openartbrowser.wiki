@@ -44,6 +44,10 @@ In the frontend there are not that many changes. First of all the model had to b
 
 ### Frontend Videos
 
+Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows wether one or multiple videos are available.
+
+
+
 The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) to prevent Cross Site Scripting. 
 In the typescripts `Onint` method it is verified if a video for the given `entity` exists. If so a the `videoUrl` is assigned to the `safeUrl` with the Methode `getTrustedUrl`. The `getTrustedUrl` method sanitizes the url that is provide in the `youtube_videos.csv`.
 To check wether videos are still existing and to prevent broken video links the Method `validateVideoExists` validates that the links are not broken.
