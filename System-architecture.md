@@ -66,13 +66,13 @@ From Wikidata, we extract the following entities:
 
 For those entities, we selected attributes of interest. The following figure shows the data model of openArtBrowser, i.e., all entities, their attributes and associations as a UML class diagram. 
 
-[[files/diagrams/Datamodel.emf]]
+[[files/diagrams/Datamodel.png]]
 Data model
 
 The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
 
 
-### Data Modeling Considerations
+## Data Modeling Considerations
 How did we select those entities and their attributes out of hundreds of entities and attributes provided in Wikidata? This was the result of a lengthy process inspecting the data provided. We used the following selection criteria.
 
 - Requirements: Entities and attributes were selected which were deemed relevant for meeting the requirements of an art browser, i.e., information which is interesting to users. For example, information about artists and their backgrounds is certainly interesting. Also interesting is information about motifs depicted. Information we omitted were, e.g., the inventory number of artworks, the course of death of artists, the director / manager of museums, etc. Such attributes were not deemed relevant.
@@ -95,21 +95,22 @@ It is worth noting that all three criteria, requirements, quality and quantity, 
 
 
 ## Elasticsearch
-Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
+Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
 
 The Elasticsearch instance for the OpenArtBrowser project, is hosted under http://openartbrowser.org/. It contains an index for each language which can be accessed by their languagecode defined in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv). In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
+
 
 ## ETL scripts
 
 ### Overview of the ETL process
-This BPMN-diagram describes the current dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
+This BPMN-diagram describes the  dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
 
 [[files/diagrams/openartbrowser_dataflow_14122019.png]]
-[open current ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_14122019.png)
+[open ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_14122019.png)
 
 ### run_etl.sh
 
-The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every tuesday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following chapters details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
+The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every tuesday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following sections, details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
 
 ### update_elasticsearch_production_from_staging.sh
 
@@ -132,7 +133,10 @@ This function generates all intermediate files which are used for the next steps
 
 This step consumes much time at the moment. The last time this data extraction took around 130 hours.
 
-### Data transformation: Ranking for Elasticsearch and merging intermediate JSON files
+
+
+### Data transformation: Ranking and merging intermediate JSON files
+
 The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
 
 This step is important before loading the art data into the Elasticsearch server. Without this step the search results may differ from the openartbrowser.org site.
@@ -142,12 +146,13 @@ When all JSONs were generated merge them with the script_flatten_rank.js script.
 The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. In order to do this go to the next section.
 
 #### YouTube video addition
-Videos which shall be displayed for artworks, artists or movements are manually collected by us and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
+Videos which shall be displayed for artworks, artists or movements are manually selected and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
 
 The embed links can be added to art_ontology.json with script_add_youtube_videos.py. You can trigger an optional check against the YouTube API to detect broken links. Provide an API access key in google_dev_key.txt inside the data_manipulation folder. Broken IDs will be logged to a file.
 
 #### Split languages
 For the multilanguage feature the art_ontology.json contains all given language attributes (e. g. label_en, label_de etc.) which have to be splitted. The split_languages.py script uses the art_ontology.json which is splitted into different art_ontology_**languagecode**.json files. These files are uploaded to the Elasticsearch server.
+
 
 ### Upload to an Elasticsearch index
 To upload the crawled and processed data you have to use the elasticsearch_helper.py script. On the server you can call:
@@ -458,4 +463,53 @@ Example component tree, for the artist page:
       * ...
   * FooterComponent
 
+
+
+# Implementation of specific features
+
+
+## Wikipedia Abstracts
+The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on Wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their API. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
+
+### Backend 
+You can extract the abstract using this url which gives you a .json object. Therefore you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
+
+```python
+def get_abstract(page_id, language_code="en"):
+    url = "https://{}.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro&explaintext&pageids={}".format(language_code, page_id)
+    resp = requests.get(url)
+    resp_obj = json.loads(resp.text)
+    return resp_obj["query"]["pages"][str(page_id)]["extract"]
+
+
+sitelinks = item_dict["sitelinks"]
+wikpedia_page = pywikibot.Page(sitelinks["enwiki"])
+
+abstract = get_abstract(wikpedia_page.pageid)
+wikipedia_link = wikpedia_page.full_url()
+```
+
+### Frontend 
+The `Entity` object has  attributes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
+
+[[files/features/abstractArtist.png]]
+[[files/features/abstractArtwork.png]]
+
+
+
+
+## Youtube Videos
+
+#### Backend 
+
+
+### Frontend 
+
+Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows whether one or multiple videos are available.
+
+
+
+The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) to prevent Cross Site Scripting. 
+In the typescripts `Onint` method it is verified if a video for the given `entity` exists. If so a the `videoUrl` is assigned to the `safeUrl` with the Methode `getTrustedUrl`. The `getTrustedUrl` method sanitizes the url that is provide in the `youtube_videos.csv`.
+To check wether videos are still existing and to prevent broken video links the Method `validateVideoExists` validates that the links are not broken.
 
