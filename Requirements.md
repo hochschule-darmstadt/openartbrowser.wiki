@@ -1,4 +1,5 @@
-<!--Requirements-->
+Requirements
+============
 
 TODO: Table of contents
 
@@ -32,8 +33,9 @@ In this section, we introduce the user interaction concept of openArtBrowser by 
 ## Homepage
 
 The homepage of openArtBrowser provides two prominent elements:
-    1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
-    2.  Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
+
+1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
+2.  Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
 The home page changes appearance each time the page is visited or re-loaded. 
 
 
@@ -68,9 +70,9 @@ Examples of artist page (Leonardo da Vinci) and motif page (mother)
 
 ### Artworks
 
-The focus of openArtBrowser is on artworks. When selecting an artwork in a facet page, then the respective artwork page is opened. See Fig. 1 for an example. Depicted is the upper part of the artwork page. The lower part (related artworks, Fig. 1) is described below.
+The focus of openArtBrowser is on artworks. When selecting an artwork in a facet page, then the respective artwork page is opened. See  example in figure below. Depicted is the upper part of the artwork page. The lower part is described below.
 The upper part of the artwork page contains a depiction of the artwork itself and metadata. When expanding the image in full-screen mode, a high resolution image is loaded which can be zoomed to inspect details. 
-The metadata contains details about the artist, the location, and the inception of the artwork. To focus on the painting itself, more metadata are hidden when opening an artwork page but can be displayed with one click as shown in Fig. 1. 
+The metadata contains details about the artist, the location, and the inception of the artwork. To focus on the painting itself, more metadata are hidden when opening an artwork page but can be displayed with one click as shown in the following figure. 
 
 [[files/diagrams/Artwork_page.png]]
 Example of an artwork page (Virgin of the Rocks by Leonardo da Vinci), upper part
@@ -83,7 +85,7 @@ At the bottom of an artwork page, related artworks are depicted. Artworks are co
 [[files/diagrams/Related_artworks.png]]
 Related artworks (artwork page, lower part)
 
-In different tabs, related artworks for one specific facet can be displayed. The tab “All” which is activated when opening an artwork page combines all facets. When hovering over one of the related artworks (in Fig. 1 the artwork “Madonna and Sleeping Child with Three Angels”), then those tags are highlighted which are shared between both artworks. E.g., The artworks “Virgin of the Rocks” and “Madonna and Sleeping Child with Three Angels” both are oil paintings on canvas, belong to the genre religious art and depict virgin Mary, child Jesus and angels, and are both exhibited in Room 710 of the Louvre Museum in Paris. So, using this feature, different artworks can be compared. 
+In different tabs, related artworks for one specific facet can be displayed. The tab “All” which is activated when opening an artwork page combines all facets. When hovering over one of the related artworks (in the example the artwork “Madonna and Sleeping Child with Three Angels”), then those tags are highlighted which are shared between both artworks. E.g., The artworks “Virgin of the Rocks” and “Madonna and Sleeping Child with Three Angels” both are oil paintings on canvas, belong to the genre religious art and depict virgin Mary, child Jesus and angels, and are both exhibited in Room 710 of the Louvre Museum in Paris. So, using this feature, different artworks can be compared. 
 
 
 
@@ -96,14 +98,14 @@ In all pages of the Web application, the search bar can be used. While the user 
 Search bar with semantic autosuggest when typing “vi…”
 
 
-In the example of Fig. 1, the user is typing the letters “vi…”. Various artworks, artists, materials, genres and motifs are displayed which contain the letters “vi” (case-insensitive), grouped according to their facet. The matching letters “vi” are highlighted (in green). A sophisticated heuristic ranking selects a limited number (here 10) of suggestions from a potentially very large number of matches.  Ranking criteria include:
+In the example, the user is typing the letters “vi…”. Various artworks, artists, materials, genres and motifs are displayed which contain the letters “vi” (case-insensitive), grouped according to their facet. The matching letters “vi” are highlighted (in green). A sophisticated heuristic ranking selects a limited number (here 10) of suggestions from a potentially very large number of matches.  Ranking criteria include:
 
 1. Ranking of artworks and facets: The ranking heuristics include: The more information available for an artwork the higher its rank; the more artworks exist for a facet the higher its rank.
 2. Position of match: The ranking heuristics include: Matches at the beginning of the first word (e.g., “Virgin Mary”) are ranked higher than matches at the beginning of another word (e.g., “architectural view”), which are, again, ranked higher than matches within words (e.g., “David”).
 3. Diversity: More different facets are favored over only one or very few facets, even if their ranking according to criteria (1) and (2) might be lower.
 
 
-Whenever a user selects an autosuggested term, the respected page is opened immediately. However, the user may continue to refine the search by adding more search criteria. See Fig. 1.
+Whenever a user selects an autosuggested term, the respected page is opened immediately. However, the user may continue to refine the search by adding more search criteria. See the following figure.
 
 [[files/diagrams/Multiple_search_conditions.png]]
 Multiple search conditions
