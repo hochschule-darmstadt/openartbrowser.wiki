@@ -412,17 +412,3 @@ Example component tree, for the artist page:
   * FooterComponent
 
 
-
-# Development guidelines
-## Workflow and commit strategy
-The GitHub repository of the project is available under https://github.com/hochschule-darmstadt/openartbrowser. To contribute to the project, a new feature branch should be created from the master branch. Changes should only be commited to this feature branch. When a feature is finished, a merge request to the master can be created via gitlab. A merge request also gives a summary over all proposed changes to the master branch and allows to start discussions about specific pieces of code. Once the assignee accepts the merge request, the branch will be merged in master. Code should be commited often and in small chunks.
-
-# Installation and deployment
-
-## Deployment
-Execute in Git Bash in project folder:
-```
-cd app
-npm install
-ng serve -o
-```
