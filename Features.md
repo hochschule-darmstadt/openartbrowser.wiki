@@ -5,7 +5,7 @@
 * [Wikipedia Abstracts](#wikipedia-abstracts)
     * [Backend](#backend-abstracts)
     * [Frontend](#frontend-abstracts)
-*[Youtube Videos](#youtube-videos)
+* [Youtube Videos](#youtube-videos)
     * [Backend](#backend-videos)
     * [Frontend](#frontend-videos)
 
@@ -37,12 +37,12 @@ In the frontend there are not that many changes. First of all the model had to b
 [[files/features/abstractArtist.png]]
 [[files/features/abstractArtwork.png]]
 
-##Youtube Videos
+## Youtube Videos
 
-###Backend Videos
+### Backend Videos
 
 
-###Frontend Videos
+### Frontend Videos
 
 The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) to prevent Cross Site Scripting. 
 In the typescripts `Onint` method it is verified if a video for the given `entity` exists. If so a the `videoUrl` is assigned to the `safeUrl` with the Methode `getTrustedUrl`. The `getTrustedUrl` method sanitizes the url that is provide in the `youtube_videos.csv`.
