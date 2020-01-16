@@ -1,6 +1,6 @@
 # System architecture
 
-Original author: Jannik Schormann<br>
+TODO: update ToC
 
 ## Contents
 - [System architecture](#system-architecture)
@@ -31,19 +31,78 @@ Original author: Jannik Schormann<br>
   - [Components](#components)
 
 
-# Introduction
-The purpose of this document is to give an overview over the architecture of the OpenArtBrowser project. The OpenArtBrowser goal is to offer the user an easy way to search and discover art related content in a web application. The requirements can be found [ToDo: here](requirementsDocumentLink). On the following pages, the core components of the architecture are going to be explained.
+## Introduction
 
-# Architecture Overview
+openArtBrowser is a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures.
+This document describes the software architecture.
 
-[[files/software-architecture/architecture-overview.png]]
 
-The architecture consists of an Elasticsearch data store in the backend and an angular frontend, using typescript. 
 
-# Backend
-## Data source
-Relational data is extracted from wikidata, wikipedia and youtube, resulting in .csv and .json documents for artworks, artists, classes, movements, genres, materials, motifs and locations. All of these entities contain atleast a wikidata id and image the optional fields are label, description etc. In addition to that, some entities have additional fields. Fields can also link to other entities, example: an artwork has an list of creators, containing the wikidata ids of the artists who painted it.
-These entities are ranked and merged into art_ontology_**languagecode**.json files in order to store them in Elasticsearch indices. One index is created for each language supported [Supported languages](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv).
+## Architecture Overview
+
+The software architecture of openArtBrowser consists of the online Web application and an offline batch.  
+
+[[files/diagrams/Software_architecture.png]]
+Software architecture of openArtBrowser
+
+The online Web application is designed as a two-layer architecture with the presentation and application logic being implemented in HTML10 / CSS11 / TypeScript using the Angular Web application framework. The datastore is implemented using the search engine Elasticsearch. Queries to the datastore are executed very fast within a few milliseconds.
+The offline batch implements a semantic ETL (extract, transform, load) process, which can be seen as the curation process of the arts data. In this process, relevant data is extracted from the knowledge base (Wikidata), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process can be started regularly (e.g., weekly) and executes for more than 24 hours. This relatively poor performance is due to the response time of the Wikidata server. However, this does by no means affect the performance of the online Web application. 
+Semantic ETL is implemented with the Python programming language15. For extracting relevant data from Wikidata, the Python framework Pywikibot16 is used. Extraction is based on the data model as depicted below. 
+Data cleansing is an important part of the extraction process. Since Wikidata attributes are not statically typed and Wikidata is crowdsourced, the quality of entries varies considerably. During the extraction process, a syntactic quality check is performed and data entries which do not conform to the expected data types are omitted. For example, references from artworks to artists which are no proper Wikidata links are omitted. The same applies for inception dates which are no integer numbers. Extracted data is stored as JSON files.
+Semantic enrichment means adding value to the raw data. This includes computing custom ranks of artworks and all facets. All ranks are normalized to values between 0 and 1 and get evenly distributed, so that the median always gets the rank 0.5. This enables comparing the ranks of artworks, artists, movements, genres, motifs, etc. Semantic enrichment also includes adding data from other sources, e.g., Wikipedia, Youtube, Iconclass, etc. 
+Transformation means storing the arts data in a format required by the datastore (Elasticsearch). In this case, this is a JSON format which reflects the data model as depicted in Fig. 1. Associations between entities are represented as arrays of Wikidata IDs.
+Finally, loading is the step of updating the Elasticsearch index with newly extracted data. This is done using the Elasticsearch Update API which ensures continuous operation of the Web application. 
+
+
+ 
+## Linked Open Data Source
+
+All data displayed in openArtBrowser is open source. All metadata stems from Wikidata6, a collaboratively edited knowledge base hosted by the Wikimedia Foundation which is used, e.g., by Wikipedia. All images are hosted at Wikimedia Commons under a Creative Commons License. 
+Wikidata is a knowledge base (a.k.a. knowledge graph, ontology) that can be read and edited by both humans and machines. It stores topics, concepts or objects, their attributes and relationships. See the follwoing figure showing the first page of the Wikidata entry for Mona Lisa.
+
+[[files/diagrams/Wikidata_Mona_Lisa.png]]
+Wikidata entry for Mona Lisa
+
+Every Wikidata entry has a unique identifier (here Q12418) and a label in various languages. All information is stored as key-value-pairs where keys are pre-defined properties, e.g. creator (P170), and values are either references to other Wikidata items, e.g., Leonardo da Vinci (Q762), or literals like a concrete birth date.
+
+Wikidata is rich in information, both in terms of number of items and number of attributes for each item. The entry for Mona Lisa contains more than 200 attributes, including all links to Wikipedia pages about Mona Lisa. 
+From Wikidata, we extract the following entities:
+
+- 110,000 artworks, e.g., Mona Lisa
+- 21,000 motifs, e.g., mountains
+- 16,000 artists, e.g., Leonardo da Vinci
+- 4,800 locations, e.g., Louvre Museum
+- 520 materials, e.g., oil paint
+- 250 genres, e.g., portrait
+- 220 movements, e.g., Renaissance
+
+
+## Data Model
+
+For those entities, we selected attributes of interest. The following figure shows the data model of openArtBrowser, i.e., all entities, their attributes and associations as a UML class diagram. 
+
+[[files/diagrams/Datamodel.png]]
+Data model
+
+The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
+
+
+### Data Modeling Considerations
+How did we select those entities and their attributes out of hundreds of entities and attributes provided in Wikidata? This was the result of a lengthy process inspecting the data provided. We used the following selection criteria.
+
+- Requirements: Entities and attributes were selected which were deemed relevant for meeting the requirements of an art browser, i.e., information which is interesting to users. For example, information about artists and their backgrounds is certainly interesting. Also interesting is information about motifs depicted. Information we omitted were, e.g., the inventory number of artworks, the course of death of artists, the director / manager of museums, etc. Such attributes were not deemed relevant.
+- Quality: We carefully checked the quality of data provided for certain attributes since the quality of crowdsourced data may vary considerably. 	
+For example, we observed the “instance of” and “subclass of” relationships of motifs. These attributes allow to model hierarchies of broader and narrower terms. This could potentially be useful. Users of openArtBrowser could, e.g., search for a motif “animal” and find artworks which are tagged with motifs “dog”, “cow”, “horse” etc. (but not explicitly tagged “animal”). 	
+However, we decided not to include this feature in openArtBrowser. The reason being that, due to a lack of agreed modelling guidelines, “instance of” and “subclass of” relationships are used inconsistently, nearly arbitrarily by the Wikidata community.	
+If we had blindly included hierarchical search according to the “instance of” and “subclass of” relationships, the search for motif “animal” would have also resulted in artworks that are tagged with motif “wife”. Why is this the case? This is because in Wikidata, the following relationship chain is modelled: wife is subclass of woman, is subclass of female, is subclass of Homo sapiens, is subclass of omnivore, is subclass of animal.  
+- Quantity: We also took into consideration, how frequently certain attributes are being tagged in Wikidata. For example, the Attribute “Iconclass notation” of artworks is relevant for expert users of openArtBrowser, since it indicates the iconography of artworks. The data quality is also good. Insofar, iconography would be a candidate for another facet. However, Iconclass notation is so rarely tagged so that it would be frustrating for a user to select this facet and then being able to navigate to only one or two other artworks. 
+
+It is worth noting that all three criteria, requirements, quality and quantity, may vary over time. Therefore, adapting the data model should be considered regularly. 
+
+
+# Backend: Offline Batch
+
+
 
 ## Elasticsearch
 Elasticsearch is a querying engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
