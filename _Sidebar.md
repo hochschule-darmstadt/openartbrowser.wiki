@@ -6,6 +6,7 @@
 * [Installation guide](../wiki/Developer-guide#installation-guide)
     * [Install Elasticsearch](../wiki/Developer-guide#installation-and-configuration-of-elasticsearch)
     * [Install ETL process](../wiki/Developer-guide#ETL-process-installation)
+    * [Pre-commit installation](../wiki/Developer-guide#ETL-process-installation)
 * [Workflow](../wiki/Developer-guide#workflow)
 * [Tools](../wiki/Developer-guide#tools)
 * [Loadtesting](../wiki/Developer-guide#loadtests)
