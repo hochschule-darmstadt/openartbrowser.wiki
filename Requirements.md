@@ -1,16 +1,11 @@
 # Requirements
 
-Fascinating with Open Data:
-openArtBrowser*
-Bernhard G. Humm[0000-0001-7805-1981]
-Hochschule Darmstadt – University of Applied Sciences 
-Haardtring 100, 64295 Darmstadt, Germany
-bernhard.humm@h-da.de
-Abstract. This in-use-paper presents openArtBrowser, a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data and its code is open source. It fosters serendipity by supporting users to discover new aspects of art out of curiosity, without actively searching. The user interaction concept and software architecture is explained and discussed. 
-Keywords: Linked open data, semantic search, serendipity.
-    1 Introduction
-In this in-use-paper we present openArtBrowser1, a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data, namely from Wikidata2, and Wikimedia Commons3, and its source code is open source4.
-This work has partly been inspired by our earlier works in digital heritage and GLAM (galleries, libraries, archives and museums) [1-6] which resulted, amongst others, in the digital collection of Städel Museum Frankfurt5, one of the most prominent art museums in Germany.
+
+##     Introduction
+
+openArtBrowser is a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data, namely from Wikidata, and Wikimedia Commons, and its source code is open source.
+
+
 OpenArtBrowser serves two use cases:
     1. Active search: The user wants to retrieve speciﬁc information about visual art, e.g., details about a painting.
     2. Browsing: The user has no need for speciﬁc information but wants to be inspired by art, e.g., looking at artworks that fascinate him or her and learn interesting aspects.
@@ -22,13 +17,26 @@ With openArtBrowser, we pursue the following goals:
     4. Usability: The application shall be easy to use, i.e., be simple, consistent and self-explanatory, shall focus on relevant information, have low response time etc.
     5. Aesthetics: Corresponding to the domain of visual art, the application shall convey an aesthetic appearance. 
     6. Responsive Design: The application shall be usable on various devices, including desktop computers, tablet computers, and smartphones.
-    2 User Interaction Concept
+
+
+
+
+
+
+##  User Interaction Concept
+
 In this section, we introduce the user interaction concept of openArtBrowser by presenting some of the pages.
-        2.1 Homepage
+
+
+###  Homepage
+
 The homepage of openArtBrowser provides two prominent elements:
     1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
     2.  Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
-The home page changes appearance each time the page is visited or re-loaded. See Fig. 1.
+The home page changes appearance each time the page is visited or re-loaded. 
+
+
+See Fig. 1.
 
 Fig. 1. Different appearances of the openArtBrower homepage
         2.2 Facets
@@ -40,13 +48,22 @@ The following search facets are provided:
     5. Material: Materials that were used in artworks, e.g., plywood
     6. Genre: Artistic genres, e.g., Cycladic art
     7. Motif: Things or aspects depicted in an artwork, e.g., suicide.
-Each facet has a unique icon which is used consistently throughout the application. See Fig. 1.
+Each facet has a unique icon which is used consistently throughout the application. 
+
+
+
+
+See Fig. 1.
 
 Fig. 1. Search facets on the homepage
 
-For each facet there are pages with interesting details. For example, on artist pages the birth dates and death dates and of artists, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. See Fig. 1.
+For each facet there are pages with interesting details. For example, on artist pages the birth dates and death dates and of artists, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. 
+
+See Fig. 1.
 
 Fig. 1. Examples of artist page (Leonardo da Vinci) and motif page (mother)
+
+
         2.3 Artworks
 The focus of openArtBrowser is on artworks. When selecting an artwork in a facet page, then the respective artwork page is opened. See Fig. 1 for an example. Depicted is the upper part of the artwork page. The lower part (related artworks, Fig. 1) is described below.
 The upper part of the artwork page contains a depiction of the artwork itself and metadata. When expanding the image in full-screen mode, a high resolution image is loaded which can be zoomed to inspect details. 
