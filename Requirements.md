@@ -35,9 +35,10 @@ The homepage of openArtBrowser provides two prominent elements:
 The home page changes appearance each time the page is visited or re-loaded. 
 
 
-![](files/diagrams/Hompage.png)
+![Different appearances of the openArtBrower homepage](files/diagrams/Hompage.png)
+
 [[files/diagrams/Hompage.png]]
-Different appearances of the openArtBrower homepage
+
 
 
 
