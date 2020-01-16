@@ -1,7 +1,9 @@
-# Requirements
+<!--Requirements-->
+
+TODO: Table of contents
 
 
-##     Introduction
+#  Introduction
 
 openArtBrowser is a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data, namely from Wikidata, and Wikimedia Commons, and its source code is open source.
 
@@ -22,12 +24,12 @@ With openArtBrowser, we pursue the following goals:
 
 
 
-##  User Interaction Concept
+# User Interaction Concept
 
 In this section, we introduce the user interaction concept of openArtBrowser by presenting some of the pages.
 
 
-###  Homepage
+## Homepage
 
 The homepage of openArtBrowser provides two prominent elements:
     1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
@@ -39,7 +41,7 @@ The home page changes appearance each time the page is visited or re-loaded.
 Different appearances of the openArtBrower homepage
 
 
-### Facets
+## Facets
 
 The following search facets are provided:
     
@@ -74,7 +76,7 @@ The metadata contains details about the artist, the location, and the inception 
 Example of an artwork page (Virgin of the Rocks by Leonardo da Vinci), upper part
 
 
-### Related Artworks
+## Related Artworks
 
 At the bottom of an artwork page, related artworks are depicted. Artworks are considered related if they share at least on motif, artist, location, genre, movement or material. 
 
@@ -86,7 +88,7 @@ In different tabs, related artworks for one specific facet can be displayed. The
 
 
 
-### Semantic Search
+## Semantic Search
 
 In all pages of the Web application, the search bar can be used. While the user is typing search terms, search suggestions are displayed, similarly to a Google search. Unlike the Google suggestions, the openArtBrowser suggestions are disambiguated semantically and assigned to the search facets. 
 
@@ -118,21 +120,10 @@ When the user enters a search string but does not select any suggestion, a full-
 # Requirements specification
 
 
+In this section, we specify requirements formally. 
 
-# Overall Description
-This section provides a high level description of the entire application. It describes the functionality and the characteristics of an expected user.
 
-## Product Functions
-  1. Provides the means to browse from a collection of various different artworks which includes paintings, drawings and sculptures.
-  2. Provides the means to browse the collection of artworks through various topics related to the artworks including artists, genres, locations, materials used, movements and objects depicted.
-  3. Provides a detailed view of the artwork and additional information about the artwork including the title, description, artist, year of inception, location, genre, movement, material, object depicted, country of origin and dimension.
-  4. Provides suggestions for artworks or other categories related to the artwork for the user.
-  5. The user is able to search for artworks by typing into a search bar and is given suggestions based on the input.
-
-## User Characteristics
-The user will have to know the basic functionalities of a browser, including how to  access a webpage. The user should be familiar with the basic functionality of a search engine. The user should also be able to use the keyboard to input a search term.
-
-# Functional Requirements
+## Functional Requirements
 
 1. General
    1. The user shall be able to perform a search by typing on a search bar across  all pages.
@@ -173,6 +164,7 @@ The user will have to know the basic functionalities of a browser, including how
    1. Discloses information about the publisher of that website.
 
 ## Non-functional Requirements
+
 1. The user shall be able to easily recognize the components and functionality of the web application.
 2. The user should be able to receive the suggestions on the search bar within a reasonable amount of time.
 3. The metadata should be presented in a clear and readable format.
@@ -180,15 +172,14 @@ The user will have to know the basic functionalities of a browser, including how
 
 
 
+## Requirements Details
 
 
-
-
-## Wikipedia Abstracts
+### Wikipedia Abstracts
 The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on Wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their API. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
 
-### Backend Abstracts
-You can extract the abstract using this url which gives you a .json object. Therefor you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
+#### Backend Abstracts
+You can extract the abstract using this url which gives you a .json object. Therefore you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
 
 ```python
 def get_abstract(page_id, language_code="en"):
@@ -205,20 +196,23 @@ abstract = get_abstract(wikpedia_page.pageid)
 wikipedia_link = wikpedia_page.full_url()
 ```
 
-### Frontend Abstracts
+#### Frontend Abstracts
 In the frontend there are not that many changes. First of all the model had to be changed. The `Entity` object has now two new attriutes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
 
 [[files/features/abstractArtist.png]]
 [[files/features/abstractArtwork.png]]
 
-## Youtube Videos
-
-### Backend Videos
 
 
-### Frontend Videos
 
-Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows wether one or multiple videos are available.
+### Youtube Videos
+
+#### Backend Videos
+
+
+#### Frontend Videos
+
+Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows whether one or multiple videos are available.
 
 
 
