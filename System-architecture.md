@@ -29,10 +29,6 @@ Original author: Jannik Schormann<br>
   - [Typescript interfaces](#typescript-interfaces)
   - [Data service](#data-service)
   - [Components](#components)
-- [Development guidelines](#development-guidelines)
-  - [Workflow and commit strategy](#workflow-and-commit-strategy)
-- [Installation and deployment](#installation-and-deployment)
-  - [Deployment](#deployment)
 
 
 # Introduction
