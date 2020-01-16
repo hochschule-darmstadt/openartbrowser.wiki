@@ -6,15 +6,15 @@ To start the frontend:
 - download and install Node.js.
 - open a terminal and install Angular CLI globally: `npm install -g @angular/cli`
 
-- for development mode: `ng serve` from artbrowser/app folder, app will be available in a browser on `localhost:4200`
+- for development mode: `npm run start:de` from artbrowser/app folder, app will be available in a browser on `localhost:4200/de` or you can use any other language supported by openartbrowser (eg. `npm run start:en`)
 
-- for deployment: `ng build --prod` on server and copy files to target directory
+- for deployment: `npm run build-locale` on server and copy files to target directory
 
 Frontend configuration:
 
-- default Elasticsearch url is 'http://openartbrowser.org/api/_search'
+- default Elasticsearch url is 'https://openartbrowser.org/api/{lang}/_search'
 
-- To change Elasticsearch url to another server, change the above url in `app/src/app/core/services/data.service.ts`
+- To change Elasticsearch url to another server, change the elasticEnvironment variable in  in `app/src/environments/environment.ts`
 
 - If you want to use the local elasticsearch docker container: `npm run start_docker`
 
