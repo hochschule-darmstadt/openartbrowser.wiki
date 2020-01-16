@@ -1,24 +1,16 @@
-# Developer guide
-openArtBrowser <http://openartbrowser.org> invites you to browse through the world of arts, enjoy beautiful artworks and learn interesting things. We provide paintings, drawings and sculptures all over the world and from many periods.
+Developer guide
+=================
 
-This project contains:
-
-- Scripts to crawl relevant data about artworks, artists, genres, locations, materials, motifs and movements from Wikidata
-
-- Scripts to preprocess the crawled data
-
-- Angular frontend
 
 ## Table of contents
+TODO: Table of Contents
 
-- [Workflow](#workflow)
-- [Tools](#tools)
-- [Loadtests](#loadtests)
-- [Multi language support](#multi-language-support)
-- [Configure a cronjob](#configure-a-cron-job)
-- [Naming conventions for the backend](#naming-conventions-for-the-backend)
 
-## Workflow
+
+
+
+# Development Workflow
+
 To structure the workflow we use github and the tools it provides.
 
 1. Always start with an Issue. If you have a feature you want to have implemented or you found a bug in the software write an Issue. There is a template for feature requests configured which provides a guideline how the issue should be structured. The following questions should be answered:
@@ -38,7 +30,7 @@ To structure the workflow we use github and the tools it provides.
 5. The same applies to the live system on push events to the protected master branch, with a little modification:
 The build will be deployed via SFTP, but has to be manually copied into the /www/html directory as an additional layer of security, to make sure the website in production is always healhty.
 
-## Tools
+# Tools
 - Backend: 
     - Elasticsearch
     - Nginx
@@ -64,6 +56,8 @@ The results can be found at the bottom in the [Results](#results) section.
 ```
 $ python3 -m pip install locustio
 ```
+
+
 ### Configuration
 The get requests which are fired can be defined in the TaskSet. This can be easily extended. More examples can be found in the Locust documentation. 
 Each request is executed with the same weight, this could be changed to give emphasis to special requests. The time in which the generated users are executing the given tasks can also be changed via the parameters.
@@ -98,6 +92,8 @@ The no-web flag tells locust not to use the web interface, the `-c` specifies th
 When using the web version, all generated test date can be found under the download tab.
 
 When using the `--no-web` flag, you must add `--csv=exampleName` to your command.
+
+
 
 ## Artillery.io
 
@@ -149,15 +145,17 @@ In the table below it means that 50% of the total requests to the given search i
 :-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:
 "GET /api/\_search?q=id:Q1187408"|126702|310|450|590|690|850|940|1000|1100|554000
 
-## Multi language support
+
+
+# Multi language support
 The website is translated in multiple languages, both the labels (UI) and the content (data). 
 
-### Client/Labels
+## Client/Labels
 To create the internationalization the i18n feature from angular is being used.  
 The translation files can be found under the folder `app/src/locale`.  
 The complete documentation, how you integrate and use it, can be found at the official documentation side: https://angular.io/guide/i18n
 
-#### Add new label 
+### Add new label 
 If you want to translate a new label, the container element for this label must have the `i18n` property like one of these examples:
 - `<h1 i18n="User welcome|An introduction header for this sample@@introductionHeader">  Hello i18n! </h1>`
 - `<ng-container i18n="Title|Description@@id"> Some translated label</ng-container>`  
@@ -174,7 +172,7 @@ Example:
    ...
 </trans-unit>
 ```
-#### Add new language 
+### Add new language 
 To present the website in a new language, first you must create a new `message.{{language}}.xlf` file in the folder `app/src/locale`. To do this you can copy and paste an existing xlf file.
 
 Now you must set the new language as `target-language` property to the `file` object in line 3:
@@ -249,6 +247,7 @@ To do this you must add a new `a` tag inside the menu element like an existing o
         </div>
       </li>
 ```
+
 ### Backend/Content  
 
 New languages can be added via the languageconfig.csv file, which is located in scripts/Wikidata Crawler.
@@ -318,7 +317,10 @@ The language data is extracted from wikidata and converted to .csv / .json forma
 
 After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indices for elasticsearch.
 
-### Configure a cron job
+
+
+# Configure a cron job
+
 Currently there are two tasks which are executed via cron. The certificate refresh (production and staging server) and the etl process (only staging server).
 You can add or edit the cronjobs with following command:
 > sudo crontab -e
@@ -339,13 +341,15 @@ minute hour day-of-month month day-of-week command
 Caution the crontab times are GMT+0 while the server time is GMT+1. This is why the run_etl.sh script will execute tuesday at 0:00. Additional information can be found on this link https://help.ubuntu.com/community/CronHowto.
 Also be aware that the crontab file needs an empty row at the bottom otherwise it may not work.
 
-### Naming conventions for the backend
+
+
+# Naming conventions for the backend
 * In the backend we use [pep-8](https://www.python.org/dev/peps/pep-0008/) for the python scripts as a coding convention
 * The javascript files in the backend have currently no coding conventions because they will be substituted at a later stage
 * Additionally all script, file and folder names should be in snake_case
 
 
-### Pre-commit installation for uniform code formatting and code quality checks
+## Pre-commit installation for uniform code formatting and code quality checks
 
 We use the pre-commit library (https://pre-commit.com/) to build pre-commit hooks in conjunction with prettier for frontend code formatting (javascript, typescript etc.) and black for backend code formatting (python) (backend javascript files are also formatted by prettier). 
 

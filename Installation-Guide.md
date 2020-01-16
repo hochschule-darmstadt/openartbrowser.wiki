@@ -1,6 +1,9 @@
-## Installation guide
+Installation guide
+==================
 
-### Frontend
+TODO: Table of contents
+
+# Frontend
 To start the frontend:
 
 - download and install Node.js.
@@ -18,7 +21,7 @@ Frontend configuration:
 
 - If you want to use the local elasticsearch docker container: `npm run start_docker`
 
-### Elasticsearch Docker Container
+## Elasticsearch Docker Container
 The repository provides a Dockerfile for building and running a local elasticsearch instance inside a docker container:
 
 - install docker
@@ -27,7 +30,7 @@ The repository provides a Dockerfile for building and running a local elasticsea
 
 More information about the Dockerfile can be found [here](../wiki/System-architecture#docker-elasticsearch).
 
-### Installation and configuration of Elasticsearch
+## Installation and configuration of Elasticsearch
 
 To install the Elasticsearch server pick the correct installation method for your operating system here: [Installing Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/install-elasticsearch.html).
 
@@ -59,9 +62,9 @@ The configuration for this can be found in `/etc/nginx/sites-enabled/default`
 
 With the new multilanguage feature the endpoints have changed and are not the same as in the picture above but the concept stays the same.
 
-### ETL process installation
+## ETL process installation
 
-#### Execution requirements
+### Execution requirements
 
 The scripts which extract data from wikidata for the openartbrowser are using the programming languages Python and JavaScript.
 To execute them following programs are required:
@@ -86,7 +89,7 @@ When python and node.js is installed the dependencies for the openartbrowser cod
 In order to install the dependencies run the install_etl.sh script.
 > ./install_etl.sh
 
-##### Python requirements
+### Python requirements
 
 To install all required python packages execute the following command in the script directory.
 If you run install_etl.sh this will be performed within the script.
@@ -97,14 +100,14 @@ If you run install_etl.sh this will be performed within the script.
 
 ---
 
-##### JavaScript requirements
+### JavaScript requirements
 
 All JavaScript files are located here: [/openartbrowser/scripts/data_manipulation](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/data_manipulation) . To install the requirements change to this directory in your local repository and execute:
 > npm install
 
-#### Configure data extraction
+### Configure data extraction
 
-##### Pywikibot configuration
+### Pywikibot configuration
 
 To be able to execute the art_ontology_crawler.py script you first have to configure the pywikibot installation. In the repository a [/openartbrowser/scripts/user-config.py](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/scripts/user-config.py) is provided which configures the user of the pywikibot. It is necessary that this file exists in order to run the script. The script will always use the user-config.py from the directory in which you executed the art_ontology_crawler.py script. So always execute this script from the `/scripts` directory.
 > python3 data_extraction/art_ontology_crawler.py
