@@ -28,10 +28,6 @@ Welcome to the openartbrowser wiki!
 	* [Typescript interfaces](../wiki/System-architecture#typescript-interfaces)
 	* [Data service](../wiki/System-architecture#data-service)
 	* [Components](../wiki/System-architecture#components)
-* [Development guidelines](../wiki/System-architecture#development-guidelines)
-	* [Workflow and commit strategy](../wiki/System-architecture#workflow-and-commit-strategy)
-* [Installation and deployment](../wiki/System-architecture#installation-and-deployment)
-	* [Deployment](../wiki/System-architecture#deployment)
 
 
 **[Installation guide](../wiki/Installation-Guide#installation-guide)**
