@@ -1,55 +1,38 @@
-# System architecture
+System architecture
+===================
 
-TODO: update ToC
+
+
+
 
 ## Contents
-- [System architecture](#system-architecture)
-  - [Contents](#contents)
-- [Introduction](#introduction)
-- [Architecture Overview](#architecture-overview)
-- [Backend](#backend)
-  - [Data source](#data-source)
-  - [Elasticsearch](#elasticsearch)
-  - [ETL scripts](#etl-scripts)
-    - [Overview of the ETL process](#overview-of-the-etl-process)
-    - [run_etl.sh](#runetlsh)
-    - [update_elasticsearch_production_from_staging.sh](#updateelasticsearchproductionfromstagingsh)
-    - [Data extraction](#data-extraction)
-    - [Data transformation: Ranking for Elasticsearch and merging intermediate JSON files](#data-transformation-ranking-for-elasticsearch-and-merging-intermediate-json-files)
-      - [YouTube video addition](#youtube-video-addition)
-      - [Split languages](#split-languages)
-    - [Upload to an Elasticsearch index](#upload-to-an-elasticsearch-index)
-  - [Docker Elasticsearch](#docker-elasticsearch)
-    - [Dockerfile](#dockerfile)
-    - [Running the Elasticsearch container](#running-the-elasticsearch-container)
-- [Frontend](#frontend)
-  - [Webserver](#webserver)
-  - [Angular](#angular)
-  - [Routing](#routing)
-  - [Typescript interfaces](#typescript-interfaces)
-  - [Data service](#data-service)
-  - [Components](#components)
+TODO: ToC
 
 
-## Introduction
+# Introduction
 
 openArtBrowser is a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures.
-This document describes the software architecture.
+This document describes the system architecture.
 
 
 
-## Architecture Overview
+# Architecture Overview
 
 The software architecture of openArtBrowser consists of the online Web application and an offline batch.  
 
 [[files/diagrams/Software_architecture.png]]
 Software architecture of openArtBrowser
 
-The online Web application is designed as a two-layer architecture with the presentation and application logic being implemented in HTML10 / CSS11 / TypeScript using the Angular Web application framework. The datastore is implemented using the search engine Elasticsearch. Queries to the datastore are executed very fast within a few milliseconds.
+The online Web application is designed as a two-layer architecture with the presentation and application logic being implemented in HTML / CSS / TypeScript using the Angular Web application framework. The datastore is implemented using the search engine Elasticsearch. Queries to the datastore are executed very fast within a few milliseconds.
+
 The offline batch implements a semantic ETL (extract, transform, load) process, which can be seen as the curation process of the arts data. In this process, relevant data is extracted from the knowledge base (Wikidata), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process can be started regularly (e.g., weekly) and executes for more than 24 hours. This relatively poor performance is due to the response time of the Wikidata server. However, this does by no means affect the performance of the online Web application. 
+
 Semantic ETL is implemented with the Python programming language15. For extracting relevant data from Wikidata, the Python framework Pywikibot16 is used. Extraction is based on the data model as depicted below. 
+
 Data cleansing is an important part of the extraction process. Since Wikidata attributes are not statically typed and Wikidata is crowdsourced, the quality of entries varies considerably. During the extraction process, a syntactic quality check is performed and data entries which do not conform to the expected data types are omitted. For example, references from artworks to artists which are no proper Wikidata links are omitted. The same applies for inception dates which are no integer numbers. Extracted data is stored as JSON files.
+
 Semantic enrichment means adding value to the raw data. This includes computing custom ranks of artworks and all facets. All ranks are normalized to values between 0 and 1 and get evenly distributed, so that the median always gets the rank 0.5. This enables comparing the ranks of artworks, artists, movements, genres, motifs, etc. Semantic enrichment also includes adding data from other sources, e.g., Wikipedia, Youtube, Iconclass, etc. 
+
 Transformation means storing the arts data in a format required by the datastore (Elasticsearch). In this case, this is a JSON format which reflects the data model as depicted in Fig. 1. Associations between entities are represented as arrays of Wikidata IDs.
 Finally, loading is the step of updating the Elasticsearch index with newly extracted data. This is done using the Elasticsearch Update API which ensures continuous operation of the Web application. 
 
@@ -98,6 +81,11 @@ If we had blindly included hierarchical search according to the “instance of�
 - Quantity: We also took into consideration, how frequently certain attributes are being tagged in Wikidata. For example, the Attribute “Iconclass notation” of artworks is relevant for expert users of openArtBrowser, since it indicates the iconography of artworks. The data quality is also good. Insofar, iconography would be a candidate for another facet. However, Iconclass notation is so rarely tagged so that it would be frustrating for a user to select this facet and then being able to navigate to only one or two other artworks. 
 
 It is worth noting that all three criteria, requirements, quality and quantity, may vary over time. Therefore, adapting the data model should be considered regularly. 
+
+
+
+
+
 
 
 # Backend: Offline Batch
@@ -274,7 +262,9 @@ Like mentioned previously all these steps are also done by the `docker_elastic.s
 
 After newly building the container, there is a possibility that an old instance is still running. This instance will killed by the script as well. Alternatively this can be done by running `docker rm -f elastic-dev`.  
 
-# Frontend
+
+
+# Frontend: Online Web Application
 
 ## Webserver
 The openartbrowser is being served by an [nginx webserver](https://www.nginx.com/).

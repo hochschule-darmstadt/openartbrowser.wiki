@@ -128,20 +128,25 @@ In this section, we specify requirements formally.
 ## Functional Requirements
 
 1. General
-   1. The user shall be able to perform a search by typing on a search bar across  all pages.
-      1. The search engine should give suggestions determined by the input given by the user.
-      2. The suggestions are classified into different categories (artwork, artist, location, movement, material, genre, and object)
+	1. openArtBrowser shall provide the means to browse from a collection of various different artworks which includes paintings, drawings and sculptures.
+	2. The application shall be multilingual including English, German, Italian, French, and Spanish.
+	3. It shall be a responsive Web application to be used on various devices, including desktops, tablet computers and smartphones.
+  2. It shall provide the means to browse the collection of artworks through various topics related to the artworks including artists, genres, locations, materials used, movements and objects depicted.
+  3. It shall provide a detailed view of the artwork and additional information about the artwork including the title, description, artist, year of inception, location, genre, movement, material, object depicted, country of origin and dimension.
+  4. It shall provide suggestions for artworks or other categories related to the artwork for the user.
+  5. The user shall be able to search for artworks by typing into a search bar and is given suggestions based on the input. The search  bar shall be available from all  all pages.
+      1. The search engine shall give suggestions determined by the input given by the user.
+      2. The suggestions shall be classified into different categories (artwork, artist, location, movement, material, genre, and object)
       3. When the user clicked on a suggestion and the suggestion is an artwork, the user shall be redirected to the artwork page.
       4. When the user clicked on a suggestion and the suggestion is not an artwork, a chip containing the term of the suggestion will be added to the search bar and the user shall be redirected to the corresponding page.
       5. When the user performs a search of the term without clicking any suggestion, a chip containing the term will be added to the search bar and the user shall be redirected to the result page.
-      6. When multiple chips are present, the user shall be able to perform a wildcard search with the chips and they should also be redirected to the result page.
+      6. When multiple chips are present, and AND connected searh shall be performed.
+      7. The user shall be able to perform a wildcard search.
    2. The user shall be able to navigate to the homepage and impressum using a drop down menu on all pages.
 2. Homepage
-   1. The user shall be able to search for topics (refer to point A.a.ii) by typing into a search bar.
-      1. The search engine is identical to the search engine described in point A.
-   2. The user shall be able to browse through different suggestions for artworks classified in different categories (refer to point A.a.ii).
+   2. The user shall be able to browse through different suggestions for artworks classified in different categories.
       1. When the user clicked on a suggestion, they should be redirected to a page detailing the suggestion.
-      2. The suggestions in every category shall change every 10 seconds. The timer resets when the user manually slide the suggestion.
+      2. The suggestions in every category shall change  regularly (e.g., every 10 seconds). The timer resets when the user manually slide the suggestion.
 3. Artwork Page
    1. The user shall be able to inspect an image of the artwork along with its metadata.
       1. The image of the topic is the focal point of the page.
@@ -150,7 +155,7 @@ In this section, we specify requirements formally.
       4. The metadata is shown at the bottom of the image.
       5. Metadata with its own page are presented as hyperlinks, which shall redirect the user to the page.
    2. The user shall be able to browse through different suggestions of artworks related to the artwork described by the page.
-      1. The suggestions are classified into different categories(refer to point A.a.ii, including “All”).
+      1. The suggestions are classified into different categories.
       2. The suggestions are strictly related to the artwork.
       3. The suggestions inside a category are sorted by the amount of relations they have with the artwork.
       4. The relations of the suggested artworks with the artwork are shown and highlighted below the suggested artwork.
@@ -159,11 +164,13 @@ In this section, we specify requirements formally.
       1. The metadata is shown at the left side of the image.
       2. Metadata with its own page are presented as hyperlinks, which should redirect the user to the page.
    2. The user shall be able to browse through artworks related to the topic.
-5. Result Page
+5. Search Result Page
    1. The user shall be able to browse through different artworks related to the term or chips submitted.
       1. When the user clicked on a suggestion, they will be redirected to a page containing the particular topic.
 6. Impressum
    1. Discloses information about the publisher of that website.
+
+
 
 ## Non-functional Requirements
 
@@ -199,7 +206,7 @@ wikipedia_link = wikpedia_page.full_url()
 ```
 
 #### Frontend Abstracts
-In the frontend there are not that many changes. First of all the model had to be changed. The `Entity` object has now two new attriutes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
+The `Entity` object has  attributes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
 
 [[files/features/abstractArtist.png]]
 [[files/features/abstractArtwork.png]]
