@@ -1,13 +1,21 @@
 Requirements
 ============
 
-TODO: Table of contents
+- [Requirements](#requirements)
+- [Introduction](#introduction)
+- [User Interaction Concept](#user-interaction-concept)
+  - [Homepage](#homepage)
+  - [Facets](#facets)
+    - [Artworks](#artworks)
+  - [Related Artworks](#related-artworks)
+  - [Semantic Search](#semantic-search)
+- [Requirements specification](#requirements-specification)
+  - [Functional Requirements](#functional-requirements)
+  - [Non-functional Requirements](#non-functional-requirements)
 
+# Introduction
 
-#  Introduction
-
-openArtBrowser is a Web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data, namely from Wikidata, and Wikimedia Commons, and its source code is open source.
-
+The openArtBrowser is a web application for educating in visual art, fascinating users for paintings, drawings and sculptures. OpenArtBrowser is solely based on linked open data, namely from Wikidata, and Wikimedia Commons, and its source code is open source and licensed under the MIT license.
 
 OpenArtBrowser serves two use cases:
 
@@ -15,7 +23,7 @@ OpenArtBrowser serves two use cases:
 2. Browsing: The user has no need for speciﬁc information but wants to be inspired by art, e.g., looking at artworks that fascinate him or her and learn interesting aspects.
 
 With openArtBrowser, we pursue the following goals:
-   
+
 1. Learning with fun: The user shall learn new aspects of visual art in a joyful and playful manner.
 2. Open Data: All data about visual art shall be from open sources.
 3. Serendipity: The user shall discover new aspects of art out of curiosity, without actively searching for it. Also regular users shall be surprised by unexpected findings over and over again. 
@@ -35,7 +43,7 @@ In this section, we introduce the user interaction concept of openArtBrowser by 
 The homepage of openArtBrowser provides two prominent elements:
 
 1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
-2.  Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
+2. Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
 The home page changes appearance each time the page is visited or re-loaded. 
 
 
@@ -46,7 +54,7 @@ Different appearances of the openArtBrower homepage
 ## Facets
 
 The following search facets are provided:
-    
+
 1. Artwork: Concrete paintings, drawings, or sculptures, e.g., “Prayer before the meal” by Quirijn van Brekelenkam
 2. Artist: painter or sculptor, e.g., Leonardo da Vinci
 3. Movement: Artistic movement, e.g., land art
@@ -62,7 +70,7 @@ Each facet has a unique icon which is used consistently throughout the applicati
 Search facets on the homepage
 
 
-For each facet there are pages with interesting details. For example, on artist pages the birth dates and death dates and of artists, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. 
+For each facet there are pages with interesting details. **ToDo: Check this sentence** For example, on artist pages the birth dates, death dates, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. 
 
 [[files/diagrams/Artist_motif_page.png]]
 Examples of artist page (Leonardo da Vinci) and motif page (mother)
@@ -70,7 +78,7 @@ Examples of artist page (Leonardo da Vinci) and motif page (mother)
 
 ### Artworks
 
-The focus of openArtBrowser is on artworks. When selecting an artwork in a facet page, then the respective artwork page is opened. See  example in figure below. Depicted is the upper part of the artwork page. The lower part is described below.
+The focus of openArtBrowser is on artworks. When selecting an artwork in a facet page, then the respective artwork page is opened. See example in figure below. Depicted is the upper part of the artwork page. The lower part is described below.
 The upper part of the artwork page contains a depiction of the artwork itself and metadata. When expanding the image in full-screen mode, a high resolution image is loaded which can be zoomed to inspect details. 
 The metadata contains details about the artist, the location, and the inception of the artwork. To focus on the painting itself, more metadata are hidden when opening an artwork page but can be displayed with one click as shown in the following figure. 
 
@@ -98,7 +106,7 @@ In all pages of the Web application, the search bar can be used. While the user 
 Search bar with semantic autosuggest when typing “vi…”
 
 
-In the example, the user is typing the letters “vi…”. Various artworks, artists, materials, genres and motifs are displayed which contain the letters “vi” (case-insensitive), grouped according to their facet. The matching letters “vi” are highlighted (in green). A sophisticated heuristic ranking selects a limited number (here 10) of suggestions from a potentially very large number of matches.  Ranking criteria include:
+In the example, the user is typing the letters “vi…”. Various artworks, artists, materials, genres and motifs are displayed which contain the letters “vi” (case-insensitive), grouped according to their facet. The matching letters “vi” are highlighted (in green). A sophisticated heuristic ranking selects a limited number (here 10) of suggestions from a potentially very large number of matches. Ranking criteria include:
 
 1. Ranking of artworks and facets: The ranking heuristics include: The more information available for an artwork the higher its rank; the more artworks exist for a facet the higher its rank.
 2. Position of match: The ranking heuristics include: Matches at the beginning of the first word (e.g., “Virgin Mary”) are ranked higher than matches at the beginning of another word (e.g., “architectural view”), which are, again, ranked higher than matches within words (e.g., “David”).
@@ -131,23 +139,23 @@ In this section, we specify requirements formally.
 	1. openArtBrowser shall provide the means to browse from a collection of various different artworks which includes paintings, drawings and sculptures.
 	2. The application shall be multilingual including English, German, Italian, French, and Spanish.
 	3. It shall be a responsive Web application to be used on various devices, including desktops, tablet computers and smartphones.
-  2. It shall provide the means to browse the collection of artworks through various topics related to the artworks including artists, genres, locations, materials used, movements and objects depicted.
-  3. It shall provide a detailed view of the artwork and additional information about the artwork including the title, description, artist, year of inception, location, genre, movement, material, object depicted, country of origin and dimension.
+  2. It shall provide the means to browse the collection of artworks through various topics related to the artworks including artists, genres, locations, materials used, movements and motifs depicted.
+  3. It shall provide a detailed view of the artwork and additional information about the artwork including the title, description, artist, year of inception, location, genre, movement, material, motifs depicted, country of origin and dimension.
   4. It shall provide suggestions for artworks or other categories related to the artwork for the user.
-  5. The user shall be able to search for artworks by typing into a search bar and is given suggestions based on the input. The search  bar shall be available from all  all pages.
+  5. The user shall be able to search for artworks by typing into a search bar and is given suggestions based on the input. The search bar shall be available from all pages.
       1. The search engine shall give suggestions determined by the input given by the user.
       2. The suggestions shall be classified into different categories (artwork, artist, location, movement, material, genre, and object)
       3. When the user clicked on a suggestion and the suggestion is an artwork, the user shall be redirected to the artwork page.
       4. When the user clicked on a suggestion and the suggestion is not an artwork, a chip containing the term of the suggestion will be added to the search bar and the user shall be redirected to the corresponding page.
       5. When the user performs a search of the term without clicking any suggestion, a chip containing the term will be added to the search bar and the user shall be redirected to the result page.
-      6. When multiple chips are present, and AND connected searh shall be performed.
+      6. When multiple chips are present, and AND connected search shall be performed.
       7. The user shall be able to perform a wildcard search.
-   2. The user shall be able to navigate to the homepage and impressum using a drop down menu on all pages.
+   6. The user shall be able to navigate to the homepage and impressum using a drop down menu on all pages.
 2. Homepage
-   2. The user shall be able to browse through different suggestions for artworks classified in different categories.
+   1. The user shall be able to browse through different suggestions for artworks classified in different categories.
       1. When the user clicked on a suggestion, they should be redirected to a page detailing the suggestion.
-      2. The suggestions in every category shall change  regularly (e.g., every 10 seconds). The timer resets when the user manually slide the suggestion.
-3. Artwork Page
+      2. The suggestions in every category shall change regularly (e.g., every 10 seconds). The timer resets when the user manually slide the suggestion.
+3. Artwork page
    1. The user shall be able to inspect an image of the artwork along with its metadata.
       1. The image of the topic is the focal point of the page.
       2. When clicked the image is enlarged and covers the whole page.
@@ -160,7 +168,7 @@ In this section, we specify requirements formally.
       3. The suggestions inside a category are sorted by the amount of relations they have with the artwork.
       4. The relations of the suggested artworks with the artwork are shown and highlighted below the suggested artwork.
 4. Pages for other categories
-   1. The user shall be able to inspect an image of/depicting the topic along with its metadata.
+   1. The user shall be able to inspect an image of/depicting **ToDo: Isn't depicting enough here?** the topic along with its metadata.
       1. The metadata is shown at the left side of the image.
       2. Metadata with its own page are presented as hyperlinks, which should redirect the user to the page.
    2. The user shall be able to browse through artworks related to the topic.
@@ -174,11 +182,7 @@ In this section, we specify requirements formally.
 
 ## Non-functional Requirements
 
-1. The response time shall be less than 1s for all user interactions with a state-of-the-art network connection.
+1. The response time shall be less than one second for all user interactions with a state-of-the-art network connection.
 2. The user shall be able to easily recognize the components and functionality of the web application.
 2. The user should be able to receive the suggestions on the search bar within a reasonable amount of time.
 3. The metadata should be presented in a clear and readable format.
-
-
-
-
