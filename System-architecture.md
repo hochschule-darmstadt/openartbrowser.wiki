@@ -13,6 +13,7 @@ System architecture
     - [Overview of the ETL process](#overview-of-the-etl-process)
     - [run_etl.sh](#runetlsh)
     - [run_update_production.sh](#runupdateproductionsh)
+    - [data_extraction_statistics.sh](#dataextractionstatisticssh)
     - [Data extraction](#data-extraction)
     - [Data transformation: Ranking and merging intermediate JSON files](#data-transformation-ranking-and-merging-intermediate-json-files)
       - [YouTube video addition](#youtube-video-addition)
@@ -141,6 +142,10 @@ The script is logged to the crawler logger channel in the openartbrowser slack.
 
 It is mandatory to import the slack credentials into the openartbrowser/scripts directory, otherwise the logging won't work.
 The credentials are located in the nextcloud folder documents/Implementation/crawler_log_slack_credentials.
+
+### data_extraction_statistics.sh
+
+This script extracts information which is used in the ETL measurement spreadsheets on the nextcloud documents/Implementation/etl_measurements.
 
 ### Data extraction
 
