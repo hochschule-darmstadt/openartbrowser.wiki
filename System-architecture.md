@@ -78,15 +78,15 @@ Wikidata entry for Mona Lisa
 Every Wikidata entry has a unique identifier (here Q12418) and a label in various languages. All information is stored as key-value-pairs where keys are pre-defined properties, e.g. creator (P170), and values are either references to other Wikidata items, e.g., Leonardo da Vinci (Q762), or literals like a concrete birth date.
 
 Wikidata is rich in information, both in terms of number of items and number of attributes for each item. The entry for Mona Lisa contains more than 200 attributes, including all links to Wikipedia pages about Mona Lisa. 
-From Wikidata, we extract the following entities (current status of the data extraction from 06.01.2020):
+From Wikidata, we extract the following entities (current status of the data extraction from 20.01.2020):
 
-- 178,639 artworks, e.g., Mona Lisa
-- 26,927 motifs, e.g., mountains
-- 20,640 artists, e.g., Leonardo da Vinci
-- 7,297 locations, e.g., Louvre Museum
-- 723 materials, e.g., oil paint
+- 181,464 artworks, e.g., Mona Lisa
+- 27,079 motifs, e.g., mountains
+- 20,706 artists, e.g., Leonardo da Vinci
+- 7,341 locations, e.g., Louvre Museum
+- 725 materials, e.g., oil paint
 - 319 genres, e.g., portrait
-- 270 movements, e.g., Renaissance
+- 269 movements, e.g., Renaissance
 
 
 ## Data Model
@@ -94,7 +94,7 @@ From Wikidata, we extract the following entities (current status of the data ext
 For those entities, we selected attributes of interest. The following figure shows the data model of openArtBrowser, i.e., all entities, their attributes and associations as a UML class diagram. 
 
 [[files/diagrams/Datamodel.png]]
-Data model (ToDo: Add wikipediaLink, abstract, iconclass, youtube)
+Data model (ToDo: Add wikipediaLink, abstract, iconclasses, videos)
 
 The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
 
