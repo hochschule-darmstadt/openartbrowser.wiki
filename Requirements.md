@@ -70,7 +70,7 @@ Each facet has a unique icon which is used consistently throughout the applicati
 Search facets on the homepage
 
 
-For each facet there are pages with interesting details. **ToDo: Check this sentence** For example, on artist pages the birth dates, death dates, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. 
+For each facet there are pages with interesting details. For example, on artist pages the birth dates, death dates, their citizenship, artistic movements etc. are displayed. In the lower part of the pages, artworks are shown which match the facet. E.g., on the page for the motif “mother”, depictions of mothers are shown. Sliders allow to show more artworks which do not fit on one page. An animation moves the sliders from time to time. 
 
 [[files/diagrams/Artist_motif_page.png]]
 Examples of artist page (Leonardo da Vinci) and motif page (mother)
@@ -168,7 +168,7 @@ In this section, we specify requirements formally.
       3. The suggestions inside a category are sorted by the amount of relations they have with the artwork.
       4. The relations of the suggested artworks with the artwork are shown and highlighted below the suggested artwork.
 4. Pages for other categories
-   1. The user shall be able to inspect an image of/depicting **ToDo: Isn't depicting enough here?** the topic along with its metadata.
+   1. The user shall be able to inspect an image depicting the topic along with its metadata.
       1. The metadata is shown at the left side of the image.
       2. Metadata with its own page are presented as hyperlinks, which should redirect the user to the page.
    2. The user shall be able to browse through artworks related to the topic.
