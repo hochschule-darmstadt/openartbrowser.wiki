@@ -521,7 +521,7 @@ The `Entity` object has  attributes `abstract` and `wikipediaLink`. These get fi
 ## Youtube Videos
 
 ### Backend 
-Videos are collected manually inside `youtube-videos.csv` file inside the data manilpulation folder. The attributes needed are the the id of the video (eg https://www.youtube.com/watch?v=**dQw4w9WgXcQ**), the entity's QID and the video title (optional). The video information is added to the extracted data in `script_add_youtube_videos.py`.
+Videos are collected manually inside `youtube-videos.csv` file inside the data manilpulation folder. The attributes needed are the the id of the video (eg youtube.com/watch?v=**dQw4w9WgXcQ**), the entity's QID and the video title (optional). The video information is added to the extracted data in `script_add_youtube_videos.py`.
 
 ### Frontend 
 
