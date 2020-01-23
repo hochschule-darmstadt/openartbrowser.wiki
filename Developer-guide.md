@@ -3,10 +3,29 @@ Developer guide
 
 
 ## Table of contents
-TODO: Table of Contents
 
-
-
+- [Developer guide](#developer-guide)
+  - [Table of contents](#table-of-contents)
+- [Development Workflow](#development-workflow)
+- [Tools](#tools)
+  - [Loadtests](#loadtests)
+  - [Locust](#locust)
+    - [Installation](#installation)
+    - [Configuration](#configuration)
+    - [Start Test](#start-test)
+  - [Artillery.io](#artilleryio)
+    - [Installation](#installation-1)
+    - [Configuration](#configuration-1)
+    - [Start Test](#start-test-1)
+  - [Results](#results)
+- [Multi language support](#multi-language-support)
+  - [Client/Labels](#clientlabels)
+    - [Add new label](#add-new-label)
+    - [Add new language](#add-new-language)
+    - [Backend/Content](#backendcontent)
+- [Configure a cron job](#configure-a-cron-job)
+- [Naming conventions for the backend](#naming-conventions-for-the-backend)
+  - [Pre-commit installation for uniform code formatting and code quality checks](#pre-commit-installation-for-uniform-code-formatting-and-code-quality-checks)
 
 
 # Development Workflow
@@ -59,7 +78,7 @@ $ python3 -m pip install locustio
 
 
 ### Configuration
-The get requests which are fired can be defined in the TaskSet. This can be easily extended. More examples can be found in the Locust documentation. 
+The get requests which are fired can be defined in the TaskSet. This can be easily extended. More examples can be found in the [Locust documentation](https://docs.locust.io/en/stable/). 
 Each request is executed with the same weight, this could be changed to give emphasis to special requests. The time in which the generated users are executing the given tasks can also be changed via the parameters.
 
 ### Start Test
@@ -114,6 +133,7 @@ loadtests/artillery/test.yml
 It has the exact same functionality as the locust test file. 
 A flow of actions is defined which is executed by each user. 
 The duration and arrival rate define the time the phase is executed and how many virtual users arrive every second.
+More information and examples can be found in the [Artillery Documentation](https://artillery.io/docs/).
 
 ### Start Test
 To run the test simply enter:
