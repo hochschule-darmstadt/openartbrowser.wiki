@@ -172,9 +172,7 @@ When all JSONs were generated merge them with the script_flatten_rank.js script.
 The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. In order to do this go to the next section.
 
 #### YouTube video addition
-Videos which shall be displayed for artworks, artists or movements are manually selected and stored in youtube_videos.csv. If you want to add videos, just append them to the file with the attributes YoutubeId, Q-Id & video title. Videos must be in English and should not be too long.
-
-The embed links can be added to art_ontology.json with script_add_youtube_videos.py. You can trigger an optional check against the YouTube API to detect broken links. Provide an API access key in google_dev_key.txt inside the data_manipulation folder. Broken IDs will be logged to a file.
+The embed links are added to art_ontology.json with script_add_youtube_videos.py. An optional check against the YouTube API to detect broken links can be triggered by using the -c flag when calling the script. An API access key provided in google_dev_key.txt inside the data_manipulation folder is needed to do this check. Broken IDs will be logged to a file.
 
 #### Split languages
 For the multilanguage feature the art_ontology.json contains all given language attributes (e. g. label_en, label_de etc.) which have to be splitted. The split_languages.py script uses the art_ontology.json which is splitted into different art_ontology_**languagecode**.json files. These files are uploaded to the Elasticsearch server.
@@ -527,9 +525,8 @@ ToDo: Add content (?)
 
 ### Frontend 
 
-Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tap shows whether one or multiple videos are available.
+Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2). An icon next to the More Tab shows whether one or multiple videos are available.
 
 
-The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) to prevent Cross Site Scripting. 
-In the typescripts `Onint` method it is verified if a video for the given `entity` exists. If so a the `videoUrl` is assigned to the `safeUrl` with the Methode `getTrustedUrl`. The `getTrustedUrl` method sanitizes the url that is provide in the `youtube_videos.csv`.
-To check wether videos are still existing and to prevent broken video links the Method `validateVideoExists` validates that the links are not broken.
+The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) in order to safely baypass Angular's Cross Site Scripting protection.
+To check whether videos are still existing and to prevent broken video links the method `validateVideoExists` loads the video's preview picture, which can be used to validate the existence of the video. If a broken video is found, it will not be displayed. 
