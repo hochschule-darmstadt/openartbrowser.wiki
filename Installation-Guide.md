@@ -1,7 +1,17 @@
 Installation guide
 ==================
 
-TODO: Table of contents
+- [Installation guide](#installation-guide)
+- [Frontend](#frontend)
+  - [Elasticsearch Docker Container](#elasticsearch-docker-container)
+  - [Installation and configuration of Elasticsearch](#installation-and-configuration-of-elasticsearch)
+  - [ETL process installation](#etl-process-installation)
+    - [Execution requirements](#execution-requirements)
+    - [Python requirements](#python-requirements)
+    - [JavaScript requirements](#javascript-requirements)
+    - [Configure data extraction](#configure-data-extraction)
+    - [Pywikibot configuration](#pywikibot-configuration)
+
 
 # Frontend
 To start the frontend:
