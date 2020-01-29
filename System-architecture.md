@@ -1,7 +1,7 @@
 System architecture
 ===================
 
-- [System architecture](#system-architecture)
+
 - [Introduction](#introduction)
 - [Architecture Overview](#architecture-overview)
   - [Linked Open Data Source](#linked-open-data-source)
@@ -38,7 +38,6 @@ System architecture
     - [Frontend](#frontend-1)
 
 # Introduction
-ToDo: Maybe remove the first sentence since it is also mentioned in the requirements?
 
 The openArtBrowser is a web application for educating in visual art, fascinating users for paintings, drawings and sculptures.
 This document describes the system architecture.
