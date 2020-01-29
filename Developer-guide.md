@@ -2,10 +2,6 @@ Developer guide
 =================
 
 
-## Table of contents
-
-- [Developer guide](#developer-guide)
-  - [Table of contents](#table-of-contents)
 - [Development Workflow](#development-workflow)
 - [Tools](#tools)
   - [Loadtests](#loadtests)
