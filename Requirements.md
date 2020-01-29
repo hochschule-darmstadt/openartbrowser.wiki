@@ -1,7 +1,7 @@
 Requirements
 ============
 
-- [Requirements](#requirements)
+
 - [Introduction](#introduction)
 - [User Interaction Concept](#user-interaction-concept)
   - [Homepage](#homepage)
