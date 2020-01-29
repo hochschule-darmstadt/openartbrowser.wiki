@@ -1,7 +1,7 @@
-Installation guide
+Installation Guide
 ==================
 
-- [Installation guide](#installation-guide)
+
 - [Frontend](#frontend)
   - [Elasticsearch Docker Container](#elasticsearch-docker-container)
   - [Installation and configuration of Elasticsearch](#installation-and-configuration-of-elasticsearch)
