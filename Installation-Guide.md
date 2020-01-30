@@ -34,8 +34,8 @@ Frontend configuration:
 ## Elasticsearch Docker Container
 The repository provides a Dockerfile for building and running a local elasticsearch instance inside a docker container:
 
-- install docker
-- build and run the image via the provided helper script: `scripts/docker_elastic.sh`
+- install docker 
+- build and run the image via the provided helper script: `scripts/docker_elastic.sh` or `scripts/docker_elastic.bat`
 - the script will kill old instances of the docker container
 
 More information about the Dockerfile can be found [here](../wiki/System-architecture#docker-elasticsearch).
@@ -64,7 +64,7 @@ sudo systemctl start elasticsearch.service
 
 Further information about this can be found here: [Starting Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/starting-elasticsearch.html)
 
-The nginx server forwards every search query to the Elasticsearch server (Nginx is the reverse proxy for Elasticsearch). The reason for this is that the Elasticsearch server must not be accessed from the outside via its REST interface. If this would be possible anyone could delete indices, documents, snapshots and so on.
+The Nginx server forwards every search query to the Elasticsearch server (Nginx is the reverse proxy for Elasticsearch). The reason for this is that the Elasticsearch server must not be accessed from the outside via its REST interface. If this would be possible anyone could delete indices, documents, snapshots and so on.
 
 [[files/software-architecture/ElasticSearchNginxAngularFrontend.png]]
 
