@@ -36,6 +36,9 @@ System architecture
   - [Youtube Videos](#youtube-videos)
     - [Backend](#backend-1)
     - [Frontend](#frontend-1)
+- [Usage Analytics](#usage-analytics)
+  - [Accessing the statistics](#accessing-the-statistics)
+  - [Frontend Implementation](#frontend-implementation)
 
 # Introduction
 
@@ -564,3 +567,13 @@ Videos are displayed for Artworks (max. 3), Artist (max. 2) and Movement (max. 2
 
 The Frontend for the Youtube Videos consists of the Video Component. The videos are loaded in the html (`video.component.html`) section via an iframe. The iframe uses as `src` the `safUrl` tag that is defined in the typescript file (`video.component.ts`) in order to safely baypass Angular's Cross Site Scripting protection.
 To check whether videos are still existing and to prevent broken video links the method `validateVideoExists` loads the video's preview picture, which can be used to validate the existence of the video. If a broken video is found, it will not be displayed. 
+
+# Usage Analytics
+This project uses [Matomo](https://github.com/matomo-org/matomo) as usage analytics service. It is runs inside a docker container on the productive server and can be reached via this URL: https://openartbrowser.org/api/analytics/ 
+It tracks the visited sites, the usage of some specific actions and the search terms of the users.
+
+## Accessing the statistics
+The [dashbaord](https://openartbrowser.org/api/analytics/index.php) can be used to view the usage statistics. Credentials are stored on the projects private cloud storage. Make sure to select "Openartbrowser" as property since statistics are also tracked on the staging server.
+
+## Frontend Implementation
+The [Angulartics2 module](https://github.com/angulartics/angulartics2) is used in the frontend to track user actions and send it to the server. It is initialized inside the `analytics` component. Site usages are tracked automatically by the plugin by listening to router events. Tracking of actions and search requests has to be triggered in the relevant components ([Guide](https://github.com/angulartics/angulartics2#tracking-events-in-the-code)).
