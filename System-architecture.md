@@ -252,7 +252,7 @@ RUN node script_artworks_rank.js && \
 ```
 Eventually this stage generates the `art_ontology.json` that will be used by the next stage.
 
-The fourth stage is called `post_data_ranking` and expects the `art_ontology.json` as input. Two main operations are done in this stage: relevant youtube data is merged into the `art_ontology.json` file via add_youtube_videos.py and the .json file itself is split into our supported languages (f.e. `art_ontology_en.json`) as a preperation step to create the elasticsearch indices. Therefore those generated languages files are transported to the root directory afterwards to reduce workload for the elasticsearch_helper.py
+The fourth stage is called `post_data_ranking` and expects the `art_ontology.json` as input. Two main operations are done in this stage: relevant youtube data is merged into the `art_ontology.json` file via add_youtube_videos.py and the .json file itself is split into our supported languages (f.e. `art_ontology_en.json`) as a preperation step to create the Elasticsearch indices. Therefore those generated languages files are transported to the root directory afterwards to reduce workload for the elasticsearch_helper.py
 
 ```dockerfile
 FROM python:3 as post_data_ranking
@@ -279,9 +279,9 @@ RUN ["python", "data_manipulation/split_languages.py", "-d"]
 COPY ["./crawler_output/", "/root/crawler_output/"]
 ```
 
-The final stage builds the actual elasticsearch docker container that can be run afterwards.
-The image itself is build upon the official elasticsearch docker image, which itself is build upon CentOS.
-In the first step the needed python requirements are installed, the elasticsearch configuration `elastsearch.yml` is copied from the repository into the container as well as the directories that are required by this configuration. 
+The final stage builds the actual Elasticsearch docker container that can be run afterwards.
+The image itself is build upon the official Elasticsearch docker image, which itself is build upon CentOS.
+In the first step the needed python requirements are installed, the Elasticsearch configuration `server_elasticsearch.yml` is copied from the repository into the container as well as the directories that are required by this configuration. 
 In the end all the scripts from `scripts/upload_to_elasticsearch` are copied from the repository into the containers working directory. These scripts will be used to load the data created from `post_data_ranking` into the 
 elasticsearch service. The execution of those scripts are not explicitely done via the dockerfile, but are instead executed within the shell script `docker_elastic.sh`, which you should use instead of manually executing the dockerfile 
 
@@ -324,7 +324,7 @@ docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" --name "ela
 ```
 This runs the Elasticsearch server as a single-node instance, exposes the API ports 9200 and 9300 to the host machine, and names the container *elastic-dev*. As soon as the Elasticsearch server successfully started you can run the `elasticsearch_helper.py` script inside the docker container to load the data into Elasticsearch: 
 ```bash 
-docker exec elastic-dev python3 /app/elasticsearch_helper.py /master_flat.json
+docker exec elastic-dev python3 /app/upload_to_elasticsearch/elasticsearch_helper.py /app/crawler_output/art_ontology.json
 ```
 
 Like mentioned previously all these steps are also done by the `docker_elastic.sh` script and therefore there is no need to do this manually all the time.
