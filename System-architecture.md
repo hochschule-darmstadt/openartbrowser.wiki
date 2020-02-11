@@ -96,7 +96,7 @@ From Wikidata, we extract the following entities (current status of the data ext
 For those entities, we selected attributes of interest. The following figure shows the data model of openArtBrowser, i.e., all entities, their attributes and associations as a UML class diagram. 
 
 [[files/diagrams/Datamodel.png]]
-Data model (ToDo: Add wikipediaLink, abstract, iconclasses, videos)
+Data model
 
 The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
 
