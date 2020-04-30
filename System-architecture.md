@@ -201,7 +201,7 @@ Everything else is documented well in the script itself.
 Uploading the generated art_ontology_**languagecode**.json to the Elasticsearch server is currently the last step in the ETL process.
 
 ## Docker Elasticsearch
-The Dockerfile `scripts/Dockerfile` provided by the repository can be used to run a local Elasticsearch instance inside a docker container. The whole building and running process can be done by running the `scripts/docker_elastic.sh`
+The Dockerfile `scripts/Dockerfile` provided by the repository can be used to run a local Elasticsearch instance inside a docker container. The whole building and running process can be done by running the `scripts/docker_elastic.sh` or `scripts/docker_elastic.bat` on Windows (The shell script doesn't work correctly in the git bash)
 script. 
 
 ### Dockerfile
