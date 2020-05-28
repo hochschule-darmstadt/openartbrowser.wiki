@@ -578,3 +578,33 @@ The [dashbaord](https://openartbrowser.org/api/analytics/index.php) can be used 
 
 ## Frontend Implementation
 The [Angulartics2 module](https://github.com/angulartics/angulartics2) is used in the frontend to track user actions and send it to the server. It is initialized inside the `analytics` component. Site usages are tracked automatically by the plugin by listening to router events. Tracking of actions and search requests has to be triggered in the relevant components ([Guide](https://github.com/angulartics/angulartics2#tracking-events-in-the-code)).
+
+# Appendix
+
+## Comparison between Pywikibot framework (Python) and Wikimedia-API (especially wikidata and wikipedia) / Reason to switch to Wikimedia-API
+
+### Use case
+The openArtBrowser first used the Pywikibot framework to extract data about artworks (drawings, sculptures and paintings) and referenced entities like movements, motifs etc. To achieve this we first query the Wikidata-SPARQL endpoint and get e. g. all QIDs which are subclass_of (P279) painting (Q3305213) with a transitive closure:
+```
+SELECT DISTINCT
+?item
+WHERE {
+    ?cls wdt:P279* wd:Q3305213 .
+    ?item wdt:P31 ?cls;
+    wdt:P18 ?image .
+}
+```
+When we got the drawings, sculptures and paintings ids we load the wikidata entities at this point either with the Pywikibot framework or the Wikimedia-API.
+
+### Our Pywikibot and Wikimedia-API experience so far
+
+|Pywikibot|Wikimedia-API|
+|---|---|
+|For loading multiple sites at once we didn't find a solution (we tried using the PreloadingPageGenerator wrapping WikidataSPARQLPageGenerator)| The Wikidata-API wbgetentities module provides the parameter "ids" which can take up to 50 values (see https://www.wikidata.org/w/api.php?action=help&modules=wbgetentities) which is easy to use with Pythons request library. |
+|Loading specific attributes from referenced items seems to increase the runtime. The called functions don't indicate that these calls may be costly for performance e. g. `clm_dict["P17"][0].getTarget().get()["labels"]["en"]`. The get-function loads the complete item instead of just the label which seems to be another API-call.|The Wikidata-API responses only hold the QIDs as references. We later resolve them to their label which means less network traffic. |
+|We found no option to filter the pages yielded by the page generator|The Wikidata-API provides parameters like sites, languages, sitefilter which are really useful in our use case. Less requests sent over the network results in better performance. |
+| Pywikibot provides important classes like WDTime which are necessary to process time values | The Wikimedia-API just returns the raw time strings e. g. `+2007-12-24T18:21Z` but we still can use the WDTime class within our solution |
+|Overall with increasing item size for the wikidata items we extracted the Pywikibot framework's performance decreased very badly. From our first measurement last year (31.10.19) the extraction took nearly 2 days for around 166.000 items. This increased due to new attributes extracted and wikipedia abstracts to nearly 6-7 days of runtime for around 275.000 items (Last measurement from 01.05.20).|Two weeks ago (mid May 2020) we finished implementing using the Wikimedia-API for our purpose. Not only we were able to use the features mentioned above we also decreased the runtime to around 6 hours for the same wikidata items + wikipedia extracts. |
+
+### Conclusion
+The implementation of a solution with the Wikimedia-API showed which parts of the Pywikibot implementation may decreased the overall performance and also showed which features may be missing (because we were unable to find them or they are actually missing) for our use case within Pywikibot.
