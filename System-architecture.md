@@ -2,6 +2,7 @@ System architecture
 ===================
 
 
+- [System architecture](#system-architecture)
 - [Introduction](#introduction)
 - [Architecture Overview](#architecture-overview)
   - [Linked Open Data Source](#linked-open-data-source)
@@ -11,9 +12,9 @@ System architecture
   - [Elasticsearch](#elasticsearch)
   - [ETL scripts](#etl-scripts)
     - [Overview of the ETL process](#overview-of-the-etl-process)
-    - [run_etl.sh](#runetlsh)
-    - [run_update_production.sh](#runupdateproductionsh)
-    - [data_extraction_statistics.sh](#dataextractionstatisticssh)
+    - [run_etl.sh](#run_etlsh)
+    - [run_update_production.sh](#run_update_productionsh)
+    - [data_extraction_statistics.sh](#data_extraction_statisticssh)
     - [Data extraction](#data-extraction)
     - [Data transformation: Ranking and merging intermediate JSON files](#data-transformation-ranking-and-merging-intermediate-json-files)
       - [YouTube video addition](#youtube-video-addition)
@@ -39,6 +40,11 @@ System architecture
 - [Usage Analytics](#usage-analytics)
   - [Accessing the statistics](#accessing-the-statistics)
   - [Frontend Implementation](#frontend-implementation)
+- [Appendix](#appendix)
+  - [Comparison between Pywikibot framework (Python) and Wikimedia-API (especially wikidata and wikipedia) / Reason to switch to Wikimedia-API](#comparison-between-pywikibot-framework-python-and-wikimedia-api-especially-wikidata-and-wikipedia--reason-to-switch-to-wikimedia-api)
+    - [Use case](#use-case)
+    - [Our Pywikibot and Wikimedia-API experience so far](#our-pywikibot-and-wikimedia-api-experience-so-far)
+    - [Conclusion](#conclusion)
 
 # Introduction
 
