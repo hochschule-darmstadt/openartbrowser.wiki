@@ -266,7 +266,7 @@ To do this you must add a new `a` tag inside the menu element like an existing o
 
 ### Backend/Content  
 
-New languages can be added via the languageconfig.csv file, which is located in scripts/Wikidata Crawler.
+New languages can be added via the languageconfig.csv file, which is located in etl/shared.
 The file is structured the following way:
 **langkey;language**
 en;English
