@@ -363,7 +363,7 @@ Further information:
 # Naming conventions for the backend
 * In the backend we use [pep-8](https://www.python.org/dev/peps/pep-0008/) for the python scripts as a coding convention
 * For docstrings we use the google format (see https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html, http://google.github.io/styleguide/pyguide.html). For vscode there is a extension which generates these docstrings by default in the google format (see https://github.com/NilsJPWerner/autoDocstring)
-* We try to use the typing library from python3 as good as possible so that we dont have to put the parameter or return types into the docstrings
+* We try to use the typing library from python3 as good as possible so that we dont have to put the parameter or return types into the docstrings (see https://docs.python.org/3/library/typing.html)
 * The javascript files in the backend have currently no coding conventions because they will be substituted at a later stage
 * Additionally all script, file and folder names should be in snake_case
 
