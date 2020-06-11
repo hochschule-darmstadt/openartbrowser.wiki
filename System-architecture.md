@@ -249,7 +249,7 @@ WORKDIR /app
 # get files from previous stage
 COPY --from=Wikicrawler /app/crawler_output/intermediate_files/json/ /app/
 
-COPY ["./data_manipulation/", "/app/"]
+COPY ["./data_enhancement/", "/app/"]
 
 RUN npm install
 
@@ -276,15 +276,15 @@ WORKDIR /app
 # copy necessary files
 COPY --from=data_ranking /app/art_ontology.json/ /app/crawler_output/
 
-COPY ["./data_manipulation/", "/app/data_manipulation/"]
+COPY ["./data_enhancement/", "/app/data_enhancement/"]
 COPY --from=Wikicrawler /app/languageconfig.csv/ /app/
 
 COPY ["./upload_to_elasticsearch/", "/app/upload_to_elasticsearch/"]
 
 RUN pip install elasticsearch requests simplejson ijson
 
-RUN ["python", "data_manipulation/add_youtube_videos.py"]
-RUN ["python", "data_manipulation/split_languages.py"]
+RUN ["python", "data_enhancement/add_youtube_videos.py"]
+RUN ["python", "data_enhancement/split_languages.py"]
 
 # art_ontology.json is moved to /root because elasticsearch_helper.py 
 # expects the json file in the home directory
@@ -554,7 +554,7 @@ The `Entity` object has attributes `abstract` and `wikipediaLink`. These get fil
 ## Youtube Videos
 
 ### Backend 
-Videos are collected manually inside `youtube_videos.csv` file inside the `etl/data_manipulation` folder. The attributes needed are the the id of the video (eg. `youtube.com/watch?v=**dQw4w9WgXcQ**`), the entity's QID and the video title (optional). The video information is added to the extracted data in `etl/add_youtube_videos.py`.
+Videos are collected manually inside `youtube_videos.csv` file inside the `etl/data_enhancement` folder. The attributes needed are the the id of the video (eg. `youtube.com/watch?v=**dQw4w9WgXcQ**`), the entity's QID and the video title (optional). The video information is added to the extracted data in `etl/add_youtube_videos.py`.
 
 ### Frontend 
 
