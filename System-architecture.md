@@ -8,7 +8,7 @@ System architecture
   - [Linked Open Data Source](#linked-open-data-source)
   - [Data Model](#data-model)
   - [Data Modeling Considerations](#data-modeling-considerations)
-- [Backend: Offline Batch](#backend-offline-batch)
+- [Backend](#backend)
   - [Elasticsearch](#elasticsearch)
   - [ETL scripts](#etl-scripts)
     - [Overview of the ETL process](#overview-of-the-etl-process)
@@ -16,7 +16,7 @@ System architecture
     - [run_update_production.sh](#run_update_productionsh)
     - [data_extraction_statistics.sh](#data_extraction_statisticssh)
     - [Data extraction](#data-extraction)
-    - [Data transformation: Ranking and merging intermediate JSON files](#data-transformation-ranking-and-merging-intermediate-json-files)
+    - [Data enhancement: Ranking and merging intermediate JSON files](#data-enhancement-ranking-and-merging-intermediate-json-files)
       - [YouTube video addition](#youtube-video-addition)
       - [Split languages](#split-languages)
     - [Upload to an Elasticsearch index](#upload-to-an-elasticsearch-index)
@@ -32,10 +32,10 @@ System architecture
   - [Components](#components)
 - [Implementation of specific features](#implementation-of-specific-features)
   - [Wikipedia abstracts](#wikipedia-abstracts)
-    - [Backend](#backend)
+    - [Backend](#backend-1)
     - [Frontend](#frontend)
   - [Youtube Videos](#youtube-videos)
-    - [Backend](#backend-1)
+    - [Backend](#backend-2)
     - [Frontend](#frontend-1)
 - [Usage Analytics](#usage-analytics)
   - [Accessing the statistics](#accessing-the-statistics)
@@ -60,15 +60,15 @@ Software architecture of openArtBrowser
 
 The online web application is designed as a two-layer architecture with the presentation and application logic being implemented in HTML / CSS / TypeScript using the Angular web application framework. The datastore is implemented using the search engine Elasticsearch. Queries to the datastore are executed very fast within a few milliseconds.
 
-The offline batch implements a semantic ETL (extract, transform, load) process. In this process, relevant data is extracted from the knowledge base (Wikidata, Wikipedia), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process is started regularly (weekly every tuesday 0:00) and executes for about six hours. The relatively poor performance from before (where it took around 6 days) has been fixed by switching over from the Pywikibot over to the Wikimedia APIs (Wikidata, Wikipedia, etc.). 
+The offline batch implements a semantic ETL (extract, transform, load) process. In this process, relevant data is extracted from the knowledge base (Wikidata, Wikipedia), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process is started regularly (weekly every monday 0:00) and executes for about six hours. The relatively poor performance from before (where it took around 6 days) has been fixed by switching over from the Pywikibot over to the Wikimedia APIs (Wikidata, Wikipedia, etc.). 
 
-Semantic ETL is implemented with the Python programming language. In some parts JavaScript is used but it is planned to replace these script with Python scripts. For extracting relevant data from Wikidata, the Python framework Pywikibot is used. Extraction is based on the data model as depicted below. 
+Semantic ETL is implemented with the Python programming language. In some parts JavaScript is used but it is planned to replace these script with Python scripts. For extracting relevant data from Wikidata, the Wikidata wbgetentities API is used. Extraction is based on the data model as depicted below. 
 
 Data cleansing is an important part of the extraction process. Since Wikidata attributes are not statically typed and Wikidata is crowdsourced, the quality of entries varies considerably. During the extraction process, a syntactic quality check is performed and data entries which do not conform to the expected data types are omitted. For example, references from artworks to artists which are no proper Wikidata links are omitted. The same applies for inception dates which are no integer numbers. Extracted data is stored as JSON files.
 
 Semantic enrichment means adding value to the raw data. This includes computing custom ranks of artworks and all facets. All ranks are normalized to values between 0 and 1 and get evenly distributed, so that the median always gets the rank 0.5. This enables comparing the ranks of artworks, artists, movements, genres, motifs, etc. Semantic enrichment also includes adding data from other sources, e.g., Wikipedia, Youtube, Iconclass, etc. 
 
-Transformation means storing the arts data in a format required by the datastore (Elasticsearch). In this case, this is a JSON format which reflects the data model. Associations between entities are represented as arrays of Wikidata IDs.
+Transformation means storing the arts data in a format required by the datastore (Elasticsearch) and the angular frontend. In this case, this is a JSON format which reflects the data model. Associations between entities are represented as arrays of Wikidata IDs (e. g. Q12418).
 
 Finally, loading is the step of updating the Elasticsearch index with newly extracted data. This is done using the Elasticsearch API which ensures continuous operation of the web application. 
 
@@ -86,15 +86,15 @@ Wikidata entry for Mona Lisa
 Every Wikidata entry has a unique identifier (here Q12418) and a label in various languages. All information is stored as key-value-pairs where keys are pre-defined properties, e.g. creator (P170), and values are either references to other Wikidata items, e.g., Leonardo da Vinci (Q762), or literals like a concrete birth date.
 
 Wikidata is rich in information, both in terms of number of items and number of attributes for each item. The entry for Mona Lisa contains more than 200 attributes, including all links to Wikipedia pages about Mona Lisa. 
-From Wikidata, we extract the following entities (current status of the data extraction from 20.01.2020):
+From Wikidata, we extract the following entities (current status of the data extraction from 04.06.2020):
 
-- 181,464 artworks, e.g., Mona Lisa
-- 27,079 motifs, e.g., mountains
-- 20,706 artists, e.g., Leonardo da Vinci
-- 7,341 locations, e.g., Louvre Museum
-- 725 materials, e.g., oil paint
-- 319 genres, e.g., portrait
-- 269 movements, e.g., Renaissance
+- 214.833 artworks, e.g., Mona Lisa (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artwork)
+- 30.048 motifs, e.g., mountains (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:motif)
+- 22.074, e.g., Leonardo da Vinci (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artist)
+- 8.624 locations, e.g., Louvre Museum (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:location)
+- 781 materials, e.g., oil paint (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:material)
+- 319 genres, e.g., portrait (source https://openartbrowser.org/api/de/_count?q=type:material)
+- 297 movements, e.g., Renaissance (source https://openartbrowser.org/api/de/_count?q=type:movement)
 
 
 ## Data Model
@@ -105,11 +105,11 @@ For those entities, we selected attributes of interest. The following figure sho
 
 Data model
 
-The central entity is Artwork with subtypes Painting, Drawing and Sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an Artwork, date_of_birth and date_of_death for an Artist, latitude and longitude (lat, lon) for a Location, etc. The central entity Artwork is associated with the entities Material, Genre, Movement, Artist, Location, and Motif. 
+The central entity is artwork with subtypes painting, drawing and sculpture. All entities have an id, a label and optionally a description. Different entities have different other optional attributes, e.g., height and width for an artwork, date_of_birth and date_of_death for an artist, latitude and longitude (lat, lon) for a location, etc. The central entity artwork is associated with the entities material, genre, movement, artist, location, and motif. 
 
 With the multilanguage feature this data model stays the same but there is a different index for each language defined on the Elasticsearch server.
 
-Recent additions (status 04.06.20) include the attributes height_unit, width_unit, length_unit and diameter_unit, unit_symbol as well as main_subjects for the the artworks.
+Recent additions (status 04.06.2020) include the attributes height_unit, width_unit, length_unit and diameter_unit, unit_symbol as well as main_subjects for the the artworks.
 
 ## Data Modeling Considerations
 How did we select those entities and their attributes out of hundreds of entities and attributes provided in Wikidata? This was the result of a lengthy process inspecting the data provided. We used the following selection criteria.
@@ -123,24 +123,24 @@ If we had blindly included hierarchical search according to the â€œinstance ofâ€
 
 It is worth noting that all three criteria, requirements, quality and quantity, may vary over time. Therefore, adapting the data model should be considered regularly. 
 
-# Backend: Offline Batch
+# Backend
 
 ## Elasticsearch
 Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written (e.g. a query that searches for a string and can contain results of type artist, artwork, genre or any other documents).
 
-The Elasticsearch instance for the openArtBrowser project, is hosted under http://openartbrowser.org/. It contains an index for each language which can be accessed by their languagecode defined in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/languageconfig.csv). In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
+The Elasticsearch instance for the openArtBrowser project, is hosted under http://openartbrowser.org/. It contains an index for each language which can be accessed by their languagecode defined in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/etl/shared/languageconfig.csv). In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python and node.js scripts.
 
 ## ETL scripts
 
 ### Overview of the ETL process
 This BPMN-diagram describes the  dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
 
-[[files/diagrams/openartbrowser_dataflow_14122019.png]]
-[open ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_14122019.png)
+[[files/diagrams/openartbrowser_dataflow_11062020.png]]
+[open ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_11062020.png)
 
 ### run_etl.sh
 
-The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every tuesday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following sections, details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
+The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/etl/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every monday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following sections, details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
 
 ### run_update_production.sh
 
@@ -151,7 +151,7 @@ Then it executes just the elasticsearch_helper script to create the indices.
 
 The script is logged to the crawler logger channel in the openartbrowser slack.
 
-It is mandatory to import the slack credentials into the openartbrowser/scripts directory, otherwise the logging won't work.
+It is mandatory to import the slack credentials into the openartbrowser/etl/tokens directory, otherwise the logging won't work.
 The credentials are located in the nextcloud folder documents/Implementation/crawler_log_slack_credentials.
 
 ### data_extraction_statistics.sh
@@ -163,8 +163,9 @@ This script extracts information which is used in the ETL measurement spreadshee
 When everything is installed and configured correctly you should be able to execute the data extraction for the openartbrowser:
 
 ```bash
-cd /openartbrowser/scripts
-python3 data_extraction/art_ontology_crawler.py
+cd /openartbrowser/etl
+python3 data_extraction/get_wikidata_items.py
+python3 data_extraction/get_wikipedia_extracts.py
 ```
 
 Be sure to execute this script from the directory where the user-config.py is in. Otherwise the script will not execute correctly.
@@ -172,18 +173,18 @@ This function generates all intermediate files which are used for the next steps
 
 This step consumes some time. The last time this data extraction took around 6 hours.
 
-### Data transformation: Ranking and merging intermediate JSON files
+### Data enhancement: Ranking and merging intermediate JSON files
 
 The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
 
 This step is important before loading the art data into the Elasticsearch server. Without this step the search results may differ from the openartbrowser.org site.
 First you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution order on the [ETL process overview](#overview-of-the-etl-process).
 
-When all JSONs were generated merge them with the script_flatten_rank.js script.
+When all JSONs were generated merge them with the merge_art_data.js script.
 The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. In order to do this go to the next section.
 
 #### YouTube video addition
-The embed links are added to art_ontology.json with script_add_youtube_videos.py. An optional check against the YouTube API to detect broken links can be triggered by using the -c flag when calling the script. An API access key provided in google_dev_key.txt inside the data_manipulation folder is needed to do this check. Broken IDs will be logged to a file.
+The embed links are added to art_ontology.json with add_youtube_videos.py. An optional check against the YouTube API to detect broken links can be triggered by using the -c flag when calling the script. An API access key provided in google_dev_key.txt inside the data_enhancement folder is needed to do this check. Broken IDs will be logged to a file.
 
 #### Split languages
 For the multilanguage feature the art_ontology.json contains all given language attributes (e. g. label_en, label_de etc.) which have to be splitted. The split_languages.py script uses the art_ontology.json which is splitted into different art_ontology_**languagecode**.json files. These files are uploaded to the Elasticsearch server.
@@ -209,12 +210,12 @@ Everything else is documented well in the script itself.
 Uploading the generated art_ontology_**languagecode**.json to the Elasticsearch server is currently the last step in the ETL process.
 
 ## Docker Elasticsearch
-The Dockerfile `scripts/Dockerfile` provided by the repository can be used to run a local Elasticsearch instance inside a docker container. The whole building and running process can be done by running the `scripts/docker_elastic.sh` or `scripts/docker_elastic.bat` on Windows (The shell script doesn't work correctly in the git bash)
+The Dockerfile `etl/Dockerfile` provided by the repository can be used to run a local Elasticsearch instance inside a docker container. The whole building and running process can be done by running the `etl/docker_elastic.sh` or `etl/docker_elastic.bat` on Windows (The shell script doesn't work correctly in the git bash)
 script. 
 
 ### Dockerfile
 The dockerfile defines a multi-staging build process that more or less reproduces the ETL process.
-Therefore the first stage runs the `art_ontology_crawler.py` script in development mode.
+Therefore the first stage runs the `get_wikidata_items.py` script in development mode.
 ```dockerfile
 FROM python:3 as Wikicrawler
 
@@ -234,10 +235,10 @@ COPY ["./shared/", "/app/shared"]
 RUN ["python", "/app/data_extraction/art_ontology_crawler.py", "-d"]
 RUN ["python", "/app/data_extraction/get_wikipedia_extracts.py"]
 ``` 
-The option **-d** can be used to set the development mode and the limit of artworks that are crawled. If no value is passed the default value of 10 will be used. Example: `RUN ["python", "/app/art_ontology_crawler.py", "-d", "20"]` would set the crawler limit to 20. Some issues might occur during the crawling process in which certain .json files are not build properly (f.e. artwork.json). Setting the crawler limit higher has helped in those cases previously.
-In the end the csv- and json-files, which are generated by the crawler, are moved to the *crawler_output* directory. From there they will be copied from the next stage.
+The option **-d** can be used to set the development mode and the limit of artworks that are crawled. If no value is passed the default value of 2 will be used. Example: `RUN ["python", "/app/art_ontology_crawler.py", "-d", "5"]` would set the crawler limit to 5. Some issues might occur during the crawling process in which certain *.json files are not build properly (e. g. artwork.json). Setting the crawler limit higher has helped in those cases previously.
+In the end the csv- and json-files, which are generated by the crawler, are moved to the *crawler_output* directory. From there they will be copied to the next stage.
 
-The next stage is called "data_ranking" and uses all scripts contained in `scripts/data_manipulation` except for add_youtube_videos.py and split_languages.py. The .json files created in the previous stage are copied from the previous stage, ranked and merged into one big file named "art_ontology.json"
+The next stage is called "data_ranking" and uses all scripts contained in `etl/data_enhancement` except for add_youtube_videos.py and split_languages.py. The *.json files created in the previous stage are copied from the previous stage, ranked and merged into one big file named "art_ontology.json"
 
 ```dockerfile
 FROM node:latest as data_ranking
@@ -264,7 +265,7 @@ RUN node script_artworks_rank.js && \
 ```
 Eventually this stage generates the `art_ontology.json` that will be used by the next stage.
 
-The fourth stage is called `post_data_ranking` and expects the `art_ontology.json` as input. Two main operations are done in this stage: relevant youtube data is merged into the `art_ontology.json` file via add_youtube_videos.py and the .json file itself is split into our supported languages (f.e. `art_ontology_en.json`) as a preperation step to create the Elasticsearch indices. Therefore those generated languages files are transported to the root directory afterwards to reduce workload for the elasticsearch_helper.py
+The fourth stage is called `post_data_ranking` and expects the `art_ontology.json` as input. Two main operations are done in this stage: relevant youtube data is merged into the `art_ontology.json` file via add_youtube_videos.py and the *.json file itself is split into our supported languages (f.e. `art_ontology_en.json`) as a preperation step to create the Elasticsearch indices. Therefore those generated languages files are transported to the root directory afterwards to reduce workload for the elasticsearch_helper.py
 
 ```dockerfile
 FROM python:3 as post_data_ranking
@@ -282,8 +283,8 @@ COPY ["./upload_to_elasticsearch/", "/app/upload_to_elasticsearch/"]
 
 RUN pip install elasticsearch requests simplejson ijson
 
-RUN ["python", "data_manipulation/add_youtube_videos.py", "-d"]
-RUN ["python", "data_manipulation/split_languages.py", "-d"]
+RUN ["python", "data_manipulation/add_youtube_videos.py"]
+RUN ["python", "data_manipulation/split_languages.py"]
 
 # art_ontology.json is moved to /root because elasticsearch_helper.py 
 # expects the json file in the home directory
@@ -293,7 +294,7 @@ COPY ["./crawler_output/", "/root/crawler_output/"]
 The final stage builds the actual Elasticsearch docker container that can be run afterwards.
 The image itself is build upon the official Elasticsearch docker image, which itself is build upon CentOS.
 In the first step the needed python requirements are installed, the Elasticsearch configuration `server_elasticsearch.yml` is copied from the repository into the container as well as the directories that are required by this configuration. 
-In the end all the scripts from `scripts/upload_to_elasticsearch` are copied from the repository into the containers working directory. These scripts will be used to load the data created from `post_data_ranking` into the 
+In the end all the scripts from `etl/upload_to_elasticsearch` are copied from the repository into the containers working directory. These scripts will be used to load the data created from `post_data_ranking` into the 
 elasticsearch service. The execution of those scripts are not explicitely done via the dockerfile, but are instead executed within the shell script `docker_elastic.sh`, which you should use instead of manually executing the dockerfile 
 
 ```dockerfile
@@ -339,7 +340,7 @@ docker exec elastic-dev python3 /app/upload_to_elasticsearch/elasticsearch_helpe
 
 Like mentioned previously all these steps are also done by the `docker_elastic.sh` script and therefore there is no need to do this manually all the time.
 
-After newly building the container, there is a possibility that an old instance is still running. This instance will killed by the script as well. Alternatively this can be done by running `docker rm -f elastic-dev`.  
+After newly building the container, there is a possibility that an old instance is still running. This instance will killed by the script as well. Alternatively this can be done by running `docker rm -f elastic-dev`.
 
 
 
@@ -539,28 +540,13 @@ Example component tree, for the artist page:
 
 
 ## Wikipedia abstracts
-The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on Wikipedia. Conveniently for each piece of the wikidata-dataset there are links to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their API. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
+The purpose of the the Wikipedia abstract-feature is to give more information about the displayed content to the user. For each artist, artwork, movement or genre there is a lot of background knowledge available on Wikipedia. Conveniently for each piece of the wikidata-dataset there are so called sitelinks to their Wikipedia site given if there is one. Each Wikipedia article has a short form which they call 'extract'. This short form is requestable over their API. We call this part the 'abstract', because it preempts a part of the article and has, most of the time, a lot of general information in it.
 
 ### Backend 
-You can extract the abstract using this url which gives you a .json object. Therefore you need the sitelink to the localized wikipedia page as well as a page ID. We only use links to the english Wikipedia for now. Using the pywikibot, you can get the attribute `pageid` of the Wikipedia page. 
-
-```python
-def get_abstract(page_id, language_code="en"):
-    url = "https://{}.wikipedia.org/w/api.php?format=json&action=query&prop=extracts&exintro&explaintext&pageids={}".format(language_code, page_id)
-    resp = requests.get(url)
-    resp_obj = json.loads(resp.text)
-    return resp_obj["query"]["pages"][str(page_id)]["extract"]
-
-
-sitelinks = item_dict["sitelinks"]
-wikpedia_page = pywikibot.Page(sitelinks["enwiki"])
-
-abstract = get_abstract(wikpedia_page.pageid)
-wikipedia_link = wikpedia_page.full_url()
-```
+You can extract the abstract using the wikipedia query API which gives you a JSON object. Therefore you need the sitelink to the localized wikipedia page as well as a page ID.
 
 ### Frontend 
-The `Entity` object has  attributes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
+The `Entity` object has attributes `abstract` and `wikipediaLink`. These get filled in automatically when fetching data, no changes needed. Secondly each of the pages artwork, artist, movement and genre has to add in elements to display the abstract. This happens in the 'More' section of the page.
 
 [[files/features/abstractArtist.png]]
 [[files/features/abstractArtwork.png]]
@@ -568,7 +554,7 @@ The `Entity` object has  attributes `abstract` and `wikipediaLink`. These get fi
 ## Youtube Videos
 
 ### Backend 
-Videos are collected manually inside `youtube_videos.csv` file inside the `scripts/data_manipulation` folder. The attributes needed are the the id of the video (eg. `youtube.com/watch?v=**dQw4w9WgXcQ**`), the entity's QID and the video title (optional). The video information is added to the extracted data in `scripts/add_youtube_videos.py`.
+Videos are collected manually inside `youtube_videos.csv` file inside the `etl/data_manipulation` folder. The attributes needed are the the id of the video (eg. `youtube.com/watch?v=**dQw4w9WgXcQ**`), the entity's QID and the video title (optional). The video information is added to the extracted data in `etl/add_youtube_videos.py`.
 
 ### Frontend 
 
@@ -583,7 +569,7 @@ This project uses [Matomo](https://github.com/matomo-org/matomo) as usage analyt
 It tracks the visited sites, the usage of some specific actions and the search terms of the users.
 
 ## Accessing the statistics
-The [dashbaord](https://openartbrowser.org/api/analytics/index.php) can be used to view the usage statistics. Credentials are stored on the projects private cloud storage. Make sure to select "Openartbrowser" as property since statistics are also tracked on the staging server.
+The [dashboard](https://openartbrowser.org/api/analytics/index.php) can be used to view the usage statistics. Credentials are stored on the projects private cloud storage. Make sure to select "Openartbrowser" as property since statistics are also tracked on the staging server.
 
 ## Frontend Implementation
 The [Angulartics2 module](https://github.com/angulartics/angulartics2) is used in the frontend to track user actions and send it to the server. It is initialized inside the `analytics` component. Site usages are tracked automatically by the plugin by listening to router events. Tracking of actions and search requests has to be triggered in the relevant components ([Guide](https://github.com/angulartics/angulartics2#tracking-events-in-the-code)).

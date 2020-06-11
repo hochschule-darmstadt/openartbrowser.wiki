@@ -2,6 +2,7 @@ Developer guide
 =================
 
 
+- [Developer guide](#developer-guide)
 - [Development Workflow](#development-workflow)
 - [Tools](#tools)
   - [Loadtests](#loadtests)
@@ -346,7 +347,7 @@ This command opens the crontab-file which looks similar to this:
 ```
 # m h  dom mon dow   command
 0 0 * * 0 certbot renew
-0 23 * * 1 cd openartbrowser/scripts && ./run_etl.sh
+0 0 * * 1 cd openartbrowser/etl && ./run_etl.sh
 ```
 As you can see you can define following columns:
 
@@ -354,7 +355,7 @@ As you can see you can define following columns:
 minute hour day-of-month month day-of-week command
 
 
-Caution the crontab times are GMT+0 while the server time is GMT+1. This is why the run_etl.sh script will execute tuesday at 0:00. Additional information can be found on this link https://help.ubuntu.com/community/CronHowto.
+Caution the crontab times are GMT+0 while the server time depends on summer or winter time. This is why the run_etl.sh script will execute tuesday at 0:00. Additional information can be found on this link https://help.ubuntu.com/community/CronHowto.
 Also be aware that the crontab file needs an empty row at the bottom otherwise it may not work.
 
 Further information: 
