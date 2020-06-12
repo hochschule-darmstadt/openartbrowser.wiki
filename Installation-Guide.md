@@ -138,6 +138,7 @@ The python scripts reference own modules to avoid code duplication.
 It is necessary to set environment variables that this procedure works.
 On Unix based systems the PYTHONPATH variable has to be set to the openartbrowser/etl directory on your opened shell session.
 > export PYTHONPATH="${PYTHONPATH}:openartbrowser/etl"
+
 The Unix environment variables are dependend on the shell you use so you have to look that up if the above doesn't work for you.
 In the openartbrowser/etl/scripts/install_etl.sh are examples on how to set the environment variable up for the bash shell.
 
