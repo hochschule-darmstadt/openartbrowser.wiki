@@ -17,6 +17,7 @@ System architecture
     - [data_extraction_statistics.sh](#data_extraction_statisticssh)
     - [Data extraction](#data-extraction)
     - [Data enhancement: Ranking and merging intermediate JSON files](#data-enhancement-ranking-and-merging-intermediate-json-files)
+      - [Ranking](#ranking)
       - [YouTube video addition](#youtube-video-addition)
       - [Split languages](#split-languages)
     - [Upload to an Elasticsearch index](#upload-to-an-elasticsearch-index)
@@ -175,13 +176,39 @@ This step consumes some time. The last time this data extraction took around 6 h
 
 ### Data enhancement: Ranking and merging intermediate JSON files
 
-The ranking algorithm which is used to sort the search results on the website's search box is written in JavaScript and can be executed with node.js.
+#### Ranking
 
-This step is important before loading the art data into the Elasticsearch server. Without this step the search results may differ from the openartbrowser.org site.
+Ranking is an important feature to retrieve relevant result on searches and display of entities. It is performed as part of the ETL process. 
+Ranking is performed according the following heuristics:
+
+- **Ranking of artworks**: The more metadata is available for a concrete artwork the more versatile is its display in openArtBrowser and, hence, the higher its rank
+- **Ranking of persons, locations, motifs, movements, genres, and materials**: the heuristic is: the more artworks are available for a concrete entity, the more important it is and, hence, the higher its rank. 
+
+
+Two kinds of numeric ranks are computed and stored in every entity during the ETL process:
+
+**Absolute rank**: This is an integer number > 0 which counts occurrences. For artworks, it counts the number of metadata entries available and stores it in the attribute absolute_rank. 
+
+Example of a concrete artwork: Label in 3 languages, description in 2 languages, Wikipedia abstract in 2 languages, 1 creator, 1 movement, 1 location, 10 motifs -> absolute_rank = 3+2+2+1+1+1+10 = 20. 
+
+Fine-tuning is possible, e.g., boosting Wikipedia abstracts with a factor 3 since an artwork is considered important if there exists a Wikipedia article about it.
+
+For persons, locations, motifs, movements, genres, and materials, the absolute rank counts the number of artworks connected to a concrete entity.
+
+**Relative rank**: This the normalization of the absolute rank as a floating point number between 0 and 1. For this, all entities of one type (i.e., artwork, person, location, motif, movement, genre, and material) are sorted ascending according to their absolute ranks. The relative ranks are distributed evenly according to the sort result and stored in the attribute relative_rank.
+
+Example: consider 100 genres with absolute ranks 1, 2, 2, 5, 9, .... , 464, 10.243 . Then the relative ranks of the entities in this order are: 0.01, 0.02, 0.03, 0.04, 0.05, ...., 0.99, 1.00 . 
+
+Rationale: The relative rank is used for all rankings in openArtBrowser (semantic autosuggest, selection and order of artworks, etc.). The ranks between different entities (e.g., artworks, movements, and genres in the semantic autosuggest feature) can be compared against each other. A rank of 0.5 always denotes the median of all entities of a certain type. 
+
+
+The ranking logic is implemented in JavaScript and can be executed with node.js.
+Ranking is performed before loading the art data into the Elasticsearch server. 
 First you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script. You can see the execution order on the [ETL process overview](#overview-of-the-etl-process).
 
 When all JSONs were generated merge them with the merge_art_data.js script.
-The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. In order to do this go to the next section.
+The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. 
+
 
 #### YouTube video addition
 The embed links are added to art_ontology.json with add_youtube_videos.py. An optional check against the YouTube API to detect broken links can be triggered by using the -c flag when calling the script. An API access key provided in google_dev_key.txt inside the data_enhancement folder is needed to do this check. Broken IDs will be logged to a file.
