@@ -119,6 +119,8 @@ If you run install_etl.sh this will be performed within the script.
 
 All JavaScript files are located here: [/openartbrowser/etl/data_enrichment](https://github.com/hochschule-darmstadt/openartbrowser/tree/master/etl/data_enrichment) . To install the requirements change to this directory in your local repository and execute:
 > npm install
+***
+
 
 ## Configure data extraction
 
