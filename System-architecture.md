@@ -136,8 +136,8 @@ The Elasticsearch instance for the openArtBrowser project, is hosted under http:
 ### Overview of the ETL process
 This BPMN-diagram describes the  dataflow in the ETL process from data extraction to data transformation to uploading the generated data to the Elasticsearch server.
 
-[[files/diagrams/openartbrowser_dataflow_11062020.png]]
-[open ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_11062020.png)
+[[files/diagrams/openartbrowser_dataflow_02072020.png]]
+[open ETL data flow](https://raw.githubusercontent.com/wiki/hochschule-darmstadt/openartbrowser/files/diagrams/openartbrowser_dataflow_02072020.png)
 
 ### run_etl.sh
 
