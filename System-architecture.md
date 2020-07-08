@@ -202,11 +202,11 @@ Example: consider 100 genres with absolute ranks 1, 2, 2, 5, 9, .... , 464, 10.2
 Rationale: The relative rank is used for all rankings in openArtBrowser (semantic autosuggest, selection and order of artworks, etc.). The ranks between different entities (e.g., artworks, movements, and genres in the semantic autosuggest feature) can be compared against each other. A rank of 0.5 always denotes the median of all entities of a certain type. 
 
 
-The ranking logic is implemented in ~~JavaScript and can be executed with node.js~~ Python.
+The ranking logic is implemented in Python.
 Ranking is performed before loading the art data into the Elasticsearch server. 
-~~First you have to execute the artworks_rank.js script because all other *_rank.js scripts depend on the intermediate file artworks_rank.json which is produced by this script~~ To start the ranking process, you only have to execute the ranking.py. You can see the execution order on the [ETL process overview](#overview-of-the-etl-process).
+To start the ranking process, you only have to execute the ranking.py. You can see the execution order on the [ETL process overview](#overview-of-the-etl-process).
 
-When all JSONs have been generated, they are merged with the ~~merge_art_data.js script~~ following jq command:
+When all JSONs have been generated, they are merged with the following jq command:
 > jq -s '[.[][]]' *_rank.json > art_ontology.json
 
 The resulting file art_ontology_**languagecode**.json can now be used to import the JSON-objects as documents into an Elasticsearch index. 
