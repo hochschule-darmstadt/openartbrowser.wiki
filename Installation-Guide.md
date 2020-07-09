@@ -9,7 +9,6 @@ Installation Guide
 - [ETL process installation](#etl-process-installation)
   - [Execution requirements](#execution-requirements)
   - [Python requirements](#python-requirements)
-  - [JavaScript requirements](#javascript-requirements)
   - [Configure data extraction](#configure-data-extraction)
   - [Pywikibot configuration](#pywikibot-configuration)
   - [Set environment variables for importing python modules](#set-environment-variables-for-importing-python-modules)
