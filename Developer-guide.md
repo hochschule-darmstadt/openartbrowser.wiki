@@ -365,13 +365,12 @@ Further information:
 * In the backend we use [pep-8](https://www.python.org/dev/peps/pep-0008/) for the python scripts as a coding convention
 * For docstrings we use the google format (see https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html, http://google.github.io/styleguide/pyguide.html). For vscode there is a extension which generates these docstrings by default in the google format (see https://github.com/NilsJPWerner/autoDocstring)
 * We try to use the typing library from python3 as good as possible so that we dont have to put the parameter or return types into the docstrings (see https://docs.python.org/3/library/typing.html)
-* The javascript files in the backend have currently no coding conventions because they will be substituted at a later stage
 * Additionally all script, file and folder names should be in snake_case
 
 
 ## Pre-commit installation for uniform code formatting and code quality checks
 
-We use the pre-commit library (https://pre-commit.com/) to build pre-commit hooks in conjunction with prettier for frontend code formatting (javascript, typescript etc.) and black for backend code formatting (python) (backend javascript files are also formatted by prettier). 
+We use the pre-commit library (https://pre-commit.com/) to build pre-commit hooks in conjunction with prettier for frontend code formatting (javascript, typescript etc.) and black for backend code formatting (python). 
 
 First off, please make sure that you have all packages listed by (...)\openartbrowser\scripts\requirements.txt and (...)\openartbrowser\app\package.json installed. 
 You dont need to walk additional steps for your prettier and black configuration. However, you need to create your pre-commit hook with the pre-commit library by executing the following command:
