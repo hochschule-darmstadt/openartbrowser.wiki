@@ -63,7 +63,7 @@ The online web application is designed as a two-layer architecture with the pres
 
 The offline batch implements a semantic ETL (extract, transform, load) process. In this process, relevant data is extracted from the knowledge base (Wikidata, Wikipedia), is semantically enriched and transformed so that it can be loaded into the datastore (Elasticsearch). The offline batch process is started regularly (weekly every monday 0:00) and executes for about six hours. The relatively poor performance from before (where it took around 6 days) has been fixed by switching over from the Pywikibot over to the Wikimedia APIs (Wikidata, Wikipedia, etc.). 
 
-Semantic ETL is implemented with the Python programming language. In some parts JavaScript is used but it is planned to replace these script with Python scripts. For extracting relevant data from Wikidata, the Wikidata wbgetentities API is used. Extraction is based on the data model as depicted below. 
+Semantic ETL is implemented with the Python programming language. For extracting relevant data from Wikidata, the Wikidata wbgetentities API is used. Extraction is based on the data model as depicted below. 
 
 Data cleansing is an important part of the extraction process. Since Wikidata attributes are not statically typed and Wikidata is crowdsourced, the quality of entries varies considerably. During the extraction process, a syntactic quality check is performed and data entries which do not conform to the expected data types are omitted. For example, references from artworks to artists which are no proper Wikidata links are omitted. The same applies for inception dates which are no integer numbers. Extracted data is stored as JSON files.
 
