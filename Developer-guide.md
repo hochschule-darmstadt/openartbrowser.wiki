@@ -278,53 +278,57 @@ The elements affected by splitting can be returned through the method get_langua
 
 The following attributes, based on their respective .csv-File, are in need of translation:
 
-* for Artist.csv
+* for artist.json
    - label
    - description
    - abstract
    - wikipediaLink
    - gender
    - citizenship
+   - place of birth
+   - place of death
 
-* for Artwork.csv
+* for artwork.json
    - label
    - description
    - abstract
    - wikipediaLink
    - country
+   - exhibition history
+   - significant events
 
-* for Classes.csv
+* for classes.json
    - label
    - description
    - abstract
    - wikipediaLink
 
-* for Genres.csv
+* for genres.json
    - label
    - description
    - abstract
    - wikipediaLink
 
-* for Location.csv
+* for location.json
    - label
    - description
    - country
    - abstract
    - wikipediaLink
 
-* for Material.csv
+* for material.json
    - label
    - description
    - abstract
    - wikipediaLink
 
-* for Movement.csv
+* for movement.json
    - label
    - description
    - abstract
    - wikipediaLink
 
-* for Object.csv
+* for motifs.json
    - label
    - description
    - abstract
