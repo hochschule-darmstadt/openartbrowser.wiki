@@ -77,13 +77,12 @@ With the new multilanguage feature the endpoints have changed and are not the sa
 
 ## Execution requirements
 
-The scripts which extract data from wikidata for the openartbrowser are using the programming languages Python and JavaScript.
+The scripts which extract data from wikidata for the openartbrowser are using the programming language Python.
 To execute them following programs are required:
 - Python3 version >3.7 available at https://www.python.org/downloads/
   - > sudo apt-get install python3
 - Python3 package manager pip3
   - > sudo apt-get install pip3
-- Node.js >12.13.0 available at https://nodejs.org/
 
 
 Installation on ubuntu (with apt):
@@ -95,7 +94,7 @@ Installation on ubuntu (with apt):
 
 The versions are recommendations older versions may work.
 
-When python and node.js is installed the dependencies for the openartbrowser code can be installed.
+When python is installed the dependencies for the openartbrowser code can be installed.
 
 In order to install the dependencies run the install_etl.sh script.
 > ./install_etl.sh
