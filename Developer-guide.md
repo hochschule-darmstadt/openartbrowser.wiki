@@ -4,6 +4,7 @@ Developer guide
 
 - [Developer guide](#developer-guide)
 - [Development Workflow](#development-workflow)
+  - [Branch Naming Conventions](#branch-naming-conventions)
 - [Tools](#tools)
   - [Loadtests](#loadtests)
   - [Locust](#locust)
@@ -45,6 +46,9 @@ To structure the workflow we use github and the tools it provides.
 
 5. The same applies to the live system on push events to the protected master branch, with a little modification:
 The build will be deployed via SFTP, but has to be manually copied into the /www/html directory as an additional layer of security, to make sure the website in production is always healhty.
+
+## Branch Naming Conventions
+A branch should be named \<issueNumber>/<issueName(snake_case)> example: 166/Automated_crawling_for_live_server
 
 # Tools
 - Backend: 
