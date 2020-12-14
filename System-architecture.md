@@ -131,6 +131,33 @@ Elasticsearch is a query engine for document-based data, which can be accessed v
 
 The Elasticsearch instance for the openArtBrowser project, is hosted under http://openartbrowser.org/. It contains an index for each language which can be accessed by their languagecode defined in the [languageconfig.csv](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/etl/shared/languageconfig.csv). In order to store the source data from wikidata in this index, the data is preprocessed to JSON format using python ~~and node.js~~ scripts.
 
+### Elasticsearch Server Setup
+The elasticsearch server applications is installed via .deb packet and set up as a `systemd` service like described in the [elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/deb.html). Therefore the elasticsearch server application can be managed via `systemctl [start|stop|restart|status] elasticsearch.service`. In addition the elasticsearch systemd-service is *enabled* and therefore will be automatically restarted on server restart.
+
+### Elasticsearch Configuration
+The configuration file of the elasticsearch server can be found in `/etc/elasticsearch/elasticsearch.yml`. For the most part this is the standard configuration so that the elasticsearch server is running and reachable on `http://localhost:9200`. To have the ability to access the elasticsearch server from different clients the **CORS** (Cross-Origin Request Sharing) functionality is enabled:  
+```yml
+(...)
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+(...)
+```
+Furthermore, to add the option of creating index backups, a repository path is added to the configuration: `path.repo: ["/var/lib/elasticsearch/backup"]`. This ensures that all backups will be placed in the directory `/var/lib/elasticsearch/backup`. **Note that you need to create this directory manually and apply the correct permissions. Elasticsearch will not do this automatically**:  
+```bash
+sudo mkdir /var/lib/elasticsearch/backup
+sudo chown elasticsearch:elasticsearch /var/lib/elasticsearch/backup
+```
+
+### Elasticsearch nginx setup
+To make the elasticsearch accessible from the outside (e.g. from the frontend) we need some further configuration, since the elasticsearch server only binds on `localhost:9200`. Therefor we use a nginx [reverse proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) configuration:  
+```
+location ~ /api/([a-z][a-z])/_search{
+    proxy_pass http://localhost:9200/$1/_search$is_args$args;
+}
+```
+The `([a-z][a-z])` is used to match the language abreviation (e.g. de, en, ...).
+So for example every request on the endpoint http(s)://<server_name>/api/de/_search will be forwarded to elasticsearch on http://localhost:9200/de/_search (all arguments passed by the original request will also be passed to the forwarded request by using `$is_args$args`) by nginx.
+
 ## ETL scripts
 
 ### Overview of the ETL process
