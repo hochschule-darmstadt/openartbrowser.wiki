@@ -123,8 +123,15 @@ Multiple search conditions
 In the example, the user has specified the search criteria “Rouen Cathedral” (motif) and “Claude Monet” (artist). If more than one search condition is entered, a search result page is opened that shows artworks which satisfy all search conditions (AND connected search); in the example all artworks by Claude Monet that depict Rouen Cathedral (25 hits on display).
 When the user enters a search string but does not select any suggestion, a full-text search in the labels of all entities is performed. A full-text search may also be refined by additional search criteria. 
 
+## Full-Text Search
 
+Search currently checks the keyword in artwork titles, motifs and possibly other data (unclear until source code is checked).
 
+We want to enable the search to check all metadata belonging to an element and thus ensure that even elements without the keyword in the title are found.
+
+A ranking will be implemented to sort more relevant elements first (MVP: ranked by frequency of keyword hits in an element AND with weights given in the following order - title, artist, location, tags, etc. - final order yet to be decided)
+
+Once the results are received, we should prepare a UI with tabs for different result categories (for example, titles, artists, locations, etc.)
 
 
 # Requirements specification
