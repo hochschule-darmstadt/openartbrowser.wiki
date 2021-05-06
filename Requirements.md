@@ -123,15 +123,29 @@ Multiple search conditions
 In the example, the user has specified the search criteria “Rouen Cathedral” (motif) and “Claude Monet” (artist). If more than one search condition is entered, a search result page is opened that shows artworks which satisfy all search conditions (AND connected search); in the example all artworks by Claude Monet that depict Rouen Cathedral (25 hits on display).
 When the user enters a search string but does not select any suggestion, a full-text search in the labels of all entities is performed. A full-text search may also be refined by additional search criteria. 
 
-## Full-Text Search
+## Full-Text Search 
+#### Version 2
 
-Search currently checks the keyword in artwork titles, motifs and possibly other data (unclear until source code is checked).
+The Full-Text Search is used when none of the semantic search results is selected. It is therefore accessible through the same search bar and from every page of the website.
+It mainly fulfills these three usecases: 
+- The user wants to search the metadata of all entites to get eg. artworks by a specific artist in a specific museum
+- The user has a exact idea of the result, but doesn't use the semantic search
+- The user has no idea of the result set and is searching 'into the blue'
 
-We want to enable the search to check all metadata belonging to an element and thus ensure that even elements without the keyword in the title are found.
+From this the main search functionality is derived: 
+1. All search results in the result set are always dependant on the search-term (no random results)
+2. The result set includes all entity types (artworks, artists, movements,..)
+3. All properties of all entites are searched up to a depth of 1 (resolve QIDs) to find eg. artworks by a specific artist
+4. The result set is ranked in a deterministic way: the first result is always the one fulfilling the search criteria the most.
+5. The user is able to filter the result set by attributes derived from the result set, like artists, movement, inception time span or entity type
 
-A ranking will be implemented to sort more relevant elements first (MVP: ranked by frequency of keyword hits in an element AND with weights given in the following order - title, artist, location, tags, etc. - final order yet to be decided)
+The result page shows the result set in a tiled view, where several results are listed in each row, displaying the label and the entity type icon on hover.
 
-Once the results are received, we should prepare a UI with tabs for different result categories (for example, titles, artists, locations, etc.)
+#### Version 2.1
+
+A new use case is implemented: The user gets proper feedback, why a certain result made it to the result set. This is important because the user learns our data structure and improves their future search efficiency. This is acchived by a second view on the result page:
+a detailed result list with one result per line, containing the image, label and the attribute highlighted, where the search term matched. Some other interesting attributes might be included as well.
+The second view is optional.
 
 
 # Requirements specification
