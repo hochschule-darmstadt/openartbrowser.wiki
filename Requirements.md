@@ -9,6 +9,7 @@ Requirements
     - [Artworks](#artworks)
   - [Related Artworks](#related-artworks)
   - [Semantic Search](#semantic-search)
+  - [Full-Text Search](#full-text-search)
 - [Requirements specification](#requirements-specification)
   - [Functional Requirements](#functional-requirements)
   - [Non-functional Requirements](#non-functional-requirements)
