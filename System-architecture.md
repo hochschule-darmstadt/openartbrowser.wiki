@@ -173,6 +173,14 @@ This BPMN-diagram describes the  dataflow in the ETL process from data extractio
 
 The [run_etl.sh](https://github.com/hochschule-darmstadt/openartbrowser/blob/master/etl/scripts/run_etl.sh) script is executed by a cronjob on the staging server it is executed every monday at 0:00. It sends automatic reports to our slack channel if an error occured in any script. If you want to run the etl process this is the script you have to execute. In the following sections, details of the ETL process are described. These are only of interest if you want to execute specific parts of the ETL process.
 
+The script takes two optional parameters:
+
+-d [number] enables Dev mode for crawling, number is the crawled number of artworks of each SourceID and defaults to 5
+
+-r enables recovery mode, which skips all completed etl-steps from the last run. This gets resetted by running the script without -r. The completed steps get persisted into ./logs/etl_states.log after each step.
+
+Example: `./scripts/run_etl.sh -d 3 -r`
+
 ### run_update_production.sh
 
 The production server openartbrowser.org doesn't run the script automatic like the staging server. To update the production server another script is used which is called run_update_production.sh. It gets the latest crawled data from the staging server with wget:
