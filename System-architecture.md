@@ -179,6 +179,10 @@ The script takes two optional parameters:
 
 -r enables recovery mode, which skips all completed etl-steps from the last run. This gets resetted by running the script without -r. The completed steps get persisted into ./logs/etl_states.log after each step.
 
+-t [number] enables test mode that limits the number of crawled SourceIDs, defaults to 3. Especially useful in test pipelines.
+
+-h shows help text  
+
 Example: `./scripts/run_etl.sh -d 3 -r`
 
 ### run_update_production.sh
