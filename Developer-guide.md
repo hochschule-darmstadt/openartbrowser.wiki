@@ -21,6 +21,8 @@ Developer guide
     - [Add new label](#add-new-label)
     - [Add new language](#add-new-language)
     - [Backend/Content](#backendcontent)
+- [Github Actions and Deployment](#github-actions-and-deployment)
+  - [Deployment Guide](#deployment-guide)
 - [Configure a cron job](#configure-a-cron-job)
 - [Naming conventions for the backend](#naming-conventions-for-the-backend)
   - [Pre-commit installation for uniform code formatting and code quality checks](#pre-commit-installation-for-uniform-code-formatting-and-code-quality-checks)
@@ -342,7 +344,33 @@ The language data is extracted from wikidata and converted to .csv / .json forma
 
 After the ETL process of ranking and merging all .json files into one, the single file gets split up into several language files (for each language one file) through split_language.py. These language files are used to generate the indices for elasticsearch.
 
+# Github Actions and Deployment
 
+Currently, the application is tested and deployed by github actions. Tests are run for each push and pull request and test both sub-projects (frontend and etl). The `./etl/scripts/run_etl.sh` script has a `-t` option for testing purposes.
+Deployment is triggered automatically on pushes to either staging or master branches. This job builds the frontend application and then copies the resulting build directories via rsync to the `/var/sftp/deployment` directory on the staging (for staging branch) or production server (for master). Rsync is authorized cia ssh keys on both servers.
+Nginx will host all available files in `/var/www/html`. On the staging server, `/var/www/html` is a symlink to `/var/sftp/deployment`, so changes are applied to the staging website instantly. On production, contents of `/var/sftp/deployment` have to be copied to `/var/www/html` manually. Please create a backup of `/var/www/html` before!
+
+Currently, the **etl process is not deployed automatically** (TODO). Therefore the most recent version has to be pulled to the active etl directory, when deployment is done. (This should be changed in the future)
+
+## Deployment Guide
+The following steps are necessary for a Release.
+
+#### Prerequisites: 
+* A successful crawling (and indexing) with the latest etl version on the staging server. 
+* Changes on Staging have been tested excessively.
+
+#### Steps:
+
+1. Create a Pull Request `master <- staging`, describing all changes in this release. Add the correct version number in package.json, too.
+1. Review **all** changes. Two approves and successful tests are necessary for a merge to master.
+1. Log into the production server
+1. _on prod_ back-up `/var/www/html` to `/var/www/html-<date>`. 
+1. _on prod_ Pull the latest changes in the active etl directory (see cronjobs for this, (currently: on staging `/home/tmichel/openartbrowser` and on production `/home/ymau/openartbrowser` (this should be changed in the future!)))
+1. _on prod_ Run `./etl/scripts/update_elasticsearch_production_from_staging.sh` to copy the staging indices to the production elastic search.
+1. Merge `master <- staging`. This triggers the gh-action.
+1. Wait for the deployment gh-action (currently about 15min). On error, fix errors :)
+1. _on prod_ Then copy the contents of `/var/sftp/deployment` to `/var/www/html`.
+1. check website and create a tweet, announcing new changes :) 
 
 # Configure a cron job
 
