@@ -5,7 +5,7 @@ Installation Guide
 - [Installation Guide](#installation-guide)
 - [Frontend](#frontend)
 - [Elasticsearch Docker Container](#elasticsearch-docker-container)
-- [Installation and configuration of Elasticsearch](#installation-and-configuration-of-elasticsearch)
+- [Elasticsearch Server](#elasticsearch-server)
 - [ETL process installation](#etl-process-installation)
   - [Execution requirements](#execution-requirements)
   - [Python requirements](#python-requirements)
@@ -41,13 +41,13 @@ The repository provides a Dockerfile for building and running a local elasticsea
 
 More information about the Dockerfile can be found [here](../wiki/System-architecture#docker-elasticsearch).
 
-# Installation and configuration of Elasticsearch
+# Elasticsearch Server
 
 To install the Elasticsearch server pick the correct installation method for your operating system here: [Installing Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/7.13/install-elasticsearch.html).
 
 On the server Elasticsearch was installed with the advanced packaging tool (apt). The currently installed version is 7.13.2.
 
-It runs currently under version 7.0.0 because there were problems updating Elasticsearch. Because of this apt-get update won't update the Elasticsearch server package at the moment (Elasticsearch was removed from apt-get update list). The Ubuntu installation for the server is described on this link: [Install Elasticsearch with Debian Package](https://www.elastic.co/guide/en/elasticsearch/reference/7.4/deb.html)
+## Configuration
 
 The Elasticsearch directory layout can be viewed here: [Elasticsearch directory layout](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-dir-layout.html#_deb_and_rpm)
 
@@ -66,6 +66,14 @@ sudo systemctl start elasticsearch.service
 ```
 
 Further information about this can be found here: [Starting Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/starting-elasticsearch.html)
+
+### Ram configruation
+The elasticsearch standard config uses half the system memory as heap. This is too much for our configuration and so the ram usage on both staging and production is limited. Currently the servers are configured to use 4GB minimum and 8GB maximum. This configuration is stored in "/etc/elasticsearch/jvm.options.d/jvm.options". The configuration was done according to this [advanced configuration guide to set JVM heap](https://www.elastic.co/guide/en/elasticsearch/reference/current/advanced-configuration.html#set-jvm-heap-size).
+
+## Upgrading Elasticsearch
+Upgrading the elasticsearch clusters can be done with a [full cluster restart upgrade](https://www.elastic.co/guide/en/elasticsearch/reference/current/restart-upgrade.html). Checking the version can be done (on the server) with ```curl -X GET "http://localhost:9200"```
+
+## Nginx Server
 
 The Nginx server forwards every search query to the Elasticsearch server (Nginx is the reverse proxy for Elasticsearch). The reason for this is that the Elasticsearch server must not be accessed from the outside via its REST interface. If this would be possible anyone could delete indices, documents, snapshots and so on.
 
