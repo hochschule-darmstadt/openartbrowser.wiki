@@ -365,10 +365,10 @@ The following steps are necessary for a Release.
 1. Review **all** changes. Two approves and successful tests are necessary for a merge to master.
 1. Log into the production server
 1. _on prod_ back-up `/var/www/html` to `/var/www/html-<date>`. (for example, 'sudo cp -r /var/www/html/ /var/www/html-30.06.2021')
-1. _on prod_ Pull the latest changes in the active etl directory (see cronjobs for this, (currently: on staging `/home/tmichel/openartbrowser` and on production `/home/ymau/openartbrowser` (this should be changed in the future!)))
-1. _on prod_ Run `./etl/scripts/update_elasticsearch_production_from_staging.sh` to copy the staging indices to the production elastic search.
 1. Merge `master <- staging`. This triggers the gh-action.
 1. Wait for the deployment gh-action (currently about 15min). On error, fix errors :)
+1. _on prod_ Pull the latest changes in the active etl directory (see cronjobs for this, (currently: on staging `/home/tmichel/openartbrowser` and on production `/home/ymau/openartbrowser` (this should be changed in the future!)))
+1. _on prod_ Run `./etl/scripts/update_elasticsearch_production_from_staging.sh` to copy the staging indices to the production elastic search.
 1. _on prod_ Then copy the contents of `/var/sftp/deployment` to `/var/www/html`.
 1. check website and create a tweet, announcing new changes :) 
 
