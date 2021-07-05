@@ -90,12 +90,12 @@ Example of an artwork page (Virgin of the Rocks by Leonardo da Vinci), upper par
 
 ## Related Artworks
 
-At the bottom of an artwork page, related artworks are depicted. Artworks are considered related if they share at least on motif, artist, location, genre, movement or material. 
+At the bottom of an artwork page, related artworks are depicted. Artworks are considered related if they share at least on main motif, artist, genre, location, material, genre, movement, motif or type.
 
 [[files/diagrams/Related_artworks.png]]
 Related artworks (artwork page, lower part)
 
-In different tabs, related artworks for one specific facet can be displayed. The tab “All” which is activated when opening an artwork page combines all facets. When hovering over one of the related artworks (in the example the artwork “Madonna and Sleeping Child with Three Angels”), then those tags are highlighted which are shared between both artworks. E.g., The artworks “Virgin of the Rocks” and “Madonna and Sleeping Child with Three Angels” both are oil paintings on canvas, belong to the genre religious art and depict virgin Mary, child Jesus and angels, and are both exhibited in Room 710 of the Louvre Museum in Paris. So, using this feature, different artworks can be compared. 
+In different tabs, related artworks for one specific facet can be displayed. The tab “All” which is activated when opening an artwork page combines all facets. When hovering over one of the related artworks (in the example the artwork “Portrait of Bernardo di Salla”), then those tags are highlighted which are shared between both artworks. E.g., The artworks “Virgin of the Rocks” and “Portrait of Bernardo di Salla” both are oil paintings, belong to the type painting and are both exhibited in Room 710 of the Louvre Museum in Paris. So, using this feature, different artworks can be compared. 
 
 
 
