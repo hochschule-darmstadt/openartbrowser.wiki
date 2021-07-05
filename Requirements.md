@@ -44,7 +44,7 @@ In this section, we introduce the user interaction concept of openArtBrowser by 
 The homepage of openArtBrowser provides two prominent elements:
 
 1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
-2. Seven tiles with search facets show suggestions for concrete artworks, artists, movements, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
+2. Seven tiles with search facets show suggestions for concrete artworks, artists, movements, types, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
 The home page changes appearance each time the page is visited or re-loaded. 
 
 
@@ -59,15 +59,16 @@ The following search facets are provided:
 1. Artwork: Concrete paintings, drawings, or sculptures, e.g., “Prayer before the meal” by Quirijn van Brekelenkam
 2. Artist: painter or sculptor, e.g., Leonardo da Vinci
 3. Movement: Artistic movement, e.g., land art
-4. Location: Places where artworks are exhibited, e.g., Luxembourg Museum
-5. Material: Materials that were used in artworks, e.g., plywood
-6. Genre: Artistic genres, e.g., Cycladic art
-7. Motif: Things or aspects depicted in an artwork, e.g., suicide.
+4. Type: Artistic type, e.g., drawing or watercolor painting
+5. Location: Places where artworks are exhibited, e.g., Luxembourg Museum
+6. Material: Materials that were used in artworks, e.g., plywood
+7. Genre: Artistic genres, e.g., Cycladic art
+8. Motif: Things or aspects depicted in an artwork, e.g., suicide.
+
 Each facet has a unique icon which is used consistently throughout the application. 
 
-
-
 [[files/diagrams/Search_facets.png]]
+
 Search facets on the homepage
 
 
