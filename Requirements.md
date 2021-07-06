@@ -44,7 +44,7 @@ In this section, we introduce the user interaction concept of openArtBrowser by 
 The homepage of openArtBrowser provides two prominent elements:
 
 1. A search bar allows actively searching for visual arts. Animated suggestions like “Try Mona Lisa” invite to start searching.
-2. Seven tiles with search facets show suggestions for concrete artworks, artists, movements, types, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
+2. Eight tiles with search facets show suggestions for concrete artworks, artists, movements, types, locations, materials, genres, and motifs. The suggestions are animated and change from time to time.
 The home page changes appearance each time the page is visited or re-loaded. 
 
 
@@ -173,7 +173,7 @@ In this section, we specify requirements formally.
       5. When the user performs a search of the term without clicking any suggestion, a chip containing the term will be added to the search bar and the user shall be redirected to the result page.
       6. When multiple chips are present, and AND connected search shall be performed.
       7. The user shall be able to perform a wildcard search.
-   6. The user shall be able to navigate to the homepage and impressum using a drop down menu on all pages.
+   6. The user shall be able to navigate to the homepage, imprint, about page and data protection declaration using a drop down menu on all pages.
 2. Homepage
    1. The user shall be able to browse through different suggestions for artworks classified in different categories.
       1. When the user clicked on a suggestion, they should be redirected to a page detailing the suggestion.
@@ -198,7 +198,7 @@ In this section, we specify requirements formally.
 5. Search Result Page
    1. The user shall be able to browse through different artworks related to the term or chips submitted.
       1. When the user clicked on a suggestion, they will be redirected to a page containing the particular topic.
-6. Impressum
+6. Imprint
    1. Discloses information about the publisher of that website.
 
 

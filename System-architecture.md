@@ -558,7 +558,7 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 * **AppComponent**:
   * root component
   * subcomponents: Header, Footer
-  * contains router outlet which injects one of the following components based on selected URL (AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent )
+  * contains router outlet which injects one of the following components based on selected URL (AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent )
 
 * **FooterComponent**:
   * defines the footer appearance
@@ -570,7 +570,7 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 * **HomeComponent**: 
   * start page of the application
   * offers search functionality
-  * displays a list of the categories(artist, location, material, movement, genre, motif)
+  * displays a list of the categories(artwork, artist, location, material, movement, genre, motif, type)
   * uses data service method ‘findTopEntitiesByType’ to fetch suggestions for categories
   * subcomponents: SearchComponent
 
@@ -600,7 +600,7 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * on hover should display meta data about the entity
 
 * A **specific component** for each of the following entities:
-  * **ArtworkComponent**, **ArtistComponent**, **GenreComponent**, **MaterialComponent**, **MovementComponent**, **LocationComponent**, **MotifComponent**
+  * **ArtworkComponent**, **ArtistComponent**, **GenreComponent**, **MaterialComponent**, **MovementComponent**, **LocationComponent**, **MotifComponent**, **ClassComponent**
   * use data service to fetch entity and related artwork data from Elasticsearch
   * display entity meta data, such as name, description, image,etc
   * subcomponents: SliderComponent.
