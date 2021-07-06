@@ -92,13 +92,14 @@ Every Wikidata entry has a unique identifier (here Q12418) and a label in variou
 Wikidata is rich in information, both in terms of number of items and number of attributes for each item. The entry for Mona Lisa contains more than 200 attributes, including all links to Wikipedia pages about Mona Lisa. 
 From Wikidata, we extract the following entities (current status of the data extraction from 04.06.2020):
 
-- 214.833 artworks, e.g., Mona Lisa (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artwork)
-- 30.048 motifs, e.g., mountains (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:motif)
-- 22.074, e.g., Leonardo da Vinci (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artist)
-- 8.624 locations, e.g., Louvre Museum (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:location)
-- 781 materials, e.g., oil paint (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:material)
-- 319 genres, e.g., portrait (source https://openartbrowser.org/api/de/_count?q=type:material)
-- 297 movements, e.g., Renaissance (source https://openartbrowser.org/api/de/_count?q=type:movement)
+- 630213 artworks, e.g., Mona Lisa (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artwork)
+- 44580 motifs, e.g., mountains (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:motif)
+- 31260, e.g., Leonardo da Vinci (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:artist)
+- 31488 locations, e.g., Louvre Museum (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:location)
+- 2756 types (called classes on wikidata), e.g., Drawing (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:class)
+- 1160 materials, e.g., oil paint (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:material)
+- 564 genres, e.g., portrait (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:genre)
+- 378 movements, e.g., Renaissance (source Elasticsearch: https://openartbrowser.org/api/de/_count?q=type:movement)
 
 
 ## Data Model
@@ -476,15 +477,26 @@ To start Angular on localhost:
 | Route                 | Content                                                                                                                |
 |-----------------------|------------------------------------------------------------------------------------------------------------------------|
 | /                     | start page of the app, containing search field and links to artworks or other entities                                 |
-| /about                | Contains legal information about the page                                                                              |
+| /about                | Contains information about openart browser                                                                             |
+| /imprint              | Contains legal information about the page.                                                                             |
+| /data-protection      | Contains legal information regarding data protection                                                                   |
 | /artwork/:artworkId   | Detail page of an artwork, containing information about the artwork and list of related artworks                       |
 | /artist/:artistId     | Detail page of an artist, containing artist information and a list of the artists artworks.                            |
-| /genre/:genreId       | Detail page of a genre, containing genre information and list of related artworks.                                     |
+| /movement/:movementId | Detail page of a movement, containing movement information, list of the related artists, list of the related artworks. |
+| /class/:classId       | Detail page of a type (called class on wikidata), containing type information and list of related artworks.            |
 | /location/:locationId | Detail page of a location, containing location information and list of artworks in this location.                      |
 | /material/:materialId | Detail page of a material, containing material information and a list of the related artworks.                         |
-| /movement/:movementId | Detail page of a movement, containing movement information, list of the related artists, list of the related artworks. |
+| /genre/:genreId       | Detail page of a genre, containing genre information and list of related artworks.                                     |
 | /motif/:motifId       | Detail page of a motif, containing motif information and list of artworks depicting this.                              |
-| /search/\<TBD>         | Result page for complex queries                                                                                        |
+| /search/?term=...     | Result page for complex queries                                                                                        |
+| /artworks             | Page which displays all existing artworks                                                                              |
+| /artists              | Page which displays all existing artists                                                                               |
+| /movements            | Page which displays all existing movements                                                                             |
+| /classes              | Page which displays all existing types (called classes on wikidata)                                                    |
+| /locations            | Page which displays all existing locations                                                                             |
+| /materials            | Page which displays all existing materials                                                                             |
+| /genres               | Page which displays all existing genres                                                                                |
+| /motifs               | Page which displays all existing motfis                                                                                |
 
 
 ## Typescript interfaces
@@ -492,11 +504,21 @@ All types extend the entity type:
 
 ```
 export interface Entity {
- id: string;
- label?: string;
- description?: string;
- image?: string;
- type: string;
+  id: string;
+  label?: string;
+  description?: string;
+  abstract?: string;
+  wikipediaLink?: string;
+  image?: string;
+  imageSmall?: string;
+  imageMedium?: string;
+  iconclasses?: Array<Iconclass>;
+  type: EntityType;
+  icon: EntityIcon;
+  route: string;
+  absoluteRank: number;
+  relativeRank: number;
+  videos?: string;
 }
 ```
 
@@ -504,15 +526,15 @@ Example artist:
 
 ```
 export interface Artist extends Entity {
- gender?: 'male' | 'female';
- date_of_birth?: number;
- date_of_death?: number;
- place_of_birth?: string;
- place_of_death?: string;
- citizenship?: string;
- movements: Partial<Movement>[];
- influenced_by: Partial<Artist>[];
- type: 'artist';
+  gender?: 'male' | 'female';
+  date_of_birth?: number;
+  date_of_death?: number;
+  place_of_birth?: string;
+  place_of_death?: string;
+  citizenship?: string;
+  movements: Partial<Movement>[];
+  influenced_by: Partial<Artist>[];
+  type: EntityType.ARTIST;
 }
 ```
  
