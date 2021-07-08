@@ -558,9 +558,9 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * contains router outlet which injects one of the following components based on selected URL (AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent )
 
 * **AboutComponent**: 
-  * contains information about openart browser.
+  * contains information about openart browser
 * **ImprintComponent**: 
-  * contains legal information about the page.
+  * contains legal information about the page
 * **DataProtectionComponent**: 
   * contains legal information regarding data protection
 
@@ -574,7 +574,14 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 * **HomeComponent**: 
   * start page of the application
   * offers search functionality
-  * displays a list of the categories(artwork, artist, location, material, movement, genre, motif, type)
+  * displays a list of the categories (artwork, artist, location, material, movement, genre, motif, type)
+  * subcomponents: CategoryContainerComponent, MovementOverviewComponent (artwork, artist, location, material, movement, genre, motif, type)
+
+* **CategoryContainerComponent**: 
+  * used on homepage to display a container for each of the entities available on this website
+
+* **StickyTitleComponent**: 
+  * can be used to add a sticky title to the page, which is always displayed a the top of the page if you scroll down and is hidden if you are at the top of the page
 
 * **SearchComponent**:
   * contains search field with list entity suggestions if search field is active 
@@ -622,7 +629,7 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 
 * **DimensionsComponent**:
   * used inside ArtworkComponent
-  * shows how big a artwork is compared to a normal sized person
+  * shows how big an artwork is compared to a normal sized person
   * hide dimension Illustration if artwork is smaller than 9cm x 9cm or bigger than 35m
 
 * **ErrorMessageComponent**:
