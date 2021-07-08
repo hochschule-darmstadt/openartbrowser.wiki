@@ -369,7 +369,7 @@ The following steps are necessary for a Release.
 1. Wait for the deployment gh-action (currently about 15min). On error, fix errors :)
 1. _on prod_ Pull the latest changes in the active etl directory (see cronjobs for this, (currently: on staging `/home/tmichel/openartbrowser` and on production `/home/ymau/openartbrowser` (this should be changed in the future!)))
 1. _on prod_ Run `./etl/scripts/update_elasticsearch_production_from_staging.sh` to copy the staging indices to the production elastic search.
-1. _on prod_ Then copy the contents of `/var/sftp/deployment` to `/var/www/html`.
+1. _on prod_ Then copy the contents of `/var/sftp/deployment` to `/var/www/html`. (for example, 'sudo cp -r /var/sftp/deployment/* /var/www/html')
 1. check website and create a tweet, announcing new changes :) 
 
 # Configure a cron job
