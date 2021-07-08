@@ -575,10 +575,11 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * start page of the application
   * offers search functionality
   * displays a list of the categories (artwork, artist, location, material, movement, genre, motif, type)
-  * subcomponents: CategoryContainerComponent, MovementOverviewComponent (artwork, artist, location, material, movement, genre, motif, type)
+  * subcomponents: CategoryContainerComponent, MovementOverviewComponent
 
 * **CategoryContainerComponent**: 
-  * used on homepage to display a container for each of the entities available on this website
+  * used on homepage to display a container for each of the entities available on this website (artwork, artist, location, material, movement, genre, motif, type)
+
 
 * **StickyTitleComponent**: 
   * can be used to add a sticky title to the page, which is always displayed a the top of the page if you scroll down and is hidden if you are at the top of the page
