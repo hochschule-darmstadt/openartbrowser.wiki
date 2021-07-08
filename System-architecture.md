@@ -552,13 +552,17 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 
 ## Components
 
-* **AboutComponent**: 
-  * contains legal information about the artbrowser project
-
 * **AppComponent**:
   * root component
   * subcomponents: Header, Footer
   * contains router outlet which injects one of the following components based on selected URL (AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent )
+
+* **AboutComponent**: 
+  * contains information about openart browser.
+* **ImprintComponent**: 
+  * contains legal information about the page.
+* **DataProtectionComponent**: 
+  * contains legal information regarding data protection
 
 * **FooterComponent**:
   * defines the footer appearance
@@ -571,8 +575,6 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * start page of the application
   * offers search functionality
   * displays a list of the categories(artwork, artist, location, material, movement, genre, motif, type)
-  * uses data service method ‘findTopEntitiesByType’ to fetch suggestions for categories
-  * subcomponents: SearchComponent
 
 * **SearchComponent**:
   * contains search field with list entity suggestions if search field is active 
@@ -587,6 +589,11 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * results to display are chosen based on rank of the result, position of the search term inside the result, length of the result, mix of different categories
   * search term is highlighted within search results
 
+
+* **SearchResultComponent**:
+  * result page for a search word or complex query
+  * results include all entities which have something to do with the search word divided into the existing entity types like artist, artwork, type...
+
 * **SliderComponent**:
   * displays a variable number of artworks
   * takes a heading and an array of entities as input parameters
@@ -598,6 +605,29 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * shows the image of the related entity
   * on click leads to the corresponding detail page
   * on hover should display meta data about the entity
+
+* **MovementOverviewComponent**:
+  * used on homepage (desktop) to show the main movements like renaissance, expressionism...
+  * used in MovementComponent to show related movements if they exist
+
+* **BadgeComponent**:
+  * badges which link to other entities
+  * these badges contain the name of the linked entity and the corresponding symbol
+  * on hover the information of a entity is shown including an image (if it exists)
+
+* **InformationComponent**:
+  * used on different pages to display key value pairs content
+  * in case it is a value or list of entities which to other parts of the website badge/badges are displayed
+  * subcomponents: BadgeComponent
+
+* **DimensionsComponent**:
+  * used inside ArtworkComponent
+  * shows how big a artwork is compared to a normal sized person
+  * hide dimension Illustration if artwork is smaller than 9cm x 9cm or bigger than 35m
+
+* **ErrorMessageComponent**:
+  * used on all entity pages
+  * this component is displayed (error message) if an id is accessed which does not exist
 
 * A **specific component** for each of the following entities:
   * **ArtworkComponent**, **ArtistComponent**, **GenreComponent**, **MaterialComponent**, **MovementComponent**, **LocationComponent**, **MotifComponent**, **ClassComponent**
