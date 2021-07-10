@@ -552,39 +552,148 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 
 ## Components
 
-* **AppComponent**:
+### Core components
+
+* **AppComponent** [`/app/app.component.ts`](../../blob/master/app/src/app/app.component.ts):
   * root component
-  * subcomponents: Header, Footer
-  * contains router outlet which injects one of the following components based on selected URL (AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent )
+  * functional subcomponents: HeaderComponent, FooterComponent
+  * contains router outlet which injects one of the following components based on selected URL (see "Routing"): AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent
 
-* **AboutComponent**: 
-  * contains information about openart browser
-* **ImprintComponent**: 
-  * contains legal information about the page
-* **DataProtectionComponent**: 
-  * contains legal information regarding data protection
+* **HeaderComponent** [`/app/core/components/header/header.component.ts`](../../blob/master/app/src/app/core/components/header/header.component.ts):
+  * defines the header appearance
+  * functional subcomponents: SearchComponent
 
-* **FooterComponent**:
+* **FooterComponent** [`/app/core/components/footer/footer.component.ts`](../../blob/master/app/src/app/core/components/footer/footer.component.ts):
   * defines the footer appearance
 
-* **HeaderComponent**:
-  * defines the header appearance
-  * subcomponents: SearchComponent
+* **AnalyticsComponent** [`/app/core/components/analytics/analytics.component.ts`](../../blob/master/app/src/app/core/components/analytics/analytics.component.ts):
+  * initializes the tracking (angulartics2)
 
-* **HomeComponent**: 
+### Page / content components
+
+* **AboutComponent** [`/app/pages/about/about.component.ts`](../../blob/master/app/src/app/pages/about/about.component.ts): 
+  * contains general information about the openartbrowser
+
+* **ArtistComponent** [`/app/pages/about/about.component.ts`](../../blob/master/app/src/app/pages/about/about.component.ts): 
+  * contains information about a single artist entity
+  * functional subcomponents: FetchingListComponent, TimelineComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, VideoComponent, BadgeComponent, ErrorMessageComponent
+
+* **ArtworkComponent** [`/app/pages/artwork/artwork.component.ts`](../../blob/master/app/src/app/pages/artwork/artwork.component.ts): 
+  * contains information about a single artwork entity
+  * functional subcomponents: FetchingListComponent, SliderComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, DimensionsComponent, EventTableComponent, VideoComponent, BadgeComponent, ErrorMessageComponent
+
+* **ClassComponent** [`/app/pages/class/class.component.ts`](../../blob/master/app/src/app/pages/class/class.component.ts): 
+  * contains information about a single class/type entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **DataProtectionComponent** [`/app/pages/data-protection/data-protection.component.ts`](../../blob/master/app/src/app/pages/data-protection/data-protection.component.ts): 
+  * contains legal information regarding data protection
+
+* **EntitiesComponent** [`/app/pages/entities/entities.component.ts`](../../blob/master/app/src/app/pages/entities/entities.component.ts): 
+  * abstract template (?) for single entity pages
+  * not used / mounted directly anywhere in the frontend (at least not at the moment)
+  * use data service to fetch entity and related artwork data from Elasticsearch
+  * display entity meta data, such as name, description, image,etc
+
+* **ErrorComponent** [`/app/pages/error/error.component.ts`](../../blob/master/app/src/app/pages/error/error.component.ts): 
+  * shows an "not found" error with a link back to the homepage (displayed if no route matches)
+
+* **GenreComponent** [`/app/pages/genre/genre.component.ts`](../../blob/master/app/src/app/pages/genre/genre.component.ts): 
+  * contains information about a single genre entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **HomeComponent** [`/app/pages/home/home.component.ts`](../../blob/master/app/src/app/pages/home/home.component.ts): 
   * start page of the application
   * offers search functionality
   * displays a list of the categories (artwork, artist, location, material, movement, genre, motif, type)
-  * subcomponents: CategoryContainerComponent, MovementOverviewComponent
+  * functional subcomponents: CategoryContainerComponent, MovementOverviewComponent
 
-* **CategoryContainerComponent**: 
+* **ImprintComponent** [`/app/pages/imprint/imprint.component.ts`](../../blob/master/app/src/app/pages/imprint/imprint.component.ts): 
+  * contains legal information about the page
+
+* **LocationComponent** [`/app/pages/location/location.component.ts`](../../blob/master/app/src/app/pages/location/location.component.ts): 
+  * contains information about a single location entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **MaterialComponent** [`/app/pages/material/material.component.ts`](../../blob/master/app/src/app/pages/material/material.component.ts): 
+  * contains information about a single material entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **MotifComponent** [`/app/pages/motif/motif.component.ts`](../../blob/master/app/src/app/pages/motif/motif.component.ts): 
+  * contains information about a single motif entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **MovementComponent** [`/app/pages/movement/movement.component.ts`](../../blob/master/app/src/app/pages/movement/movement.component.ts): 
+  * contains information about a single movement entity
+  * functional subcomponents: FetchingListComponent
+  * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
+
+* **SearchResultComponent** [`/app/pages/search-result/search-result.component.ts`](../../blob/master/app/src/app/pages/search-result/search-result.component.ts): 
+  * renders search results for a given query
+  * result page for a search word or complex query
+  * results include all entities which have something to do with the search word divided into the existing entity types like artist, artwork, type...
+  * functional subcomponents: FetchingListComponent
+
+### Shared / functional components
+
+* **AbstractComponent** [`/app/shared/components/abstract/abstract.component.ts`](../../blob/master/app/src/app/shared/components/abstract/abstract.component.ts): 
+  * layout component to display an abstract text with an optional link to Wikipedia
+
+* **BadgeComponent** [`/app/shared/components/badge/badge.component.ts`](../../blob/master/app/src/app/shared/components/badge/badge.component.ts): 
+  * layout component to display an badge link (possibly to another entity), includes an image preview on hover
+  * badges which link to other entities
+  * these badges contain the name of the linked entity and the corresponding symbol
+  * on hover the information of a entity is shown including an image (if it exists)
+
+* **CarouselComponent** [`/app/shared/components/carousel/carousel.component.ts`](../../blob/master/app/src/app/shared/components/carousel/carousel.component.ts): 
+  * layout component to display a carousel for image thumbnails (with prev/next arrows / swipe functionality)
+
+* **CategoryContainerComponent** [`/app/shared/components/category-container/category-container.component.ts`](../../blob/master/app/src/app/shared/components/category-container/category-container.component.ts): 
   * used on homepage to display a container for each of the entities available on this website (artwork, artist, location, material, movement, genre, motif, type)
 
+* **CollapseComponent** [`/app/shared/components/collapse/collapse.component.ts`](../../blob/master/app/src/app/shared/components/collapse/collapse.component.ts): 
+  * layout component to display a collapsible text
 
-* **StickyTitleComponent**: 
-  * can be used to add a sticky title to the page, which is always displayed a the top of the page if you scroll down and is hidden if you are at the top of the page
+* **DimensionsComponent** [`/app/shared/components/dimensions/dimensions.component.ts`](../../blob/master/app/src/app/shared/components/dimensions/dimensions.component.ts): 
+  * layout component to visualize artwork dimensions
+  * used inside ArtworkComponent
+  * shows how big an artwork is compared to a normal sized person
+  * hide dimension Illustration if artwork is smaller than 9cm x 9cm or bigger than 35m
 
-* **SearchComponent**:
+* **ErrorMessageComponent** [`/app/shared/components/error-message/error-message.component.ts`](../../blob/master/app/src/app/shared/components/error-message/error-message.component.ts): 
+  * layout component to show an error message
+  * used on all entity pages
+  * this component is displayed (error message) if an id is accessed which does not exist
+
+* **EventTableComponent** [`/app/shared/components/event-table/event-table.component.ts`](../../blob/master/app/src/app/shared/components/event-table/event-table.component.ts): 
+  * layout component to show an event table
+
+* **FetchingListComponent** [`/app/shared/components/fetching-list/fetching-list.component.ts`](../../blob/master/app/src/app/shared/components/fetching-list/fetching-list.component.ts): 
+  * fetches and renders a given query with pagination and endless scroll
+
+* **IconClassComponent** [`/app/shared/components/iconclass/iconclass.component.ts`](../../blob/master/app/src/app/shared/components/iconclass/iconclass.component.ts): 
+  * layout component to show a given icon class
+
+* **InfiniteScrollComponent** [`/app/shared/components/infinite-scroll/infinite-scroll.component.ts`](../../blob/master/app/src/app/shared/components/infinite-scroll/infinite-scroll.component.ts): 
+  * renders a endless scroll anchor 
+
+* **InformationComponent** [`/app/shared/components/information/information.component.ts`](../../blob/master/app/src/app/shared/components/information/information.component.ts): 
+  * used on different pages to display key value pairs content
+  * in case it is a value or list of entities which to other parts of the website badge/badges are displayed
+  * subcomponents: BadgeComponent
+
+* **MovementOverviewComponent** [`/app/shared/components/movement-overview/movement-overview.component.ts`](../../blob/master/app/src/app/shared/components/movement-overview/movement-overview.component.ts):
+  * used on homepage (desktop) to show the main movements like renaissance, expressionism...
+  * used in MovementComponent to show related movements if they exist
+
+* **SearchComponent** [`/app/shared/components/search/search.component.ts`](../../blob/master/app/src/app/shared/components/search/search.component.ts):
   * contains search field with list entity suggestions if search field is active 
   * if user input changes, the suggestions are updated 
   * when a suggestion is clicked, we redirect to the detail page of clicked entity 
@@ -597,51 +706,26 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
   * results to display are chosen based on rank of the result, position of the search term inside the result, length of the result, mix of different categories
   * search term is highlighted within search results
 
+* **StickyTitleComponent** [`/app/shared/components/sticky-title/sticky-title.component.ts`](../../blob/master/app/src/app/shared/components/sticky-title/sticky-title.component.ts): 
+  * can be used to add a sticky title to the page, which is always displayed a the top of the page if you scroll down and is hidden if you are at the top of the page
 
-* **SearchResultComponent**:
-  * result page for a search word or complex query
-  * results include all entities which have something to do with the search word divided into the existing entity types like artist, artwork, type...
-
-* **SliderComponent**:
+* **TimelineComponent** [`/app/shared/components/timeline/timeline.component.ts`](../../blob/master/app/src/app/shared/components/timeline/timeline.component.ts):
   * displays a variable number of artworks
   * takes a heading and an array of entities as input parameters
   * contains a sliderItem for each entity
   * should be able to be filled with other entities than artworks aswell, if the need arises
 
-* **SliderItemComponent**:
+* **SliderItemComponent** [`/app/shared/components/carousel/slide/slide.component.ts`](../../blob/master/app/src/app/shared/components/carousel/slide/slide.component.ts):
   * an item of the slider component
   * shows the image of the related entity
   * on click leads to the corresponding detail page
   * on hover should display meta data about the entity
 
-* **MovementOverviewComponent**:
-  * used on homepage (desktop) to show the main movements like renaissance, expressionism...
-  * used in MovementComponent to show related movements if they exist
+* **TitleComponent** [`/app/shared/components/title/title.component.ts`](../../blob/master/app/src/app/shared/components/title/title.component.ts): 
+  * layout component to render a title
 
-* **BadgeComponent**:
-  * badges which link to other entities
-  * these badges contain the name of the linked entity and the corresponding symbol
-  * on hover the information of a entity is shown including an image (if it exists)
-
-* **InformationComponent**:
-  * used on different pages to display key value pairs content
-  * in case it is a value or list of entities which to other parts of the website badge/badges are displayed
-  * subcomponents: BadgeComponent
-
-* **DimensionsComponent**:
-  * used inside ArtworkComponent
-  * shows how big an artwork is compared to a normal sized person
-  * hide dimension Illustration if artwork is smaller than 9cm x 9cm or bigger than 35m
-
-* **ErrorMessageComponent**:
-  * used on all entity pages
-  * this component is displayed (error message) if an id is accessed which does not exist
-
-* A **specific component** for each of the following entities:
-  * **ArtworkComponent**, **ArtistComponent**, **GenreComponent**, **MaterialComponent**, **MovementComponent**, **LocationComponent**, **MotifComponent**, **ClassComponent**
-  * use data service to fetch entity and related artwork data from Elasticsearch
-  * display entity meta data, such as name, description, image,etc
-  * subcomponents: SliderComponent.
+* **VideoComponent** [`/app/shared/components/video/video.component.ts`](../../blob/master/app/src/app/shared/components/video/video.component.ts): 
+  * layout component to render a video (iframe)
 
 Example component tree, for the artist page:
 * AppComponent
