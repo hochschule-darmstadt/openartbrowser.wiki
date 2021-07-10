@@ -554,88 +554,88 @@ Remark about working with Elasticsearch: Because Elasticsearch is document-orien
 
 ### Core components
 
-* **AppComponent** [`/app/app.component.ts`](../../blob/master/app/src/app/app.component.ts):
+* **AppComponent** [`/app/app.component.ts`](../blob/master/app/src/app/app.component.ts):
   * root component
   * functional subcomponents: HeaderComponent, FooterComponent
   * contains router outlet which injects one of the following components based on selected URL (see "Routing"): AboutComponent, ArtworkComponent, ArtistComponent, GenreComponent, MaterialComponent, MovementComponent, LocationComponent, MotifComponent, ClassComponent
 
-* **HeaderComponent** [`/app/core/components/header/header.component.ts`](../../blob/master/app/src/app/core/components/header/header.component.ts):
+* **HeaderComponent** [`/app/core/components/header/header.component.ts`](../blob/master/app/src/app/core/components/header/header.component.ts):
   * defines the header appearance
   * functional subcomponents: SearchComponent
 
-* **FooterComponent** [`/app/core/components/footer/footer.component.ts`](../../blob/master/app/src/app/core/components/footer/footer.component.ts):
+* **FooterComponent** [`/app/core/components/footer/footer.component.ts`](../blob/master/app/src/app/core/components/footer/footer.component.ts):
   * defines the footer appearance
 
-* **AnalyticsComponent** [`/app/core/components/analytics/analytics.component.ts`](../../blob/master/app/src/app/core/components/analytics/analytics.component.ts):
+* **AnalyticsComponent** [`/app/core/components/analytics/analytics.component.ts`](../blob/master/app/src/app/core/components/analytics/analytics.component.ts):
   * initializes the tracking (angulartics2)
 
 ### Page / content components
 
-* **AboutComponent** [`/app/pages/about/about.component.ts`](../../blob/master/app/src/app/pages/about/about.component.ts): 
+* **AboutComponent** [`/app/pages/about/about.component.ts`](../blob/master/app/src/app/pages/about/about.component.ts): 
   * contains general information about the openartbrowser
 
-* **ArtistComponent** [`/app/pages/about/about.component.ts`](../../blob/master/app/src/app/pages/about/about.component.ts): 
+* **ArtistComponent** [`/app/pages/about/about.component.ts`](../blob/master/app/src/app/pages/about/about.component.ts): 
   * contains information about a single artist entity
   * functional subcomponents: FetchingListComponent, TimelineComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, VideoComponent, BadgeComponent, ErrorMessageComponent
 
-* **ArtworkComponent** [`/app/pages/artwork/artwork.component.ts`](../../blob/master/app/src/app/pages/artwork/artwork.component.ts): 
+* **ArtworkComponent** [`/app/pages/artwork/artwork.component.ts`](../blob/master/app/src/app/pages/artwork/artwork.component.ts): 
   * contains information about a single artwork entity
   * functional subcomponents: FetchingListComponent, SliderComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, DimensionsComponent, EventTableComponent, VideoComponent, BadgeComponent, ErrorMessageComponent
 
-* **ClassComponent** [`/app/pages/class/class.component.ts`](../../blob/master/app/src/app/pages/class/class.component.ts): 
+* **ClassComponent** [`/app/pages/class/class.component.ts`](../blob/master/app/src/app/pages/class/class.component.ts): 
   * contains information about a single class/type entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **DataProtectionComponent** [`/app/pages/data-protection/data-protection.component.ts`](../../blob/master/app/src/app/pages/data-protection/data-protection.component.ts): 
+* **DataProtectionComponent** [`/app/pages/data-protection/data-protection.component.ts`](../blob/master/app/src/app/pages/data-protection/data-protection.component.ts): 
   * contains legal information regarding data protection
 
-* **EntitiesComponent** [`/app/pages/entities/entities.component.ts`](../../blob/master/app/src/app/pages/entities/entities.component.ts): 
+* **EntitiesComponent** [`/app/pages/entities/entities.component.ts`](../blob/master/app/src/app/pages/entities/entities.component.ts): 
   * abstract template (?) for single entity pages
   * not used / mounted directly anywhere in the frontend (at least not at the moment)
   * use data service to fetch entity and related artwork data from Elasticsearch
   * display entity meta data, such as name, description, image,etc
 
-* **ErrorComponent** [`/app/pages/error/error.component.ts`](../../blob/master/app/src/app/pages/error/error.component.ts): 
+* **ErrorComponent** [`/app/pages/error/error.component.ts`](../blob/master/app/src/app/pages/error/error.component.ts): 
   * shows an "not found" error with a link back to the homepage (displayed if no route matches)
 
-* **GenreComponent** [`/app/pages/genre/genre.component.ts`](../../blob/master/app/src/app/pages/genre/genre.component.ts): 
+* **GenreComponent** [`/app/pages/genre/genre.component.ts`](../blob/master/app/src/app/pages/genre/genre.component.ts): 
   * contains information about a single genre entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **HomeComponent** [`/app/pages/home/home.component.ts`](../../blob/master/app/src/app/pages/home/home.component.ts): 
+* **HomeComponent** [`/app/pages/home/home.component.ts`](../blob/master/app/src/app/pages/home/home.component.ts): 
   * start page of the application
   * offers search functionality
   * displays a list of the categories (artwork, artist, location, material, movement, genre, motif, type)
   * functional subcomponents: CategoryContainerComponent, MovementOverviewComponent
 
-* **ImprintComponent** [`/app/pages/imprint/imprint.component.ts`](../../blob/master/app/src/app/pages/imprint/imprint.component.ts): 
+* **ImprintComponent** [`/app/pages/imprint/imprint.component.ts`](../blob/master/app/src/app/pages/imprint/imprint.component.ts): 
   * contains legal information about the page
 
-* **LocationComponent** [`/app/pages/location/location.component.ts`](../../blob/master/app/src/app/pages/location/location.component.ts): 
+* **LocationComponent** [`/app/pages/location/location.component.ts`](../blob/master/app/src/app/pages/location/location.component.ts): 
   * contains information about a single location entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **MaterialComponent** [`/app/pages/material/material.component.ts`](../../blob/master/app/src/app/pages/material/material.component.ts): 
+* **MaterialComponent** [`/app/pages/material/material.component.ts`](../blob/master/app/src/app/pages/material/material.component.ts): 
   * contains information about a single material entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **MotifComponent** [`/app/pages/motif/motif.component.ts`](../../blob/master/app/src/app/pages/motif/motif.component.ts): 
+* **MotifComponent** [`/app/pages/motif/motif.component.ts`](../blob/master/app/src/app/pages/motif/motif.component.ts): 
   * contains information about a single motif entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **MovementComponent** [`/app/pages/movement/movement.component.ts`](../../blob/master/app/src/app/pages/movement/movement.component.ts): 
+* **MovementComponent** [`/app/pages/movement/movement.component.ts`](../blob/master/app/src/app/pages/movement/movement.component.ts): 
   * contains information about a single movement entity
   * functional subcomponents: FetchingListComponent
   * layout subcomponents: TitleComponent, StickyTitleComponent, CollapseComponent, AbstractComponent, InformationComponent, ErrorMessageComponent
 
-* **SearchResultComponent** [`/app/pages/search-result/search-result.component.ts`](../../blob/master/app/src/app/pages/search-result/search-result.component.ts): 
+* **SearchResultComponent** [`/app/pages/search-result/search-result.component.ts`](../blob/master/app/src/app/pages/search-result/search-result.component.ts): 
   * renders search results for a given query
   * result page for a search word or complex query
   * results include all entities which have something to do with the search word divided into the existing entity types like artist, artwork, type...
